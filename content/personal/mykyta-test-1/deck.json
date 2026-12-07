@@ -1,0 +1,8 @@
+{
+  "deckId": "mykyta-test-1",
+  "title": "Mykyta test 1",
+  "variant": "bokmal",
+  "processed": true,
+  "note": "Слова и выражения из личных записей владельца. Формы сверены с Norsk ordbank / Bokmålsordboka; добавлены объяснения, примеры, варианты значений и пропуски. Источник — ../mykyta-test-1.json (не меняется).",
+  "parts": ["verbs.json", "words.json", "expressions.json"]
+}

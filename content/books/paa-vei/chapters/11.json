@@ -1,0 +1,102 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Опыт работы", "Языковая практика", "Сеть знакомств", "Чувства", "Одиночество и жизненные навыки", "Дугнад", "Гражданское участие", "Ожидания на работе"],
+  "summary": {
+    "aboutRu": "Глава о языковой практике и работе: опыт, знакомства, чувства, одиночество и как с ним справляться, совместная работа соседей (dugnad), участие в жизни общества и ожидания на работе.",
+    "canDoRu": ["рассказать о своей языковой практике", "описать свои чувства", "объяснить, что ожидают от сотрудника", "сказать, когда и при каком условии что-то происходит (når, da, hvis)"],
+    "phrases": [
+      { "no": "Jeg har språkpraksis i en barnehage.", "ru": "У меня языковая практика в детском саду." },
+      { "no": "Da jeg begynte, var jeg nervøs.", "ru": "Когда я начинал, я нервничал." },
+      { "no": "Jeg gruer meg til første dag.", "ru": "Я боюсь первого дня." },
+      { "no": "Hvis du trenger hjelp, kan du spørre meg.", "ru": "Если нужна помощь, спроси меня." },
+      { "no": "Vi har dugnad på lørdag.", "ru": "В субботу у нас субботник." },
+      { "no": "Jeg ble lei av å vente.", "ru": "Мне надоело ждать." }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "adjektiv-i-bestemt-form", "titleRu": "Прилагательные в определённой форме",
+      "explanationRu": "Если перед прилагательным стоит den, det, de (или min, Olas и т. п.), прилагательное получает -e: den store bilen, det store huset, de store bilene.\nСуществительное при этом тоже в определённой форме: den nye jobben — двойная определённость.\nden — общий и женский род, det — средний, de — мн. ч.\nliten → den lille, det lille, de små.\nТипичная ошибка: забыть den/det — «store huset» — или окончание: «det stort huset».",
+      "examples": [
+        { "no": "Den nye jobben er fin.", "ru": "Новая работа хорошая." },
+        { "no": "Det store huset ligger ved sjøen.", "ru": "Большой дом стоит у моря." },
+        { "no": "De gamle bilene er billige.", "ru": "Старые машины дешёвые." },
+        { "no": "Den lille jenta sover.", "ru": "Маленькая девочка спит." }
+      ],
+      "choice": [
+        ["___ nye jobben er spennende.", "Новая работа интересная.", "Den", [["Det", "jobb — общий род: den"], ["De", "ед. ч. — den"]]],
+        ["Vi bor i ___ huset.", "Мы живём в белом доме.", "det hvite", [["det hvit", "после det — hvite"], ["den hvite", "hus — средний род: det"]]],
+        ["De ___ barna leker ute.", "Маленькие дети играют на улице.", "små", [["lille", "мн. ч. от liten — små"], ["liten", "после de — små"]]],
+        ["Den ___ kollegaen er snill.", "Новый коллега добрый.", "nye", [["ny", "после den — nye"], ["nytt", "после den — nye"]]],
+        ["Jeg liker det ___ treet.", "Мне нравится то большое дерево.", "store", [["stort", "после det — store"], ["stor", "после det — store"]]],
+        ["___ gamle bilene er billige.", "Старые машины дешёвые.", "De", [["Den", "мн. ч. — de"], ["Det", "мн. ч. — de"]]]
+      ],
+      "order": [
+        ["den|nye|jobben|er|fin", "Den nye jobben er fin.", "Новая работа хорошая."],
+        ["det|store|huset|ligger|ved sjøen", "Det store huset ligger ved sjøen. / Ved sjøen ligger det store huset.", "Большой дом стоит у моря."],
+        ["de|gamle|bilene|er|billige", "De gamle bilene er billige.", "Старые машины дешёвые."],
+        ["jeg|liker|den|blå|kjolen", "Jeg liker den blå kjolen.", "Мне нравится синее платье."],
+        ["det|lille|barnet|sover", "Det lille barnet sover.", "Маленький ребёнок спит."]
+      ],
+      "testChoice": [
+        ["___ gode kaffen er borte.", "Хороший кофе закончился.", "Den", [["Det", "kaffe — общий род: den"], ["De", "ед. ч. — den"]]],
+        ["Vi kjøpte det ___ bordet.", "Мы купили тот новый стол.", "nye", [["nytt", "после det — nye"], ["ny", "после det — nye"]]],
+        ["De ___ husene er dyre.", "Большие дома дорогие.", "store", [["stort", "после de — store"], ["stor", "после de — store"]]],
+        ["Den ___ jenta heter Mia.", "Маленькую девочку зовут Мия.", "lille", [["liten", "после den — lille"], ["små", "ед. ч. — lille"]]]
+      ],
+      "testOrder": [
+        ["den|gamle|naboen|er|syk", "Den gamle naboen er syk.", "Старый сосед болен."],
+        ["vi|liker|det|nye|kontoret", "Vi liker det nye kontoret.", "Нам нравится новый офис."]
+      ]
+    },
+    {
+      "id": "leddsetninger", "titleRu": "Придаточные предложения",
+      "explanationRu": "Придаточное начинается с союза: at, om, fordi, når, hvis, selv om, mens, som, da.\nВ придаточном прямой порядок: подлежащее — глагол: …fordi jeg er syk.\nNår — «когда» (регулярно или в будущем): Når jeg kommer hjem, spiser jeg. Da — «когда» об одном случае в прошлом: Da jeg kom til Norge, var det vinter.\nЕсли придаточное стоит первым, в главном сразу идёт глагол (V2): Hvis det regner, blir vi hjemme.\nТипичная ошибка: «Når jeg kommer hjem, jeg spiser» — после придаточного глагол идёт первым.",
+      "examples": [
+        { "no": "Når jeg er ferdig, ringer jeg deg.", "ru": "Когда я закончу, я тебе позвоню." },
+        { "no": "Da jeg var liten, bodde jeg i Kyiv.", "ru": "Когда я был маленьким, я жил в Киеве." },
+        { "no": "Hvis det regner, blir vi hjemme.", "ru": "Если пойдёт дождь, мы останемся дома." },
+        { "no": "Selv om jeg er sliten, trener jeg.", "ru": "Хотя я устал, я тренируюсь." }
+      ],
+      "choice": [
+        ["___ jeg var barn, bodde jeg i Iran.", "Когда я был ребёнком, я жил в Иране.", "Da", [["Når", "один период в прошлом — da"], ["Hvis", "hvis — если"]]],
+        ["___ jeg kommer hjem, lager jeg mat.", "Когда я прихожу домой, я готовлю.", "Når", [["Da", "регулярно — når"], ["Om", "om — ли"]]],
+        ["Hvis det regner, ___.", "Если пойдёт дождь, мы останемся дома.", "blir vi hjemme", [["vi blir hjemme", "после придаточного — сначала глагол"], ["vi hjemme blir", "после придаточного — сначала глагол"]]],
+        ["___ jeg er sliten, går jeg på jobb.", "Хотя я устал, я иду на работу.", "Selv om", [["Fordi", "противопоставление — selv om"], ["Hvis", "«хотя» — selv om"]]],
+        ["Jeg leser ___ barna sover.", "Я читаю, пока дети спят.", "mens", [["men", "men — но; «пока» — mens"], ["om", "om — ли"]]],
+        ["Når hun er ferdig, ___ hun meg.", "Когда она закончит, она мне позвонит.", "ringer", [["ringte", "будущее — presens: ringer"], ["ringe", "нужен presens"]]]
+      ],
+      "order": [
+        ["når|jeg|er|ferdig|ringer|jeg|deg", "Når jeg er ferdig, ringer jeg deg. / Jeg ringer deg når jeg er ferdig.", "Когда закончу, позвоню тебе."],
+        ["da|jeg|var|liten|bodde|jeg|i Kyiv", "Da jeg var liten, bodde jeg i Kyiv. / Jeg bodde i Kyiv da jeg var liten.", "Когда я был маленьким, я жил в Киеве."],
+        ["hvis|det|regner|blir|vi|hjemme", "Hvis det regner, blir vi hjemme. / Vi blir hjemme hvis det regner.", "Если будет дождь, мы останемся дома."],
+        ["selv om|jeg|er|sliten|trener|jeg", "Selv om jeg er sliten, trener jeg. / Jeg trener selv om jeg er sliten.", "Хотя я устал, я тренируюсь."],
+        ["jeg|leser|mens|barna|sover", "Jeg leser mens barna sover. / Mens barna sover, leser jeg.", "Я читаю, пока дети спят."]
+      ],
+      "testChoice": [
+        ["___ jeg kom til Norge, snakket jeg ikke norsk.", "Когда я приехал в Норвегию, я не говорил по-норвежски.", "Da", [["Når", "один раз в прошлом — da"], ["Hvis", "hvis — если"]]],
+        ["Hvis du har tid, ___ vi en kaffe.", "Если у тебя есть время, давай выпьем кофе.", "tar", [["tok", "условие в будущем — presens"], ["ta", "нужен presens"]]],
+        ["Hun jobber ___ hun er syk.", "Она работает, хотя болеет.", "selv om", [["fordi", "противопоставление — selv om"], ["hvis", "«хотя» — selv om"]]],
+        ["Vi spiser ___ vi ser på TV.", "Мы едим, пока смотрим телевизор.", "mens", [["men", "men — но"], ["da", "da — когда (один раз в прошлом)"]]]
+      ],
+      "testOrder": [
+        ["da|vi|kom|hjem|var|det|mørkt", "Da vi kom hjem, var det mørkt. / Det var mørkt da vi kom hjem.", "Когда мы пришли домой, было темно."],
+        ["når|det|snør|går|vi|på ski", "Når det snør, går vi på ski. / Vi går på ski når det snør.", "Когда идёт снег, мы катаемся на лыжах."]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "h-lyd",
+      "explanationRu": "h в начале слова — лёгкий выдох, тише русского «х»: hus, hei.\nВ сочетаниях hv и hj h не произносится: hva, hvor, hjem, hjelpe.\nЕсли не произнести h, получится другое слово: hav (море) — av (от).",
+      "examples": ["hus", "hei", "hund", "hva", "hjem", "hjelpe"],
+      "pairs": [{ "a": "hav", "b": "av", "ttsOk": true }, { "a": "hånd", "b": "ånd", "ttsOk": true }]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "В flyktning трудное сочетание -ktn-; в dialekt ударение на -lekt; в konsentrere — на -re-.",
+      "examples": ["flyktning", "dialekt", "konsentrere", "asylmottak", "selvstendig", "innvandrer"]
+    }
+  ]
+}

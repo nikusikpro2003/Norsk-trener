@@ -1,0 +1,102 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Жильё и мебель", "Как спросить дорогу", "Купля-продажа в интернете", "Сортировка мусора", "Иванов день"],
+  "summary": {
+    "aboutRu": "Глава о переезде: жильё и мебель, как спросить дорогу, купля-продажа в интернете, сортировка мусора и летний праздник Sankthans.",
+    "canDoRu": ["спросить дорогу и объяснить её", "сравнить квартиры и вещи (større, billigere)", "продать или купить вещь через интернет", "рассказать, куда сдавать разные отходы"],
+    "phrases": [
+      { "no": "Unnskyld, hvordan kommer jeg til stasjonen?", "ru": "Простите, как пройти к вокзалу?" },
+      { "no": "Ta til høyre i lyskrysset.", "ru": "На светофоре поверните направо." },
+      { "no": "Denne sofaen er billigere.", "ru": "Этот диван дешевле." },
+      { "no": "Hvor kan jeg levere gamle møbler?", "ru": "Куда можно сдать старую мебель?" },
+      { "no": "Vi er på vei!", "ru": "Мы уже едем!" },
+      { "no": "God sankthans!", "ru": "С Ивановым днём!" }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "adjektiv-komparativ-og-superlativ", "titleRu": "Степени сравнения прилагательных",
+      "explanationRu": "Сравнительная степень — -ere, превосходная — -est: billig – billigere – billigst.\nПосле den/det/de в превосходной -este: den billigste bilen.\nНеправильные: god – bedre – best, stor – større – størst, liten – mindre – minst, gammel – eldre – eldst, ung – yngre – yngst, tung – tyngre – tyngst, mange – flere – flest, mye – mer – mest.\nДлинные прилагательные (особенно на -sk) — с mer/mest: mer praktisk, mest praktisk.\n«Чем» — enn: Huset er større enn leiligheten.\nТипичная ошибка: «mer billigere» — сравнение не удваивают.",
+      "examples": [
+        { "no": "Denne sofaen er billigere.", "ru": "Этот диван дешевле." },
+        { "no": "Huset er større enn leiligheten.", "ru": "Дом больше квартиры." },
+        { "no": "Det er den beste løsningen.", "ru": "Это лучшее решение." },
+        { "no": "Det er mer praktisk å bo sentralt.", "ru": "Практичнее жить в центре." }
+      ],
+      "choice": [
+        ["Denne sofaen er ___ enn den.", "Этот диван дешевле того.", "billigere", [["mer billigere", "не удваивай: billigere"], ["billigst", "сравнение двух — billigere"]]],
+        ["Huset er ___ enn leiligheten.", "Дом больше квартиры.", "større", [["storere", "stor → større"], ["størst", "сравнение двух — større"]]],
+        ["Det er den ___ løsningen.", "Это лучшее решение.", "beste", [["godeste", "god → best → den beste"], ["bedre", "после den — превосходная: beste"]]],
+        ["Kommoden er ___ enn bordet.", "Комод тяжелее стола.", "tyngre", [["tungere", "tung → tyngre"], ["mer tung", "tung → tyngre"]]],
+        ["Det er ___ å bo sentralt.", "Практичнее жить в центре.", "mer praktisk", [["praktiskere", "на -sk — с mer: mer praktisk"], ["mer praktiskere", "не удваивай"]]],
+        ["Hun er den ___ i familien.", "Она самая младшая в семье.", "yngste", [["ungeste", "ung → yngst → den yngste"], ["yngre", "после den — превосходная"]]]
+      ],
+      "order": [
+        ["huset|er|større|enn|leiligheten", "Huset er større enn leiligheten.", "Дом больше квартиры."],
+        ["dette|er|den|beste|kafeen", "Dette er den beste kafeen.", "Это лучшее кафе."],
+        ["Oslo|er|større|enn|Bergen", "Oslo er større enn Bergen.", "Осло больше Бергена."],
+        ["hun|er|eldst|i familien", "Hun er eldst i familien. / I familien er hun eldst.", "Она старшая в семье."],
+        ["det|er|mer|praktisk|å bo|sentralt", "Det er mer praktisk å bo sentralt.", "Практичнее жить в центре."]
+      ],
+      "testChoice": [
+        ["Toget er ___ enn bussen.", "Поезд быстрее автобуса.", "raskere", [["mer raskere", "не удваивай"], ["raskest", "сравнение двух — raskere"]]],
+        ["Han er ___ enn broren.", "Он старше брата.", "eldre", [["gamlere", "gammel → eldre"], ["eldst", "сравнение двух — eldre"]]],
+        ["Det er den ___ leiligheten.", "Это самая маленькая квартира.", "minste", [["litteste", "liten → minst → den minste"], ["mindre", "после den — превосходная"]]],
+        ["Vi har ___ penger nå.", "Сейчас у нас больше денег.", "mer", [["flere", "деньги неисчисляемы — mer"], ["mest", "сравнение — mer"]]]
+      ],
+      "testOrder": [
+        ["sommeren|er|varmere|enn|våren", "Sommeren er varmere enn våren.", "Лето теплее весны."],
+        ["dette|er|det|dyreste|møbelet", "Dette er det dyreste møbelet.", "Это самый дорогой предмет мебели."]
+      ]
+    },
+    {
+      "id": "derfor-fordi", "titleRu": "Derfor и fordi",
+      "explanationRu": "Fordi — «потому что», вводит причину. Это союз придаточного, порядок слов прямой: Jeg ble hjemme fordi jeg var syk.\nDerfor — «поэтому», вводит следствие. Это наречие: Jeg var syk. Derfor ble jeg hjemme. После derfor — V2 (глагол перед подлежащим).\nТипичная ошибка: после derfor ставить подлежащее перед глаголом — «Derfor jeg ble hjemme».",
+      "examples": [
+        { "no": "Jeg var syk, derfor ble jeg hjemme.", "ru": "Я был болен, поэтому остался дома." },
+        { "no": "Jeg ble hjemme fordi jeg var syk.", "ru": "Я остался дома, потому что был болен." },
+        { "no": "Det regnet. Derfor tok vi bussen.", "ru": "Шёл дождь. Поэтому мы поехали на автобусе." },
+        { "no": "Vi tok bussen fordi det regnet.", "ru": "Мы поехали на автобусе, потому что шёл дождь." }
+      ],
+      "choice": [
+        ["Det regnet, ___ tok vi bussen.", "Шёл дождь, поэтому мы поехали на автобусе.", "derfor", [["fordi", "следствие — derfor"], ["men", "здесь не противопоставление"]]],
+        ["Vi tok bussen ___ det regnet.", "Мы поехали на автобусе, потому что шёл дождь.", "fordi", [["derfor", "причина — fordi"], ["så", "причина — fordi"]]],
+        ["Jeg er syk. Derfor ___ hjemme.", "Я болен. Поэтому я останусь дома.", "blir jeg", [["jeg blir", "после derfor — V2: blir jeg"], ["jeg bli", "V2 и presens"]]],
+        ["Han flyttet fordi ___ ny jobb.", "Он переехал, потому что получил новую работу.", "han fikk", [["fikk han", "после fordi — прямой порядок"], ["han få", "нужно прошедшее: fikk"]]],
+        ["Leiligheten er dyr. ___ leter vi etter en ny.", "Квартира дорогая. Поэтому мы ищем новую.", "Derfor", [["Fordi", "следствие — derfor"], ["Hvis", "hvis — если"]]],
+        ["Vi kjøpte sofaen ___ den var billig.", "Мы купили диван, потому что он был дешёвый.", "fordi", [["derfor", "причина — fordi"], ["så", "причина — fordi"]]]
+      ],
+      "order": [
+        ["jeg|var|syk|derfor|ble|jeg|hjemme", "Jeg var syk, derfor ble jeg hjemme.", "Я был болен, поэтому остался дома."],
+        ["jeg|ble|hjemme|fordi|jeg|var|syk", "Jeg ble hjemme fordi jeg var syk. / Fordi jeg var syk, ble jeg hjemme.", "Я остался дома, потому что был болен."],
+        ["derfor|tok|vi|bussen", "Derfor tok vi bussen. / Vi tok derfor bussen.", "Поэтому мы поехали на автобусе."],
+        ["vi|flytter|fordi|huset|er|for|lite", "Vi flytter fordi huset er for lite. / Fordi huset er for lite, flytter vi.", "Мы переезжаем, потому что дом слишком маленький."],
+        ["derfor|må|vi|kaste|møblene", "Derfor må vi kaste møblene. / Vi må derfor kaste møblene.", "Поэтому нам надо выбросить мебель."]
+      ],
+      "testChoice": [
+        ["Bussen var sen, ___ kom jeg for sent.", "Автобус опоздал, поэтому я опоздал.", "derfor", [["fordi", "следствие — derfor"], ["men", "не противопоставление"]]],
+        ["Jeg kom for sent ___ bussen var sen.", "Я опоздал, потому что автобус задержался.", "fordi", [["derfor", "причина — fordi"], ["så", "причина — fordi"]]],
+        ["Det er glatt. Derfor ___ forsiktig.", "Скользко. Поэтому мы идём осторожно.", "går vi", [["vi går", "после derfor — V2"], ["vi gå", "V2 и presens"]]],
+        ["Hun er glad fordi ___ fått jobb.", "Она рада, потому что получила работу.", "hun har", [["har hun", "после fordi — прямой порядок"], ["hun ha", "нужно har"]]]
+      ],
+      "testOrder": [
+        ["det|var|kaldt|derfor|tente|vi|bål", "Det var kaldt, derfor tente vi bål.", "Было холодно, поэтому мы разожгли костёр."],
+        ["vi|tente|bål|fordi|det|var|kaldt", "Vi tente bål fordi det var kaldt. / Fordi det var kaldt, tente vi bål.", "Мы разожгли костёр, потому что было холодно."]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "ng-lyden",
+      "explanationRu": "ng — один носовой звук, как в английском sing; g после n отдельно не произносится: ting, lang, penger.\nПеред k звук тот же: tenke.",
+      "examples": ["ting", "lang", "penger", "sang", "tenke", "synge"],
+      "pairs": [{ "a": "sang", "b": "sand", "ttsOk": true }, { "a": "ting", "b": "tind", "ttsOk": true }]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "В tilhenger ударение на til; в kommode — на -mo-; в sankthanskveld — на sankt.",
+      "examples": ["tilhenger", "kommode", "sankthanskveld", "malingsboks", "leveringssted", "rørlegger"]
+    }
+  ]
+}

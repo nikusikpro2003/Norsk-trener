@@ -1,0 +1,102 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Учить норвежский", "Планы", "Работа и свободное время", "Вещи в классе"],
+  "summary": {
+    "aboutRu": "Глава о курсах норвежского: как учить язык, что делать на уроке, планы на будущее, работа и свободное время. Ещё — вещи в классе.",
+    "canDoRu": ["попросить повторить или говорить медленнее", "рассказать о своих планах", "сказать, что ты умеешь и что тебе нужно сделать", "договориться о встрече"],
+    "phrases": [
+      { "no": "Kan du snakke langsomt?", "ru": "Можешь говорить медленно?" },
+      { "no": "Hva betyr dette ordet?", "ru": "Что значит это слово?" },
+      { "no": "Jeg vil lære mer norsk.", "ru": "Я хочу выучить норвежский лучше." },
+      { "no": "Etter kurset skal jeg jobbe.", "ru": "После курсов я буду работать." },
+      { "no": "Passer det på fredag?", "ru": "Удобно в пятницу?" },
+      { "no": "Vi ses i morgen!", "ru": "Увидимся завтра!" }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "infinitiv", "titleRu": "Инфинитив",
+      "explanationRu": "Инфинитив — словарная форма глагола, обычно с å: å snakke, å bo.\nПосле многих глаголов и выражений идёт å + инфинитив: Jeg liker å lese. Det er gøy å lære.\nПосле модальных глаголов (kan, vil, må, skal, bør) инфинитив стоит без å: Jeg kan lese.\nkomme til å + инфинитив — будущее, прогноз: Det kommer til å regne.\nТипичная ошибка: ставить å после модального глагола — «Jeg kan å snakke».",
+      "examples": [
+        { "no": "Jeg liker å bake.", "ru": "Я люблю печь." },
+        { "no": "Det er vanskelig å stave navnet.", "ru": "Имя трудно написать по буквам." },
+        { "no": "Hun kan snakke tre språk.", "ru": "Она говорит на трёх языках." },
+        { "no": "Vi pleier å spise klokka fem.", "ru": "Обычно мы едим в пять." }
+      ],
+      "choice": [
+        ["Jeg liker ___ brød.", "Я люблю печь хлеб.", "å bake", [["bake", "после liker нужно å: liker å bake"], ["baker", "после liker — å + инфинитив"]]],
+        ["Hun kan ___ norsk.", "Она умеет говорить по-норвежски.", "snakke", [["å snakke", "после kan — инфинитив без å"], ["snakker", "после kan — инфинитив"]]],
+        ["Det er gøy ___ nye ord.", "Учить новые слова весело.", "å lære", [["lære", "после det er gøy нужно å"], ["lærer", "нужен инфинитив с å"]]],
+        ["Vi pleier ___ middag klokka fem.", "Обычно мы ужинаем в пять.", "å spise", [["spise", "pleie требует å: pleier å spise"], ["spiser", "нужен инфинитив с å"]]],
+        ["Jeg vil ___ hjem nå.", "Я хочу поехать домой.", "dra", [["å dra", "после vil — без å"], ["drar", "после vil — инфинитив"]]],
+        ["Det kommer til å ___ fint.", "Будет хорошо.", "bli", [["blir", "после til å — инфинитив"], ["å bli", "å уже есть: kommer til å bli"]]]
+      ],
+      "order": [
+        ["jeg|liker|å lese", "Jeg liker å lese.", "Я люблю читать."],
+        ["hun|kan|snakke|tysk", "Hun kan snakke tysk. / Tysk kan hun snakke.", "Она умеет говорить по-немецки."],
+        ["det|er|vanskelig|å stave", "Det er vanskelig å stave.", "Писать по буквам трудно."],
+        ["vi|pleier|å gå|på tur", "Vi pleier å gå på tur.", "Мы обычно ходим гулять."],
+        ["det|kommer til å|regne", "Det kommer til å regne.", "Будет дождь."]
+      ],
+      "testChoice": [
+        ["Jeg prøver ___.", "Я пытаюсь понять.", "å forstå", [["forstå", "после prøver нужно å"], ["forstår", "нужен инфинитив с å"]]],
+        ["Du må ___ lekser.", "Тебе надо делать уроки.", "gjøre", [["å gjøre", "после må — без å"], ["gjør", "после må — инфинитив"]]],
+        ["Hun liker ___ på tur.", "Она любит ходить гулять.", "å gå", [["gå", "после liker — å"], ["går", "нужен å + инфинитив"]]],
+        ["Vi skal ___ i morgen.", "Завтра мы будем печь.", "bake", [["å bake", "после skal — без å"], ["baker", "после skal — инфинитив"]]]
+      ],
+      "testOrder": [
+        ["jeg|prøver|å huske|ordene", "Jeg prøver å huske ordene.", "Я пытаюсь запомнить слова."],
+        ["det|er|gøy|å bake", "Det er gøy å bake.", "Печь — это весело."]
+      ]
+    },
+    {
+      "id": "modalverb", "titleRu": "Модальные глаголы",
+      "explanationRu": "Модальные глаголы: kan (могу, умею), vil (хочу), må (должен, надо), skal (собираюсь, буду), bør (следует).\nВ presens у них нет -r: kan, vil, må, skal, bør — одна форма для всех лиц.\nПосле них — инфинитив без å: Jeg må jobbe.\nВ вопросе модальный глагол стоит первым: Kan du hjelpe meg?\nТипичная ошибка: «Jeg kan å svømme» или «Jeg vil går» — после модального только инфинитив без å.",
+      "examples": [
+        { "no": "Kan du hjelpe meg?", "ru": "Можешь мне помочь?" },
+        { "no": "Jeg vil lære norsk.", "ru": "Я хочу выучить норвежский." },
+        { "no": "Vi må gå nå.", "ru": "Нам надо идти." },
+        { "no": "Du bør hvile.", "ru": "Тебе стоит отдохнуть." }
+      ],
+      "choice": [
+        ["Jeg ___ svømme.", "Я умею плавать.", "kan", [["kanner", "модальные глаголы без -r: kan"], ["kan å", "после kan — без å"]]],
+        ["Vi ___ gå nå, bussen kommer.", "Нам надо идти, автобус идёт.", "må", [["måer", "модальные глаголы без -r: må"], ["må å", "после må — без å"]]],
+        ["Hun vil ___ lege.", "Она хочет стать врачом.", "bli", [["blir", "после vil — инфинитив"], ["å bli", "после vil — без å"]]],
+        ["___ du hjelpe meg?", "Можешь мне помочь?", "Kan", [["Kanner", "модальный глагол без -r: Kan"], ["Du kan", "в вопросе модальный глагол первым: Kan du …?"]]],
+        ["Du ___ hvile litt.", "Тебе следует немного отдохнуть.", "bør", [["børr", "правописание: bør"], ["bør å", "после bør — без å"]]],
+        ["I morgen ___ vi bake.", "Завтра мы будем печь.", "skal", [["skaller", "модальный глагол без -r"], ["skal å", "после skal — без å"]]]
+      ],
+      "order": [
+        ["kan|du|hjelpe|meg", "Kan du hjelpe meg?", "Можешь мне помочь?"],
+        ["jeg|vil|lære|norsk", "Jeg vil lære norsk. / Norsk vil jeg lære.", "Я хочу выучить норвежский."],
+        ["vi|må|gå|nå", "Vi må gå nå. / Nå må vi gå.", "Нам надо идти."],
+        ["du|bør|sove|mer", "Du bør sove mer.", "Тебе стоит больше спать."],
+        ["i morgen|skal|vi|bake", "I morgen skal vi bake. / Vi skal bake i morgen.", "Завтра мы будем печь."]
+      ],
+      "testChoice": [
+        ["Jeg ___ ikke komme i dag.", "Я не могу прийти сегодня.", "kan", [["kanner", "без -r"], ["kan å", "без å"]]],
+        ["___ du ha kaffe?", "Хочешь кофе?", "Vil", [["Viller", "модальный глагол без -r"], ["Du vil", "в вопросе глагол первым"]]],
+        ["Vi ___ jobbe i helga.", "Мы должны работать на выходных.", "må", [["måer", "без -r"], ["må å", "без å"]]],
+        ["Hun skal ___ i morgen.", "Завтра она уезжает.", "dra", [["drar", "после skal — инфинитив"], ["å dra", "без å"]]]
+      ],
+      "testOrder": [
+        ["vil|du|bli med", "Vil du bli med?", "Хочешь пойти с нами?"],
+        ["jeg|må|jobbe|i dag", "Jeg må jobbe i dag. / I dag må jeg jobbe.", "Сегодня мне надо работать."]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "e-lyd",
+      "explanationRu": "Долгое e — узкий звук, ближе к русскому «и» с оттенком «е»: se, le. Краткое e — открытое, как «э»: penn, venn.\nБезударное e в конце слова — слабое, почти как в «тётя»: jente, kake.",
+      "examples": ["se", "le", "sted", "penn", "venn", "jente", "kake"],
+      "pairs": [{ "a": "hel", "b": "hell", "ttsOk": true }, { "a": "vet", "b": "vett", "ttsOk": true }]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "В gjenta gj читается как «й»; в hverandre h не произносится; в muntlig и skriftlig конечное g не слышно.",
+      "examples": ["gjenta", "hverandre", "muntlig", "skriftlig", "forskjellig", "presskanne"]
+    }
+  ]
+}

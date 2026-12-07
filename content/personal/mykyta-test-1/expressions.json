@@ -1,0 +1,78 @@
+{
+  "items": [
+    { "type": "expression", "word": "Vi vil gjerne …", "ru": "Мы бы хотели … (вежливо)",
+      "explanationRu": "Вежливая просьба или желание: Vi vil gjerne bestille — «Мы бы хотели заказать». Gjerne смягчает vil; без него звучит резче («мы хотим»). С одним человеком — Jeg vil gjerne …",
+      "examples": [{ "no": "Vi vil gjerne ha et bord til fire.", "ru": "Нам бы столик на четверых." }],
+      "meaningOptions": ["Мы должны …", "Мы уже сделали …", "Мы не можем …"] },
+
+    { "type": "expression", "word": "Det kommer an på …", "ru": "Это зависит от …",
+      "explanationRu": "Ответ «смотря как»: Det kommer an på været — «Зависит от погоды». Можно и без продолжения: Det kommer an på. — «Смотря как.»",
+      "examples": [{ "no": "Går vi på tur i morgen? — Det kommer an på været.", "ru": "Пойдём завтра в поход? — Зависит от погоды." }],
+      "meaningOptions": ["Это не важно.", "Это случилось из-за …", "Это приходит к …"] },
+
+    { "type": "expression", "word": "Jeg pleier å …", "ru": "Я обычно …",
+      "explanationRu": "О привычке: Jeg pleier å gå tur om kvelden — «Я обычно гуляю вечером». После pleier — å + инфинитив. В прошлом: Jeg pleide å … — «Раньше я обычно …».",
+      "examples": [{ "no": "Jeg pleier å drikke kaffe om morgenen.", "ru": "Утром я обычно пью кофе." }],
+      "meaningOptions": ["Я собираюсь …", "Мне нравится …", "Я учусь …"] },
+
+    { "type": "expression", "word": "Jeg har lyst til å …", "ru": "Мне хочется …", "linkedItemId": "expr-ha-lyst-til-aa",
+      "explanationRu": "Желание сделать что-то: Jeg har lyst til å reise. Мягче и разговорнее, чем vil. Har du lyst til å …? — приглашение: «Хочешь …?». Har lyst på + существительное: Jeg har lyst på is.",
+      "examples": [{ "no": "Har du lyst til å bli med på kino?", "ru": "Хочешь пойти со мной в кино?" }],
+      "meaningOptions": ["Мне нужно …", "Мне надоело …", "Я боюсь …"] },
+
+    { "type": "expression", "word": "Jeg har tenkt (til) å …", "ru": "Я собираюсь / планирую …",
+      "explanationRu": "О плане на будущее: Jeg har tenkt å flytte — «Я собираюсь переехать». Til можно ставить, можно нет. Не путать с Jeg har tenkt på … — «Я думал о …».",
+      "examples": [{ "no": "Jeg har tenkt å ta førerkort i år.", "ru": "В этом году я собираюсь получить права." }],
+      "meaningOptions": ["Я раньше думал …", "Я забыл …", "Я сомневаюсь …"] },
+
+    { "type": "expression", "word": "Det går bra.", "ru": "Всё хорошо / нормально.", "linkedItemId": "expr-det-gaar-bra",
+      "explanationRu": "Ответ на Hvordan går det? — «Как дела?» — «Нормально». Также «всё в порядке, ничего страшного»: Beklager! — Det går bra. В прошлом: Det gikk bra — «Всё прошло хорошо».",
+      "examples": [{ "no": "Hvordan går det? — Det går bra, takk.", "ru": "Как дела? — Хорошо, спасибо." }],
+      "meaningOptions": ["Иди осторожно.", "Всё плохо.", "Пойдём вместе."] },
+
+    { "type": "expression", "word": "Hva synes du om …?", "ru": "Что ты думаешь о …? (как тебе …?)",
+      "explanationRu": "Спросить мнение: Hva synes du om filmen? Synes — о личном мнении, впечатлении. Tro — предполагать, верить: Jeg tror det regner i morgen.",
+      "examples": [{ "no": "Hva synes du om den nye jobben?", "ru": "Как тебе новая работа?" }],
+      "meaningOptions": ["Что ты знаешь о …?", "Что ты видишь в …?", "Где ты нашёл …?"] },
+
+    { "type": "expression", "word": "Jeg er enig. / Jeg er ikke enig.", "ru": "Я согласен. / Я не согласен.",
+      "explanationRu": "Согласие или несогласие. С кем — med: Jeg er enig med deg. В чём — i: Jeg er enig i det. Мягко: Jeg er ikke helt enig — «Я не совсем согласен».",
+      "examples": [{ "no": "Jeg er enig med deg, det er for dyrt.", "ru": "Я с тобой согласен, это слишком дорого." }],
+      "meaningOptions": ["Я готов. / Я не готов.", "Я уверен. / Я не уверен.", "Я один. / Я не один."] },
+
+    { "type": "expression", "word": "Jeg skjønner. / Jeg forstår.", "ru": "Я понимаю. / Понятно.",
+      "explanationRu": "Показать, что понял. Skjønner — разговорнее, forstår — нейтральнее. Если не понял: Jeg skjønner ikke — «Не понимаю».",
+      "examples": [{ "no": "Bussen er forsinket. — Jeg skjønner.", "ru": "Автобус опаздывает. — Понятно." }],
+      "meaningOptions": ["Я слышу.", "Я помню.", "Я вижу."] },
+
+    { "type": "expression", "word": "Jeg vet ikke.", "ru": "Я не знаю.", "linkedItemId": "expr-jeg-vet-ikke",
+      "explanationRu": "Нет информации: vite — знать факт (vet, visste, har visst). Знать человека — kjenne: Jeg kjenner ham. Уметь — kunne: Jeg kan norsk.",
+      "examples": [{ "no": "Når kommer toget? — Jeg vet ikke.", "ru": "Когда придёт поезд? — Не знаю." }],
+      "meaningOptions": ["Я не могу.", "Я не хочу.", "Я не помню."] },
+
+    { "type": "expression", "word": "Skjønner du?", "ru": "Понимаешь?",
+      "explanationRu": "Разговорный вопрос: понял ли собеседник. Вежливее и нейтральнее: Forstår du? В конце объяснения часто просто Skjønner?",
+      "examples": [{ "no": "Du må trykke her først, skjønner du?", "ru": "Сначала нажми здесь, понимаешь?" }],
+      "meaningOptions": ["Ты слышишь?", "Ты знаешь?", "Ты видишь?"] },
+
+    { "type": "expression", "word": "Vær så snill.", "ru": "Пожалуйста (просьба).",
+      "explanationRu": "«Пожалуйста» в просьбе, обычно в конце: Hjelp meg, vær så snill. В магазине и кафе норвежцы чаще говорят просто takk. Отвечая на «спасибо» — Vær så god / Bare hyggelig.",
+      "examples": [{ "no": "Kan du lukke døra, vær så snill?", "ru": "Закрой, пожалуйста, дверь." }],
+      "meaningOptions": ["Не за что.", "Будь осторожен.", "Добро пожаловать."] },
+
+    { "type": "expression", "word": "Er du sikker?", "ru": "Ты уверен?",
+      "explanationRu": "Переспросить, точно ли так: Er du sikker? Ответ — Ja, helt sikker. Sikker på at … — уверен, что …: Jeg er sikker på at hun kommer.",
+      "examples": [{ "no": "Er du sikker på at butikken er åpen?", "ru": "Ты уверен, что магазин открыт?" }],
+      "meaningOptions": ["Ты готов?", "Ты в безопасности?", "Ты согласен?"] },
+
+    { "type": "expression", "word": "å ha rett", "ru": "быть правым (Du har rett. — Ты прав.)", "linkedItemId": "expr-ha-rett",
+      "explanationRu": "Быть правым: Du har rett — «Ты прав». Не путать с ha rett til — «иметь право на»: Du har rett til hjelp.",
+      "examples": [{ "no": "Du har rett, det var min feil.", "ru": "Ты прав, это была моя ошибка." }],
+      "meaningOptions": ["иметь право на", "быть правой рукой", "ошибаться"] },
+
+    { "type": "expression", "word": "Tårene trillet.", "ru": "Текли слёзы.",
+      "explanationRu": "Описание: слёзы катились по щекам. Trille — катиться. Часто: Tårene trillet nedover kinnene. Проще сказать: Hun gråt — «Она плакала».",
+      "examples": [{ "no": "Da hun leste brevet, trillet tårene.", "ru": "Когда она читала письмо, текли слёзы." }],
+      "meaningOptions": ["Шёл сильный дождь.", "Все смеялись.", "Глаза закрылись."] }
+  ]
+}

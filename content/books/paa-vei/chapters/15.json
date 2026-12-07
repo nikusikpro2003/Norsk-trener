@@ -1,0 +1,77 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Праздники и торжества", "Семейные события", "Приглашения и благодарственные открытки", "Сверхурочные и отгулы", "Чувства и жизненные навыки", "Открыть своё дело"],
+  "summary": {
+    "aboutRu": "Глава о праздниках и событиях: праздники и торжества, семейные события, приглашения и открытки с благодарностью, сверхурочная работа и отгулы, чувства и жизненные навыки, открытие своего дела.",
+    "canDoRu": ["пригласить на праздник и ответить на приглашение", "поздравить и поблагодарить", "рассказать о семейных традициях", "рассказать о планах открыть своё дело"],
+    "phrases": [
+      { "no": "Vi inviterer deg til bursdagsfest!", "ru": "Приглашаем тебя на день рождения!" },
+      { "no": "Takk for invitasjonen, vi kommer gjerne.", "ru": "Спасибо за приглашение, мы с радостью придём." },
+      { "no": "Gratulerer med dagen!", "ru": "С днём рождения!" },
+      { "no": "Takk for gaven!", "ru": "Спасибо за подарок!" },
+      { "no": "Jeg avspaserer på fredag.", "ru": "В пятницу я беру отгул." },
+      { "no": "Ta det med ro!", "ru": "Не спеши, успокойся!" }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "leddsetninger-med-ikke-alltid-aldri", "titleRu": "Ikke, alltid, aldri в придаточных",
+      "explanationRu": "В придаточном (после at, om, fordi, når, hvis, som и вопросительных слов) ikke, alltid, aldri, ofte стоят ПЕРЕД глаголом: …fordi jeg ikke har tid.\nВ главном предложении они стоят ПОСЛЕ глагола: Jeg har ikke tid.\nСравни: Han kommer aldri. — Jeg vet at han aldri kommer.\nТипичная ошибка: переносить порядок главного предложения в придаточное — «…at han kommer ikke».",
+      "examples": [
+        { "no": "Jeg har ikke tid.", "ru": "У меня нет времени." },
+        { "no": "Jeg kommer ikke fordi jeg ikke har tid.", "ru": "Я не приду, потому что у меня нет времени." },
+        { "no": "Hun sier at hun alltid feirer jul hjemme.", "ru": "Она говорит, что всегда празднует Рождество дома." },
+        { "no": "Vi vet at han aldri kommer for sent.", "ru": "Мы знаем, что он никогда не опаздывает." }
+      ],
+      "choice": [
+        ["Jeg kommer ikke fordi jeg ___ tid.", "Я не приду, потому что у меня нет времени.", "ikke har", [["har ikke", "в придаточном ikke перед глаголом"], ["ikke ha", "нужен presens"]]],
+        ["Hun sier at hun ___ jul hjemme.", "Она говорит, что всегда празднует Рождество дома.", "alltid feirer", [["feirer alltid", "в придаточном alltid перед глаголом"], ["alltid feire", "нужен presens"]]],
+        ["Han ___ for sent.", "Он никогда не опаздывает.", "kommer aldri", [["aldri kommer", "в главном предложении aldri после глагола"], ["kommer ikke aldri", "двойное отрицание"]]],
+        ["Jeg vet at han ___ for sent.", "Я знаю, что он никогда не опаздывает.", "aldri kommer", [["kommer aldri", "в придаточном aldri перед глаголом"], ["aldri komme", "нужен presens"]]],
+        ["Vi gikk hjem fordi festen ___ gøy.", "Мы ушли домой, потому что на празднике было невесело.", "ikke var", [["var ikke", "в придаточном ikke перед глаголом"], ["ikke være", "нужно прошедшее: var"]]],
+        ["Det er en gave som ___ mye.", "Это подарок, который стоит недорого.", "ikke koster", [["koster ikke", "в придаточном ikke перед глаголом"], ["ikke koste", "нужен presens"]]]
+      ],
+      "order": [
+        ["jeg|kommer|ikke|fordi|jeg|ikke|har|tid", "Jeg kommer ikke fordi jeg ikke har tid.", "Я не приду, потому что у меня нет времени."],
+        ["hun|sier|at|hun|alltid|feirer|jul|hjemme", "Hun sier at hun alltid feirer jul hjemme.", "Она говорит, что всегда празднует Рождество дома."],
+        ["vi|vet|at|han|aldri|kommer|for sent", "Vi vet at han aldri kommer for sent.", "Мы знаем, что он никогда не опаздывает."],
+        ["jeg|lurer på|om|hun|ikke|liker|gaven", "Jeg lurer på om hun ikke liker gaven.", "Интересно, не нравится ли ей подарок."],
+        ["hun|jobber|ikke|i dag", "Hun jobber ikke i dag. / I dag jobber hun ikke.", "Сегодня она не работает."]
+      ],
+      "testChoice": [
+        ["Han er lei seg fordi han ___ invitasjon.", "Он расстроен, потому что не получил приглашения.", "ikke fikk", [["fikk ikke", "в придаточном ikke перед глаголом"], ["ikke få", "нужно прошедшее"]]],
+        ["Jeg ___ julebord.", "Я никогда не хожу на корпоративы.", "går aldri på", [["aldri går på", "в главном aldri после глагола"], ["går på aldri", "aldri сразу после глагола"]]],
+        ["Hun sier at hun ___ på jobb.", "Она говорит, что никогда не спит на работе.", "aldri sover", [["sover aldri", "в придаточном aldri перед глаголом"], ["aldri sove", "нужен presens"]]],
+        ["Det er en kafé som ___.", "Это кафе, которое никогда не закрывается.", "aldri stenger", [["stenger aldri", "в придаточном aldri перед глаголом"], ["aldri stenge", "нужен presens"]]]
+      ],
+      "testOrder": [
+        ["jeg|vet|at|hun|ikke|kommer", "Jeg vet at hun ikke kommer.", "Я знаю, что она не придёт."],
+        ["vi|feirer|alltid|jul|sammen", "Vi feirer alltid jul sammen.", "Мы всегда празднуем Рождество вместе."]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "k-r",
+      "explanationRu": "kr — слитно, без вставного гласного: krav, krangle, kropp.\nСравни kr и gr: kro (трактир) — gro (расти).",
+      "examples": ["krav", "krangle", "kropp", "kreve", "krone", "krus"],
+      "pairs": [{ "a": "kro", "b": "gro", "ttsOk": true }]
+    },
+    {
+      "id": "g-r",
+      "explanationRu": "gr — звонкое g и сразу r, без гласного между ними: gratis, grønn, gråte.",
+      "examples": ["gratis", "grønn", "gråte", "grei", "gruppe", "grøt"]
+    },
+    {
+      "id": "l-d",
+      "explanationRu": "ld часто звучит как ll — d не слышно: kald [kall], holde [holle], kveld [kvell].",
+      "examples": ["kald", "holde", "kveld", "melde", "eldre"]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "В gründer ü звучит как y; в festkledd d не слышно; в avspasere ударение на -se-.",
+      "examples": ["gründer", "festkledd", "avspasere", "høytid", "svigerforeldre", "tradisjonell"]
+    }
+  ]
+}

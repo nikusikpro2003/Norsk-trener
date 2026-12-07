@@ -1,0 +1,102 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Детский сад", "Образование", "Школьные предметы", "Собственный выбор и гражданская позиция", "Родительское собрание", "Образование из-за рубежа", "Признание неформальных навыков", "Профессии в школе"],
+  "summary": {
+    "aboutRu": "Глава о детском саде, школе и образовании: школьные предметы, родительское собрание, выбор образования, признание иностранного диплома и навыков, профессии в школе.",
+    "canDoRu": ["рассказать о детском саде и школе своих детей", "понять приглашение на родительское собрание", "рассказать о своём образовании", "спросить о признании диплома и навыков"],
+    "phrases": [
+      { "no": "Barnehagen er åpen fra sju til fem.", "ru": "Детский сад открыт с семи до пяти." },
+      { "no": "Vi har foreldremøte på tirsdag.", "ru": "Во вторник у нас родительское собрание." },
+      { "no": "Hun går på videregående skole.", "ru": "Она учится в старшей школе." },
+      { "no": "Jeg vil få godkjent utdanningen min.", "ru": "Я хочу, чтобы моё образование признали." },
+      { "no": "Han er i lære som snekker.", "ru": "Он учеником у плотника." },
+      { "no": "Jeg må stikke!", "ru": "Мне пора бежать!" }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "kvantorer-mengdeord", "titleRu": "Количественные слова",
+      "explanationRu": "Количественные слова: mange (много — исчисляемое), mye (много — неисчисляемое), få (мало — исчисляемое), lite (мало — неисчисляемое), noen (несколько, какие-то), ingen (никто, никакой), alle (все), hver (каждый), litt (немного), flere (несколько, больше).\nmange barn, mye tid; få elever, lite penger.\nhver + ед. ч.: hver dag; со словами среднего рода — hvert: hvert år.\nТипичная ошибка: «mange tid», «mye barn» — как русское «много» для всего.",
+      "examples": [
+        { "no": "Det er mange barn i barnehagen.", "ru": "В детском саду много детей." },
+        { "no": "Vi har lite tid.", "ru": "У нас мало времени." },
+        { "no": "Hver elev får en bok.", "ru": "Каждый ученик получает книгу." },
+        { "no": "Ingen kom for sent.", "ru": "Никто не опоздал." }
+      ],
+      "choice": [
+        ["Det er ___ barn i klassen.", "В классе много детей.", "mange", [["mye", "дети исчисляемы — mange"], ["lite", "lite — мало (неисчисляемое)"]]],
+        ["Vi har ___ tid i dag.", "Сегодня у нас мало времени.", "lite", [["få", "время неисчисляемо — lite"], ["noen", "noen — несколько"]]],
+        ["___ elev får en datamaskin.", "Каждый ученик получает компьютер.", "Hver", [["Alle", "alle + мн. ч.: alle elever"], ["Hvert", "elev — общий род: hver"]]],
+        ["Hun har ___ venner her.", "У неё мало друзей здесь.", "få", [["lite", "друзья исчисляемы — få"], ["litt", "litt — немного (неисчисляемое)"]]],
+        ["Det koster ___ penger.", "Это стоит много денег.", "mye", [["mange", "деньги неисчисляемы — mye"], ["flere", "много денег — mye"]]],
+        ["___ kom for sent.", "Никто не опоздал.", "Ingen", [["Ikke noen", "в начале предложения — Ingen"], ["Alle", "alle — все; нужно «никто»"]]]
+      ],
+      "order": [
+        ["det|er|mange|barn|her", "Det er mange barn her. / Her er det mange barn.", "Здесь много детей."],
+        ["vi|har|lite|tid", "Vi har lite tid.", "У нас мало времени."],
+        ["hver|elev|får|en bok", "Hver elev får en bok.", "Каждый ученик получает книгу."],
+        ["ingen|kom|for sent", "Ingen kom for sent.", "Никто не опоздал."],
+        ["alle|barna|leker|ute", "Alle barna leker ute. / Ute leker alle barna.", "Все дети играют на улице."]
+      ],
+      "testChoice": [
+        ["Vi har ___ lekser i dag.", "Сегодня у нас много уроков.", "mange", [["mye", "lekser — исчисляемые: mange"], ["lite", "lite — мало"]]],
+        ["Det er ___ melk igjen.", "Осталось мало молока.", "lite", [["få", "молоко неисчисляемо — lite"], ["mange", "мало — lite"]]],
+        ["Barnehagen er åpen ___ dag.", "Детский сад открыт каждый день.", "hver", [["hvert", "dag — общий род: hver"], ["alle", "alle + мн. ч."]]],
+        ["___ år feirer vi 17. mai.", "Каждый год мы празднуем 17 мая.", "Hvert", [["Hver", "år — средний род: hvert"], ["Alle", "alle + мн. ч."]]]
+      ],
+      "testOrder": [
+        ["hun|har|mange|venner", "Hun har mange venner.", "У неё много друзей."],
+        ["vi|har|mye|å gjøre", "Vi har mye å gjøre.", "У нас много дел."]
+      ]
+    },
+    {
+      "id": "som-setninger", "titleRu": "Придаточные с som",
+      "explanationRu": "Som — «который»: вводит придаточное, описывающее существительное: Læreren som underviser oss, er snill.\nSom не меняется по роду и числу: mannen som, huset som, barna som.\nВ придаточном с som прямой порядок; ikke, alltid стоят перед глаголом: en elev som ikke kommer.\nЕсли som — дополнение, его можно опустить: Boka (som) jeg leser, er god.\nТипичная ошибка: «Mannen hvem bor her» — по-норвежски только som.",
+      "examples": [
+        { "no": "Læreren som underviser oss, er snill.", "ru": "Учитель, который нас учит, добрый." },
+        { "no": "Barna som går i barnehagen, leker mye.", "ru": "Дети, которые ходят в детский сад, много играют." },
+        { "no": "Boka jeg leser, er spennende.", "ru": "Книга, которую я читаю, интересная." },
+        { "no": "Det er en jobb som passer meg.", "ru": "Это работа, которая мне подходит." }
+      ],
+      "choice": [
+        ["Læreren ___ underviser oss, heter Kari.", "Учительницу, которая нас учит, зовут Кари.", "som", [["hvem", "«который» — som"], ["hva", "«который» — som"]]],
+        ["Det er en elev som ___ presis.", "Это ученик, который никогда не приходит вовремя.", "aldri kommer", [["kommer aldri", "в придаточном aldri перед глаголом"], ["aldri komme", "нужен presens"]]],
+        ["Vi har en lærer ___ snakker russisk.", "У нас есть учитель, который говорит по-русски.", "som", [["hvem", "«который» — som"], ["at", "at — что; «который» — som"]]],
+        ["Boka ___ jeg leser, er spennende.", "Книга, которую я читаю, интересная.", "som", [["hva", "«которую» — som (или без слова)"], ["hvilken", "«которую» — som"]]],
+        ["Barna som ___ i barnehagen, er glade.", "Дети, которые ходят в детский сад, весёлые.", "går", [["gå", "нужен presens"], ["gikk", "о настоящем — presens"]]],
+        ["Det er en jobb som ___ meg.", "Это работа, которая мне подходит.", "passer", [["passe", "нужен presens"], ["passende", "passende — прилагательное; нужен глагол passer"]]]
+      ],
+      "order": [
+        ["læreren|som|underviser|oss|er|snill", "Læreren som underviser oss, er snill.", "Учитель, который нас учит, добрый."],
+        ["boka|jeg|leser|er|spennende", "Boka jeg leser, er spennende.", "Книга, которую я читаю, интересная."],
+        ["det|er|en|jobb|som|passer|meg", "Det er en jobb som passer meg.", "Это работа, которая мне подходит."],
+        ["barna|som|går|i barnehagen|leker|mye", "Barna som går i barnehagen, leker mye.", "Дети, которые ходят в детский сад, много играют."],
+        ["hun|er|en|elev|som|alltid|kommer|presis", "Hun er en elev som alltid kommer presis.", "Она ученица, которая всегда приходит вовремя."]
+      ],
+      "testChoice": [
+        ["Mannen ___ bor her, er snekker.", "Мужчина, который здесь живёт, плотник.", "som", [["hvem", "«который» — som"], ["hva", "«который» — som"]]],
+        ["Det er en skole som ___ fagbrev.", "Это школа, которая даёт свидетельство о профессии.", "gir", [["gi", "нужен presens"], ["gitt", "нужен presens"]]],
+        ["Jeg kjenner en jente som ___.", "Я знаю девочку, которая не любит шоколад.", "ikke liker sjokolade", [["liker ikke sjokolade", "в придаточном ikke перед глаголом"], ["ikke like sjokolade", "нужен presens"]]],
+        ["Filmen ___ vi så, var morsom.", "Фильм, который мы посмотрели, был смешной.", "som", [["hva", "«который» — som"], ["hvem", "«который» — som"]]]
+      ],
+      "testOrder": [
+        ["kvinnen|som|jobber|her|er|lege", "Kvinnen som jobber her, er lege.", "Женщина, которая здесь работает, — врач."],
+        ["det|er|et|kurs|som|er|gratis", "Det er et kurs som er gratis.", "Это бесплатный курс."]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "r-lyd",
+      "explanationRu": "На востоке Норвегии r — короткий удар кончиком языка, на западе и юге — горловое, как во французском.\nrs, rt, rd, rn, rl часто сливаются в особые звуки: norsk звучит почти как [ношк].\nНе путай r и l: rett (правильно) — lett (легко).",
+      "examples": ["rød", "ris", "prøve", "norsk", "kort", "barn"],
+      "pairs": [{ "a": "rett", "b": "lett", "ttsOk": true }, { "a": "ro", "b": "lo", "ttsOk": true }]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "В obligatorisk ударение на -to-; studieforberedende длинное: studie-for-be-re-den-de; в pedagogisk ударение на -go-.",
+      "examples": ["obligatorisk", "studieforberedende", "pedagogisk", "yrkesfaglig", "realkompetanse", "elektriker"]
+    }
+  ]
+}

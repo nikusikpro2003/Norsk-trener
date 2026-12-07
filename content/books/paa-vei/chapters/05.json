@@ -1,0 +1,102 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Повседневные дела", "Семья", "Еда и приёмы пищи", "Вещи в доме", "Где что находится"],
+  "summary": {
+    "aboutRu": "Глава о семье и обычной жизни дома: еда и приёмы пищи, вещи в доме, где что стоит и лежит. Учимся описывать день семьи.",
+    "canDoRu": ["рассказать, что вы едите на завтрак и ужин", "сказать, где находятся вещи в доме", "описать, кто в семье что делает", "попросить подождать или передать что-то за столом"],
+    "phrases": [
+      { "no": "Hva vil du ha på brødskiva?", "ru": "Что положить тебе на хлеб?" },
+      { "no": "Kan du sende melka?", "ru": "Передай, пожалуйста, молоко." },
+      { "no": "Jeg er mett, takk.", "ru": "Спасибо, я сыт." },
+      { "no": "Koppene står ved siden av kjøleskapet.", "ru": "Чашки стоят рядом с холодильником." },
+      { "no": "Vent litt, jeg kommer!", "ru": "Подожди, иду!" },
+      { "no": "Takk for maten!", "ru": "Спасибо за еду!" }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "substantiv-i-bestemt-form", "titleRu": "Существительные в определённой форме",
+      "explanationRu": "Определённая форма — когда понятно, о каком предмете речь. Артикль присоединяется к концу слова: en bil → bilen, ei bok → boka (или boken), et hus → huset.\nВо мн. ч.: bilene, bøkene, husene (или husa); barn → barna.\nВ русском артиклей нет, поэтому это трудно: Jeg kjøper en bil (какую-то) — Bilen er ny (ту, о которой говорим).\nТипичная ошибка: ставить и en, и окончание — «en bilen».",
+      "examples": [
+        { "no": "Jeg har en bil. Bilen er ny.", "ru": "У меня машина. Машина новая." },
+        { "no": "Hvor er boka?", "ru": "Где книга?" },
+        { "no": "Huset er stort.", "ru": "Дом большой." },
+        { "no": "Barna leker ute.", "ru": "Дети играют на улице." }
+      ],
+      "choice": [
+        ["Jeg har en bil. ___ er rød.", "У меня машина. Она красная.", "Bilen", [["En bil", "повторное упоминание — определённая форма: bilen"], ["Bil", "нужна определённая форма: bilen"]]],
+        ["Hvor er ___?", "Где ключи?", "nøklene", [["nøkler", "конкретные ключи — nøklene"], ["en nøkkel", "конкретные — определённая форма мн. ч."]]],
+        ["___ ligger på bordet.", "Книга лежит на столе.", "Boka", [["En boka", "нельзя en и окончание вместе"], ["Bok", "конкретная книга — boka/boken"]]],
+        ["Vi vasker ___.", "Мы моем пол.", "gulvet", [["et gulv", "конкретный пол — gulvet"], ["gulven", "gulv — средний род: gulvet"]]],
+        ["___ er i barnehagen.", "Дети в детском саду.", "Barna", [["Barnene", "мн. ч. от barn — barna"], ["Barn", "конкретные дети — barna"]]],
+        ["Kan du sette melka i ___?", "Поставь молоко в холодильник.", "kjøleskapet", [["kjøleskapen", "kjøleskap — средний род: kjøleskapet"], ["et kjøleskap", "конкретный холодильник — kjøleskapet"]]]
+      ],
+      "order": [
+        ["bilen|er|ny", "Bilen er ny.", "Машина новая."],
+        ["barna|leker|i hagen", "Barna leker i hagen. / I hagen leker barna.", "Дети играют в саду."],
+        ["jeg|vasker|kjøleskapet", "Jeg vasker kjøleskapet.", "Я мою холодильник."],
+        ["boka|ligger|på bordet", "Boka ligger på bordet. / På bordet ligger boka.", "Книга лежит на столе."],
+        ["maten|er|ferdig", "Maten er ferdig.", "Еда готова."]
+      ],
+      "testChoice": [
+        ["Jeg kjøper et brød. ___ er ferskt.", "Я покупаю хлеб. Он свежий.", "Brødet", [["Et brød", "повторное упоминание — brødet"], ["Brøden", "brød — средний род: brødet"]]],
+        ["Hvor er ___? Jeg må ringe.", "Где телефон? Мне надо позвонить.", "telefonen", [["en telefon", "конкретный — telefonen"], ["telefonet", "telefon — общий род: telefonen"]]],
+        ["___ er sultne.", "Дети голодные.", "Barna", [["Barnene", "barn → barna"], ["Barn", "конкретные — barna"]]],
+        ["Vi vasker ___ etter middag.", "Мы моем тарелки после ужина.", "tallerkenene", [["tallerkener", "конкретные — tallerkenene"], ["tallerkenen", "мн. ч. — tallerkenene"]]]
+      ],
+      "testOrder": [
+        ["kaffen|er|varm", "Kaffen er varm.", "Кофе горячий."],
+        ["huset|ligger|ved sjøen", "Huset ligger ved sjøen. / Ved sjøen ligger huset.", "Дом стоит у моря."]
+      ]
+    },
+    {
+      "id": "pronomen-den-det-de", "titleRu": "Местоимения den – det – de",
+      "explanationRu": "Вместо существительного: den — для общего и женского рода, det — для среднего, de — для мн. ч.: Bilen? Den er ny. Huset? Det er stort. Stolene? De er gamle.\nПосле глагола и предлога во мн. ч. — dem: Jeg kjøper dem.\nDet ещё значит «это»: Det er en bok.\nТипичная ошибка: говорить han/hun о предметах, как в русском («стол — он»).",
+      "examples": [
+        { "no": "Hvor er kaffen? Den står på bordet.", "ru": "Где кофе? Он на столе." },
+        { "no": "Jeg liker huset. Det er koselig.", "ru": "Мне нравится дом. Он уютный." },
+        { "no": "Hvor er skoene? De er i gangen.", "ru": "Где обувь? Она в прихожей." },
+        { "no": "Jeg finner ikke nøklene. Ser du dem?", "ru": "Не нахожу ключи. Ты их видишь?" }
+      ],
+      "choice": [
+        ["Hvor er melka? ___ står i kjøleskapet.", "Где молоко? Оно в холодильнике.", "Den", [["Hun", "о предметах — den, не hun"], ["Det", "melk — общий/женский род: den"]]],
+        ["Jeg kjøper et brød. ___ er ferskt.", "Я покупаю хлеб. Он свежий.", "Det", [["Den", "brød — средний род: det"], ["Han", "о предметах — den/det"]]],
+        ["Hvor er tallerkenene? ___ står i skapet.", "Где тарелки? Они в шкафу.", "De", [["Dem", "подлежащее — de"], ["Den", "мн. ч. — de"]]],
+        ["Jeg finner ikke nøklene. Ser du ___?", "Не нахожу ключи. Ты их видишь?", "dem", [["de", "после глагола — dem"], ["den", "мн. ч. — dem"]]],
+        ["Liker du kaka? Ja, ___ er god.", "Нравится торт? Да, он вкусный.", "den", [["det", "kake — общий/женский род: den"], ["hun", "о предметах — den"]]],
+        ["Har du et kjøleskap? Ja, ___ er nytt.", "У тебя есть холодильник? Да, он новый.", "det", [["den", "kjøleskap — средний род: det"], ["han", "о предметах — det"]]]
+      ],
+      "order": [
+        ["den|står|i skapet", "Den står i skapet. / I skapet står den.", "Он стоит в шкафу."],
+        ["det|er|stort", "Det er stort.", "Оно большое."],
+        ["de|ligger|på bordet", "De ligger på bordet. / På bordet ligger de.", "Они лежат на столе."],
+        ["jeg|vasker|dem", "Jeg vasker dem.", "Я их мою."],
+        ["vi|kjøper|den|i dag", "Vi kjøper den i dag. / I dag kjøper vi den.", "Мы купим его сегодня."]
+      ],
+      "testChoice": [
+        ["Hvor er stekepanna? ___ henger på veggen.", "Где сковородка? Она висит на стене.", "Den", [["Hun", "о предмете — den"], ["Det", "panne — общий/женский род"]]],
+        ["Kjøleskapet er gammelt. Vi bytter ___.", "Холодильник старый. Мы его меняем.", "det", [["den", "kjøleskap — средний род: det"], ["han", "о предметах — det"]]],
+        ["Hvor er barna? ___ leker ute.", "Где дети? Они играют на улице.", "De", [["Dem", "подлежащее — de"], ["Det", "мн. ч. — de"]]],
+        ["Grønnsakene er ferske. Jeg skjærer ___.", "Овощи свежие. Я их режу.", "dem", [["de", "после глагола — dem"], ["den", "мн. ч. — dem"]]]
+      ],
+      "testOrder": [
+        ["den|er|ny", "Den er ny.", "Он новый."],
+        ["vi|spiser|dem|i kveld", "Vi spiser dem i kveld. / I kveld spiser vi dem.", "Мы съедим их вечером."]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "oe-lyd",
+      "explanationRu": "ø похож на русское «ё» в слове «тётя», но губы округлены сильнее. Долгое ø: søt, brød; краткое: gjøre, høst.\nНе заменяй ø на «о» или «е» — получится другое слово: før (до) — for (для).",
+      "examples": ["søt", "brød", "øl", "høst", "møte", "kjøleskap"],
+      "pairs": [{ "a": "før", "b": "for", "ttsOk": true }, { "a": "søt", "b": "sot", "ttsOk": true }]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "В gjespe gj — «й»; в kjøleskap kj — мягкое «хь»; в skjære skj — «ш».",
+      "examples": ["gjespe", "kjøleskap", "skjære", "leverpostei", "knekkebrød", "syltetøy"]
+    }
+  ]
+}

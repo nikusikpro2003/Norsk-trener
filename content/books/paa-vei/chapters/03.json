@@ -1,0 +1,172 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Распорядок дня", "Часы и время суток", "Семья", "Вещи в спальне"],
+  "summary": {
+    "aboutRu": "Глава о распорядке дня: когда мы встаём, что делаем утром, днём и вечером, как говорить о времени по часам. Ещё — семья и вещи в спальне.",
+    "canDoRu": ["рассказать о своём обычном дне", "спросить и сказать, который час", "назвать членов семьи", "описать, что есть в спальне"],
+    "phrases": [
+      { "no": "Jeg står opp klokka sju.", "ru": "Я встаю в семь." },
+      { "no": "Hva er klokka? – Den er halv åtte.", "ru": "Который час? — Половина восьмого." },
+      { "no": "Etterpå tar jeg en dusj.", "ru": "Потом я принимаю душ." },
+      { "no": "Om kvelden slapper jeg av.", "ru": "Вечером я отдыхаю." },
+      { "no": "Jeg legger meg klokka elleve.", "ru": "Я ложусь в одиннадцать." },
+      { "no": "God natt!", "ru": "Спокойной ночи!" }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "substantiv-ubestemt-form", "titleRu": "Существительные: неопределённая форма",
+      "explanationRu": "У существительного есть род, его показывает неопределённый артикль: en (общий род), ei (женский), et (средний): en bil, ei klokke, et hus.\nВ букмоле слова женского рода можно говорить и с en: en klokke тоже правильно.\nРод нужно учить вместе со словом — по окончанию его не угадать.\nНеопределённая форма — когда предмет упоминается впервые или это «какой-то» предмет: Jeg har en bil.\nТипичная ошибка: пропускать артикль, как в русском.",
+      "examples": [
+        { "no": "Jeg har en vekkerklokke.", "ru": "У меня есть будильник." },
+        { "no": "Hun sender ei melding.", "ru": "Она отправляет сообщение." },
+        { "no": "Det er et kvarter igjen.", "ru": "Осталось четверть часа." },
+        { "no": "Han spiser ei matpakke på jobben.", "ru": "Он ест на работе бутерброды из дома." }
+      ],
+      "choice": [
+        ["Jeg har ___ vekkerklokke.", "У меня есть будильник.", "ei", [["et", "klokke — женский род: ei (или en)"], ["den", "den — «он, она»; здесь нужен артикль"]]],
+        ["Vi venter ___ kvarter.", "Мы ждём четверть часа.", "et", [["en", "kvarter — средний род: et kvarter"], ["ei", "kvarter — средний род"]]],
+        ["Hun sender ___ melding.", "Она отправляет сообщение.", "en", [["et", "melding — общий (женский) род: en или ei"], ["det", "здесь нужен артикль"]]],
+        ["Det er ___ døgn til jul.", "До Рождества сутки.", "et", [["en", "døgn — средний род: et døgn"], ["ei", "døgn — средний род"]]],
+        ["Jeg har ___ snill nabo.", "У меня добрый сосед.", "en", [["et", "nabo — общий род: en nabo"], ["ei", "nabo — общего рода"]]],
+        ["Hun spiser ___ matpakke.", "Она ест бутерброды из дома.", "ei", [["et", "matpakke — женский род: ei или en"], ["den", "здесь нужен артикль"]]]
+      ],
+      "order": [
+        ["jeg|har|en|vekkerklokke", "Jeg har en vekkerklokke.", "У меня есть будильник."],
+        ["hun|sender|ei|melding", "Hun sender ei melding.", "Она отправляет сообщение."],
+        ["vi|har|et|kvarter|igjen", "Vi har et kvarter igjen.", "У нас осталось четверть часа."],
+        ["han|har|en|snill|nabo", "Han har en snill nabo.", "У него добрый сосед."],
+        ["det|er|et|døgn|til jul", "Det er et døgn til jul.", "До Рождества сутки."]
+      ],
+      "testChoice": [
+        ["Jeg skriver ___ melding.", "Я пишу сообщение.", "ei", [["et", "melding — женский/общий род"], ["den", "нужен артикль"]]],
+        ["Hun jobber ___ døgn.", "Она работает сутки.", "et", [["en", "døgn — средний род"], ["ei", "døgn — средний род"]]],
+        ["Vi trenger ___ vekkerklokke.", "Нам нужен будильник.", "en", [["et", "klokke — женский/общий род"], ["det", "нужен артикль"]]],
+        ["Det tar ___ kvarter.", "Это занимает четверть часа.", "et", [["en", "kvarter — средний род"], ["ei", "kvarter — средний род"]]]
+      ],
+      "testOrder": [
+        ["jeg|lager|ei|matpakke", "Jeg lager ei matpakke.", "Я делаю себе бутерброды."],
+        ["hun|har|en|hyggelig|nabo", "Hun har en hyggelig nabo.", "У неё приятный сосед."]
+      ]
+    },
+    {
+      "id": "entall-og-flertall", "titleRu": "Единственное и множественное число",
+      "explanationRu": "Во множественном числе большинство слов получают -er: en bil → biler, ei melding → meldinger.\nСлова на -e получают только -r: en pause → pauser.\nОдносложные слова среднего рода не меняются: et hus → hus, et land → land, et døgn → døgn.\nСлова на -er, обозначающие людей, получают -e: en lærer → lærere, en renholder → renholdere.\nИсключения учат отдельно: en mann → menn, et barn → barn.\nПосле чисел и mange — множественное число: to biler, mange land.\nТипичная ошибка: добавлять -er к коротким словам среднего рода — «mange lander».",
+      "examples": [
+        { "no": "Jeg har to barn.", "ru": "У меня двое детей." },
+        { "no": "Vi har mange gjester.", "ru": "У нас много гостей." },
+        { "no": "Hun sender tre meldinger.", "ru": "Она отправляет три сообщения." },
+        { "no": "Norge har flere språk.", "ru": "В Норвегии несколько языков." }
+      ],
+      "choice": [
+        ["Jeg snakker tre ___.", "Я говорю на трёх языках.", "språk", [["språker", "односложное слово среднего рода не меняется: språk"], ["språket", "после числа — неопределённая форма мн. ч."]]],
+        ["Vi har mange ___ i kveld.", "Сегодня вечером у нас много гостей.", "gjester", [["gjest", "после mange — мн. ч."], ["gjestene", "после mange — неопределённая форма"]]],
+        ["Hun sender to ___.", "Она отправляет два сообщения.", "meldinger", [["melding", "после числа — мн. ч."], ["meldingene", "неопределённая форма: meldinger"]]],
+        ["Hotellet har fire ___.", "В отеле четыре администратора.", "resepsjonister", [["resepsjonist", "после числа — мн. ч."], ["resepsjonistene", "неопределённая форма"]]],
+        ["Vi tar to ___ i dag.", "Сегодня мы делаем два перерыва.", "pauser", [["pausene", "неопределённая форма: pauser"], ["pauseer", "к слову на -e добавляется только -r"]]],
+        ["Firmaet har mange ___.", "В фирме много уборщиков.", "renholdere", [["renholderer", "слова на -er получают только -e"], ["renholder", "после mange — мн. ч."]]]
+      ],
+      "order": [
+        ["vi|har|to|barn", "Vi har to barn.", "У нас двое детей."],
+        ["jeg|snakker|tre|språk", "Jeg snakker tre språk.", "Я говорю на трёх языках."],
+        ["hun|har|mange|gjester", "Hun har mange gjester.", "У неё много гостей."],
+        ["han|sender|fire|meldinger", "Han sender fire meldinger.", "Он отправляет четыре сообщения."],
+        ["det|er|mange|land|i Europa", "Det er mange land i Europa. / I Europa er det mange land.", "В Европе много стран."]
+      ],
+      "testChoice": [
+        ["Det er mange ___ i Afrika.", "В Африке много стран.", "land", [["lander", "land во мн. ч. не меняется"], ["landene", "неопределённая форма"]]],
+        ["Vi har tre ___.", "У нас три перерыва.", "pauser", [["pause", "после числа — мн. ч."], ["pausere", "к слову на -e — только -r"]]],
+        ["Kafeen har to ___.", "В кафе два официанта.", "servitører", [["servitør", "после числа — мн. ч."], ["servitørene", "неопределённая форма"]]],
+        ["Jeg venter i to ___.", "Я жду двое суток.", "døgn", [["døgner", "односложное слово среднего рода не меняется"], ["døgnene", "неопределённая форма"]]]
+      ],
+      "testOrder": [
+        ["de|har|tre|barn", "De har tre barn.", "У них трое детей."],
+        ["vi|lærer|mange|nye|ord", "Vi lærer mange nye ord.", "Мы учим много новых слов."]
+      ]
+    },
+    {
+      "id": "adverb", "titleRu": "Наречия",
+      "explanationRu": "Наречия отвечают на вопросы «когда? как? где? как часто?»: tidlig, etterpå, alene, ofte, alltid, aldri, nå, hjemme.\nНаречия места и времени чаще стоят в конце: Jeg jobber hjemme i dag.\nНаречия частоты (alltid, ofte, aldri) стоят сразу после глагола, как ikke: Jeg står alltid opp tidlig.\nЕсли наречие стоит в начале, работает V2: Etterpå spiser vi.\nТипичная ошибка: «Jeg alltid står opp» — по-русски «я всегда встаю», но в норвежском alltid идёт после глагола.",
+      "examples": [
+        { "no": "Jeg står alltid opp tidlig.", "ru": "Я всегда встаю рано." },
+        { "no": "Etterpå tar jeg en dusj.", "ru": "Потом я принимаю душ." },
+        { "no": "Hun bor alene.", "ru": "Она живёт одна." },
+        { "no": "Vi spiser ofte middag sammen.", "ru": "Мы часто ужинаем вместе." }
+      ],
+      "choice": [
+        ["Jeg ___ opp klokka seks.", "Я всегда встаю в шесть.", "står alltid", [["alltid står", "alltid — после глагола"], ["stå alltid", "нужен presens: står"]]],
+        ["Etterpå ___ en dusj.", "Потом я принимаю душ.", "tar jeg", [["jeg tar", "после Etterpå — V2: tar jeg"], ["jeg ta", "V2 и presens: tar jeg"]]],
+        ["Hun ___ kaffe om kvelden.", "Она никогда не пьёт кофе вечером.", "drikker aldri", [["aldri drikker", "aldri — после глагола"], ["drikker ikke aldri", "двойное отрицание"]]],
+        ["Vi ___ sammen.", "Мы часто едим вместе.", "spiser ofte", [["ofte spiser", "ofte — после глагола"], ["spise ofte", "нужен presens"]]],
+        ["Han bor ___.", "Он живёт один.", "alene", [["ensom", "ensom — одинокий (о чувстве); «один» — alene"], ["alle", "alle — все"]]],
+        ["Barna legger seg ___.", "Дети ложатся рано.", "tidlig", [["tidlige", "наречие без -e: tidlig"], ["tidligere", "tidligere — раньше (сравнение)"]]]
+      ],
+      "order": [
+        ["jeg|står|alltid|opp|tidlig", "Jeg står alltid opp tidlig.", "Я всегда встаю рано."],
+        ["etterpå|tar|jeg|en dusj", "Etterpå tar jeg en dusj. / Jeg tar en dusj etterpå.", "Потом я принимаю душ."],
+        ["hun|drikker|aldri|kaffe", "Hun drikker aldri kaffe. / Kaffe drikker hun aldri.", "Она никогда не пьёт кофе."],
+        ["vi|spiser|ofte|sammen", "Vi spiser ofte sammen.", "Мы часто едим вместе."],
+        ["han|bor|alene|nå", "Han bor alene nå. / Nå bor han alene.", "Сейчас он живёт один."]
+      ],
+      "testChoice": [
+        ["Jeg ___ middag.", "Я часто готовлю ужин.", "lager ofte", [["ofte lager", "ofte — после глагола"], ["lage ofte", "нужен presens"]]],
+        ["Etterpå ___ vi.", "Потом мы убираем.", "rydder", [["rydde", "нужен presens"], ["alltid rydder", "наречие не может стоять перед глаголом"]]],
+        ["Han ___ sent.", "Он никогда не ложится поздно.", "legger seg aldri", [["aldri legger seg", "aldri — после глагола (и seg)"], ["legger aldri seg", "seg стоит сразу после глагола"]]],
+        ["Vi bor ___ i Oslo.", "Мы живём в Осло одни.", "alene", [["alle", "alle — все"], ["ensomme", "ensom — одинокий (о чувстве)"]]]
+      ],
+      "testOrder": [
+        ["vi|står|alltid|opp|klokka sju", "Vi står alltid opp klokka sju.", "Мы всегда встаём в семь."],
+        ["etterpå|går|hun|hjem", "Etterpå går hun hjem. / Hun går hjem etterpå.", "Потом она идёт домой."]
+      ]
+    },
+    {
+      "id": "refleksive-uttrykk", "titleRu": "Возвратные выражения",
+      "explanationRu": "Некоторые глаголы употребляются с возвратным местоимением — как русские глаголы на «-ся»: å legge seg (ложиться), å glede seg (радоваться), å kose seg.\nМестоимение меняется по лицу: jeg legger meg, du legger deg, han/hun legger seg, vi legger oss, dere legger dere, de legger seg.\nSeg — только для 3-го лица (han, hun, de, man).\nМестоимение стоит сразу после глагола: Jeg legger meg tidlig.\nТипичная ошибка: «Jeg legger seg» — с jeg нужно meg.",
+      "examples": [
+        { "no": "Jeg legger meg klokka elleve.", "ru": "Я ложусь в одиннадцать." },
+        { "no": "Barna gleder seg til helgen.", "ru": "Дети ждут выходных." },
+        { "no": "Vi koser oss med en film.", "ru": "Мы уютно смотрим фильм." },
+        { "no": "Liker du deg i Norge?", "ru": "Тебе нравится в Норвегии?" }
+      ],
+      "choice": [
+        ["Jeg legger ___ klokka ti.", "Я ложусь в десять.", "meg", [["seg", "с jeg — meg"], ["jeg", "нужна возвратная форма meg"]]],
+        ["Vi gleder ___ til helgen.", "Мы ждём выходных.", "oss", [["seg", "с vi — oss"], ["vi", "нужна возвратная форма oss"]]],
+        ["Barna koser ___.", "Детям хорошо.", "seg", [["dem", "с 3-м лицом мн. ч. — seg, не dem"], ["oss", "barna — они: seg"]]],
+        ["Legger du ___ sent?", "Ты поздно ложишься?", "deg", [["seg", "с du — deg"], ["du", "нужна возвратная форма deg"]]],
+        ["Hun liker ___ godt i Bergen.", "Ей хорошо в Бергене.", "seg", [["henne", "с hun в возвратном выражении — seg"], ["meg", "с hun — seg"]]],
+        ["Gleder dere ___ til ferien?", "Вы ждёте отпуска?", "dere", [["seg", "с dere — dere"], ["oss", "с dere — dere"]]]
+      ],
+      "order": [
+        ["jeg|legger|meg|tidlig", "Jeg legger meg tidlig.", "Я ложусь рано."],
+        ["vi|gleder|oss|til helgen", "Vi gleder oss til helgen.", "Мы ждём выходных."],
+        ["barna|koser|seg|ute", "Barna koser seg ute. / Ute koser barna seg.", "Детям хорошо на улице."],
+        ["hun|liker|seg|i Norge", "Hun liker seg i Norge. / I Norge liker hun seg.", "Ей нравится в Норвегии."],
+        ["legger|du|deg|sent", "Legger du deg sent?", "Ты поздно ложишься?"]
+      ],
+      "testChoice": [
+        ["Han legger ___ klokka elleve.", "Он ложится в одиннадцать.", "seg", [["ham", "с han — seg"], ["meg", "с han — seg"]]],
+        ["Jeg koser ___ med en bok.", "Я с удовольствием читаю книгу.", "meg", [["seg", "с jeg — meg"], ["deg", "с jeg — meg"]]],
+        ["De gleder ___ til jul.", "Они ждут Рождества.", "seg", [["dem", "возвратное — seg"], ["oss", "с de — seg"]]],
+        ["Liker du ___ på jobben?", "Тебе нравится на работе?", "deg", [["seg", "с du — deg"], ["du", "нужна форма deg"]]]
+      ],
+      "testOrder": [
+        ["vi|legger|oss|sent", "Vi legger oss sent.", "Мы ложимся поздно."],
+        ["gleder|du|deg|til ferien", "Gleder du deg til ferien?", "Ты ждёшь отпуска?"]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "o-aa",
+      "explanationRu": "Норвежское o чаще звучит как русское «у», а å — как «о»: sol (солнце) звучит [сул], sål (подошва) — [сол].\nИногда o читается как «о»: komme, sove — такие слова запоминают.",
+      "examples": ["sol", "sål", "bo", "lo", "lå", "ro", "rå", "bok"],
+      "pairs": [{ "a": "sol", "b": "sål", "ttsOk": true }, { "a": "lo", "b": "lå", "ttsOk": true }, { "a": "ro", "b": "rå", "ttsOk": true }]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "Трудные слова главы: в døgn g не слышно [døjn]; в kvarter ударение на последний слог; в midnatt — на первый; в tidlig конечное g не произносится.",
+      "examples": ["døgn", "kvarter", "midnatt", "vekkerklokke", "foreldre", "tidlig"]
+    }
+  ]
+}

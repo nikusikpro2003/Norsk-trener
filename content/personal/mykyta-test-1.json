@@ -1,0 +1,1429 @@
+{
+  "deckId": "mykyta-test-1",
+  "title": "Mykyta test 1",
+  "owner": "personal",
+  "variant": "bokmal",
+  "note": "Слова и выражения из личных записей владельца (тетрадь и распечатки). Имена людей исключены. Переводы местами уточнены. Claude Code сверяет формы с Norsk ordbank/Bokmålsordboka и дописывает примеры, объяснения и задания.",
+  "items": [
+    {
+      "type": "verb",
+      "word": "å bygge",
+      "ru": "строить, построить",
+      "forms": {
+        "infinitiv": [
+          "bygge"
+        ],
+        "presens": [
+          "bygger"
+        ],
+        "preteritum": [
+          "bygde",
+          "bygget"
+        ],
+        "perfektum": [
+          "har bygd",
+          "har bygget"
+        ],
+        "imperativ": [
+          "bygg"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å få øye på",
+      "ru": "заметить, увидеть",
+      "forms": {
+        "infinitiv": [
+          "få øye på"
+        ],
+        "presens": [
+          "får øye på"
+        ],
+        "preteritum": [
+          "fikk øye på"
+        ],
+        "perfektum": [
+          "har fått øye på"
+        ],
+        "imperativ": [
+          "få øye på"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å gjenta",
+      "ru": "повторить",
+      "forms": {
+        "infinitiv": [
+          "gjenta"
+        ],
+        "presens": [
+          "gjentar"
+        ],
+        "preteritum": [
+          "gjentok"
+        ],
+        "perfektum": [
+          "har gjentatt"
+        ],
+        "imperativ": [
+          "gjenta"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å forårsake",
+      "ru": "вызвать, стать причиной",
+      "forms": {
+        "infinitiv": [
+          "forårsake"
+        ],
+        "presens": [
+          "forårsaker"
+        ],
+        "preteritum": [
+          "forårsaket",
+          "forårsaka"
+        ],
+        "perfektum": [
+          "har forårsaket",
+          "har forårsaka"
+        ],
+        "imperativ": [
+          "forårsak"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å lyve",
+      "ru": "врать, лгать",
+      "forms": {
+        "infinitiv": [
+          "lyve"
+        ],
+        "presens": [
+          "lyver"
+        ],
+        "preteritum": [
+          "løy"
+        ],
+        "perfektum": [
+          "har løyet"
+        ],
+        "imperativ": [
+          "lyv"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å såre",
+      "ru": "обидеть, ранить",
+      "forms": {
+        "infinitiv": [
+          "såre"
+        ],
+        "presens": [
+          "sårer"
+        ],
+        "preteritum": [
+          "såret",
+          "såra"
+        ],
+        "perfektum": [
+          "har såret",
+          "har såra"
+        ],
+        "imperativ": [
+          "sår"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å bevise",
+      "ru": "доказать, доказывать",
+      "forms": {
+        "infinitiv": [
+          "bevise"
+        ],
+        "presens": [
+          "beviser"
+        ],
+        "preteritum": [
+          "beviste"
+        ],
+        "perfektum": [
+          "har bevist"
+        ],
+        "imperativ": [
+          "bevis"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å fortsette",
+      "ru": "продолжать",
+      "forms": {
+        "infinitiv": [
+          "fortsette"
+        ],
+        "presens": [
+          "fortsetter"
+        ],
+        "preteritum": [
+          "fortsatte"
+        ],
+        "perfektum": [
+          "har fortsatt"
+        ],
+        "imperativ": [
+          "fortsett"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å skjønne",
+      "ru": "понимать",
+      "forms": {
+        "infinitiv": [
+          "skjønne"
+        ],
+        "presens": [
+          "skjønner"
+        ],
+        "preteritum": [
+          "skjønte"
+        ],
+        "perfektum": [
+          "har skjønt"
+        ],
+        "imperativ": [
+          "skjønn"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å fungere",
+      "ru": "работать, функционировать",
+      "forms": {
+        "infinitiv": [
+          "fungere"
+        ],
+        "presens": [
+          "fungerer"
+        ],
+        "preteritum": [
+          "fungerte"
+        ],
+        "perfektum": [
+          "har fungert"
+        ],
+        "imperativ": [
+          "funger"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å lure på",
+      "ru": "задаваться вопросом, интересоваться",
+      "forms": {
+        "infinitiv": [
+          "lure på"
+        ],
+        "presens": [
+          "lurer på"
+        ],
+        "preteritum": [
+          "lurte på"
+        ],
+        "perfektum": [
+          "har lurt på"
+        ],
+        "imperativ": [
+          "lur på"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å kunne",
+      "ru": "мочь, уметь",
+      "forms": {
+        "infinitiv": [
+          "kunne"
+        ],
+        "presens": [
+          "kan"
+        ],
+        "preteritum": [
+          "kunne"
+        ],
+        "perfektum": [
+          "har kunnet"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å klemme",
+      "ru": "обнимать",
+      "forms": {
+        "infinitiv": [
+          "klemme"
+        ],
+        "presens": [
+          "klemmer"
+        ],
+        "preteritum": [
+          "klemte"
+        ],
+        "perfektum": [
+          "har klemt"
+        ],
+        "imperativ": [
+          "klem"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å lengte etter",
+      "ru": "тосковать по",
+      "forms": {
+        "infinitiv": [
+          "lengte etter"
+        ],
+        "presens": [
+          "lengter etter"
+        ],
+        "preteritum": [
+          "lengtet etter",
+          "lengta etter"
+        ],
+        "perfektum": [
+          "har lengtet etter",
+          "har lengta etter"
+        ],
+        "imperativ": [
+          "lengt etter"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å pakke opp",
+      "ru": "распаковать",
+      "forms": {
+        "infinitiv": [
+          "pakke opp"
+        ],
+        "presens": [
+          "pakker opp"
+        ],
+        "preteritum": [
+          "pakket opp",
+          "pakka opp"
+        ],
+        "perfektum": [
+          "har pakket opp",
+          "har pakka opp"
+        ],
+        "imperativ": [
+          "pakk opp"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å veie",
+      "ru": "взвешивать",
+      "forms": {
+        "infinitiv": [
+          "veie"
+        ],
+        "presens": [
+          "veier"
+        ],
+        "preteritum": [
+          "veide"
+        ],
+        "perfektum": [
+          "har veid"
+        ],
+        "imperativ": [
+          "vei"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å si ifra",
+      "ru": "сообщить, дать знать",
+      "forms": {
+        "infinitiv": [
+          "si ifra"
+        ],
+        "presens": [
+          "sier ifra"
+        ],
+        "preteritum": [
+          "sa ifra"
+        ],
+        "perfektum": [
+          "har sagt ifra"
+        ],
+        "imperativ": [
+          "si ifra"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å gjette",
+      "ru": "угадывать, догадываться",
+      "forms": {
+        "infinitiv": [
+          "gjette"
+        ],
+        "presens": [
+          "gjetter"
+        ],
+        "preteritum": [
+          "gjettet",
+          "gjetta"
+        ],
+        "perfektum": [
+          "har gjettet",
+          "har gjetta"
+        ],
+        "imperativ": [
+          "gjett"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å stelle",
+      "ru": "ухаживать, заботиться",
+      "forms": {
+        "infinitiv": [
+          "stelle"
+        ],
+        "presens": [
+          "steller"
+        ],
+        "preteritum": [
+          "stelte"
+        ],
+        "perfektum": [
+          "har stelt"
+        ],
+        "imperativ": [
+          "stell"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å forsøke",
+      "ru": "пытаться, пробовать",
+      "forms": {
+        "infinitiv": [
+          "forsøke"
+        ],
+        "presens": [
+          "forsøker"
+        ],
+        "preteritum": [
+          "forsøkte"
+        ],
+        "perfektum": [
+          "har forsøkt"
+        ],
+        "imperativ": [
+          "forsøk"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å forsvinne",
+      "ru": "исчезать, пропадать",
+      "forms": {
+        "infinitiv": [
+          "forsvinne"
+        ],
+        "presens": [
+          "forsvinner"
+        ],
+        "preteritum": [
+          "forsvant"
+        ],
+        "perfektum": [
+          "har forsvunnet"
+        ],
+        "imperativ": [
+          "forsvinn"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å lukke",
+      "ru": "закрывать",
+      "forms": {
+        "infinitiv": [
+          "lukke"
+        ],
+        "presens": [
+          "lukker"
+        ],
+        "preteritum": [
+          "lukket",
+          "lukka"
+        ],
+        "perfektum": [
+          "har lukket",
+          "har lukka"
+        ],
+        "imperativ": [
+          "lukk"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å flykte",
+      "ru": "бежать, спасаться бегством",
+      "forms": {
+        "infinitiv": [
+          "flykte"
+        ],
+        "presens": [
+          "flykter"
+        ],
+        "preteritum": [
+          "flyktet",
+          "flykta"
+        ],
+        "perfektum": [
+          "har flyktet",
+          "har flykta"
+        ],
+        "imperativ": [
+          "flykt"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å låne",
+      "ru": "одалживать, брать взаймы",
+      "forms": {
+        "infinitiv": [
+          "låne"
+        ],
+        "presens": [
+          "låner"
+        ],
+        "preteritum": [
+          "lånte"
+        ],
+        "perfektum": [
+          "har lånt"
+        ],
+        "imperativ": [
+          "lån"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å holde",
+      "ru": "держать",
+      "forms": {
+        "infinitiv": [
+          "holde"
+        ],
+        "presens": [
+          "holder"
+        ],
+        "preteritum": [
+          "holdt"
+        ],
+        "perfektum": [
+          "har holdt"
+        ],
+        "imperativ": [
+          "hold"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å gi opp",
+      "ru": "сдаться, бросить",
+      "forms": {
+        "infinitiv": [
+          "gi opp"
+        ],
+        "presens": [
+          "gir opp"
+        ],
+        "preteritum": [
+          "ga opp",
+          "gav opp"
+        ],
+        "perfektum": [
+          "har gitt opp"
+        ],
+        "imperativ": [
+          "gi opp"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å hente",
+      "ru": "забирать, приносить",
+      "forms": {
+        "infinitiv": [
+          "hente"
+        ],
+        "presens": [
+          "henter"
+        ],
+        "preteritum": [
+          "hentet",
+          "henta"
+        ],
+        "perfektum": [
+          "har hentet",
+          "har henta"
+        ],
+        "imperativ": [
+          "hent"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å orke",
+      "ru": "быть в силах (ikke orke — не иметь сил)",
+      "forms": {
+        "infinitiv": [
+          "orke"
+        ],
+        "presens": [
+          "orker"
+        ],
+        "preteritum": [
+          "orket",
+          "orka"
+        ],
+        "perfektum": [
+          "har orket",
+          "har orka"
+        ],
+        "imperativ": [
+          "ork"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å skifte",
+      "ru": "менять, сменить",
+      "forms": {
+        "infinitiv": [
+          "skifte"
+        ],
+        "presens": [
+          "skifter"
+        ],
+        "preteritum": [
+          "skiftet",
+          "skifta"
+        ],
+        "perfektum": [
+          "har skiftet",
+          "har skifta"
+        ],
+        "imperativ": [
+          "skift"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å kaste ut",
+      "ru": "выбросить, выгнать",
+      "forms": {
+        "infinitiv": [
+          "kaste ut"
+        ],
+        "presens": [
+          "kaster ut"
+        ],
+        "preteritum": [
+          "kastet ut",
+          "kasta ut"
+        ],
+        "perfektum": [
+          "har kastet ut",
+          "har kasta ut"
+        ],
+        "imperativ": [
+          "kast ut"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å passere",
+      "ru": "проходить мимо, проезжать",
+      "forms": {
+        "infinitiv": [
+          "passere"
+        ],
+        "presens": [
+          "passerer"
+        ],
+        "preteritum": [
+          "passerte"
+        ],
+        "perfektum": [
+          "har passert"
+        ],
+        "imperativ": [
+          "passer"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å miste",
+      "ru": "потерять",
+      "forms": {
+        "infinitiv": [
+          "miste"
+        ],
+        "presens": [
+          "mister"
+        ],
+        "preteritum": [
+          "mistet",
+          "mista"
+        ],
+        "perfektum": [
+          "har mistet",
+          "har mista"
+        ],
+        "imperativ": [
+          "mist"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å stole på",
+      "ru": "доверять, полагаться на",
+      "forms": {
+        "infinitiv": [
+          "stole på"
+        ],
+        "presens": [
+          "stoler på"
+        ],
+        "preteritum": [
+          "stolte på"
+        ],
+        "perfektum": [
+          "har stolt på"
+        ],
+        "imperativ": [
+          "stol på"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å bringe",
+      "ru": "приносить, доставлять",
+      "forms": {
+        "infinitiv": [
+          "bringe"
+        ],
+        "presens": [
+          "bringer"
+        ],
+        "preteritum": [
+          "brakte"
+        ],
+        "perfektum": [
+          "har brakt"
+        ],
+        "imperativ": [
+          "bring"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å løfte",
+      "ru": "поднимать",
+      "forms": {
+        "infinitiv": [
+          "løfte"
+        ],
+        "presens": [
+          "løfter"
+        ],
+        "preteritum": [
+          "løftet",
+          "løfta"
+        ],
+        "perfektum": [
+          "har løftet",
+          "har løfta"
+        ],
+        "imperativ": [
+          "løft"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å forandre",
+      "ru": "изменять",
+      "forms": {
+        "infinitiv": [
+          "forandre"
+        ],
+        "presens": [
+          "forandrer"
+        ],
+        "preteritum": [
+          "forandret",
+          "forandra"
+        ],
+        "perfektum": [
+          "har forandret",
+          "har forandra"
+        ],
+        "imperativ": [
+          "forandre"
+        ]
+      }
+    },
+    {
+      "type": "verb",
+      "word": "å krangle",
+      "ru": "ссориться, спорить",
+      "forms": {
+        "infinitiv": [
+          "krangle"
+        ],
+        "presens": [
+          "krangler"
+        ],
+        "preteritum": [
+          "kranglet",
+          "krangla"
+        ],
+        "perfektum": [
+          "har kranglet",
+          "har krangla"
+        ],
+        "imperativ": [
+          "krangle"
+        ]
+      }
+    },
+    {
+      "type": "word",
+      "word": "klar",
+      "pos": "adjektiv",
+      "ru": "готовый",
+      "forms": [
+        "klar",
+        "klart",
+        "klare"
+      ],
+      "note": "klar til å … — готов к …"
+    },
+    {
+      "type": "word",
+      "word": "kalles",
+      "pos": "verb (passiv)",
+      "ru": "называется",
+      "note": "passiv от å kalle: Det kalles … — Это называется …"
+    },
+    {
+      "type": "word",
+      "word": "en konsekvens",
+      "pos": "substantiv",
+      "ru": "последствие",
+      "forms": [
+        "en konsekvens",
+        "konsekvensen",
+        "konsekvenser",
+        "konsekvensene"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "en sannhet",
+      "pos": "substantiv",
+      "ru": "правда, истина",
+      "forms": [
+        "en sannhet",
+        "sannheten",
+        "sannheter",
+        "sannhetene"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "en løgn",
+      "pos": "substantiv",
+      "ru": "ложь",
+      "forms": [
+        "en løgn",
+        "løgnen",
+        "løgner",
+        "løgnene"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "mye – mer – mest",
+      "pos": "adverb",
+      "ru": "много – больше – больше всего",
+      "note": "для неисчисляемого: mye vann"
+    },
+    {
+      "type": "word",
+      "word": "mange – flere – flest",
+      "pos": "adjektiv",
+      "ru": "много – больше – больше всего",
+      "note": "для исчисляемого: mange biler"
+    },
+    {
+      "type": "word",
+      "word": "bort",
+      "pos": "adverb",
+      "ru": "прочь, в сторону (куда?)",
+      "note": "bort — движение (gå bort), borte — место (være borte)"
+    },
+    {
+      "type": "word",
+      "word": "bevisst",
+      "pos": "adjektiv",
+      "ru": "сознательный, осознанный",
+      "forms": [
+        "bevisst",
+        "bevisst",
+        "bevisste"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "et ansvar",
+      "pos": "substantiv",
+      "ru": "ответственность",
+      "forms": [
+        "et ansvar",
+        "ansvaret"
+      ],
+      "note": "å ha ansvar for — отвечать за"
+    },
+    {
+      "type": "word",
+      "word": "hit",
+      "pos": "adverb",
+      "ru": "сюда",
+      "note": "hit — куда (движение), her — где"
+    },
+    {
+      "type": "word",
+      "word": "endelig",
+      "pos": "adverb",
+      "ru": "наконец",
+      "note": "не «окончательно»: Endelig er du her! — Наконец-то ты здесь!"
+    },
+    {
+      "type": "word",
+      "word": "både … og",
+      "pos": "konjunksjon",
+      "ru": "и … и"
+    },
+    {
+      "type": "word",
+      "word": "hos",
+      "pos": "preposisjon",
+      "ru": "у (кого-то), в гостях у",
+      "note": "Jeg bor hos mora mi."
+    },
+    {
+      "type": "word",
+      "word": "vår – vårt – våre",
+      "pos": "pronomen",
+      "ru": "наш – наше – наши",
+      "forms": [
+        "vår",
+        "vårt",
+        "våre"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "en flyktning",
+      "pos": "substantiv",
+      "ru": "беженец",
+      "forms": [
+        "en flyktning",
+        "flyktningen",
+        "flyktninger",
+        "flyktningene"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "trygg",
+      "pos": "adjektiv",
+      "ru": "безопасный, спокойный",
+      "forms": [
+        "trygg",
+        "trygt",
+        "trygge"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "bekymret",
+      "pos": "adjektiv",
+      "ru": "обеспокоенный",
+      "forms": [
+        "bekymret",
+        "bekymret",
+        "bekymrede"
+      ],
+      "note": "å være bekymret for — волноваться за"
+    },
+    {
+      "type": "word",
+      "word": "deprimert",
+      "pos": "adjektiv",
+      "ru": "подавленный, в депрессии",
+      "forms": [
+        "deprimert",
+        "deprimert",
+        "deprimerte"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "redd",
+      "pos": "adjektiv",
+      "ru": "испуганный",
+      "forms": [
+        "redd",
+        "redd",
+        "redde"
+      ],
+      "note": "å være redd for — бояться чего-то"
+    },
+    {
+      "type": "word",
+      "word": "ei tåre",
+      "pos": "substantiv",
+      "ru": "слеза",
+      "forms": [
+        "ei/en tåre",
+        "tåra/tåren",
+        "tårer",
+        "tårene"
+      ],
+      "note": "Tårene trillet. — Текли слёзы."
+    },
+    {
+      "type": "word",
+      "word": "lykkelig",
+      "pos": "adjektiv",
+      "ru": "счастливый",
+      "forms": [
+        "lykkelig",
+        "lykkelig",
+        "lykkelige"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "ei hylle",
+      "pos": "substantiv",
+      "ru": "полка",
+      "forms": [
+        "ei/en hylle",
+        "hylla/hyllen",
+        "hyller",
+        "hyllene"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "en vare",
+      "pos": "substantiv",
+      "ru": "товар",
+      "forms": [
+        "en vare",
+        "varen",
+        "varer",
+        "varene"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "ei handlevogn",
+      "pos": "substantiv",
+      "ru": "тележка (в магазине)",
+      "forms": [
+        "ei/en handlevogn",
+        "handlevogna/handlevognen",
+        "handlevogner",
+        "handlevognene"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "ei handlekurv",
+      "pos": "substantiv",
+      "ru": "корзина (в магазине)",
+      "forms": [
+        "ei/en handlekurv",
+        "handlekurva/handlekurven",
+        "handlekurver",
+        "handlekurvene"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "meieriprodukter",
+      "pos": "substantiv (flertall)",
+      "ru": "молочные продукты",
+      "forms": [
+        "et meieriprodukt",
+        "meieriproduktet",
+        "meieriprodukter",
+        "meieriproduktene"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "en prislapp",
+      "pos": "substantiv",
+      "ru": "ценник",
+      "forms": [
+        "en prislapp",
+        "prislappen",
+        "prislapper",
+        "prislappene"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "et skilt",
+      "pos": "substantiv",
+      "ru": "табличка, вывеска, знак",
+      "forms": [
+        "et skilt",
+        "skiltet",
+        "skilt",
+        "skiltene"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "i stedet (for)",
+      "pos": "adverb",
+      "ru": "вместо (этого)",
+      "note": "Jeg tar te i stedet for kaffe."
+    },
+    {
+      "type": "word",
+      "word": "umulig",
+      "pos": "adjektiv",
+      "ru": "невозможный",
+      "forms": [
+        "umulig",
+        "umulig",
+        "umulige"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "en ansatt",
+      "pos": "substantiv",
+      "ru": "сотрудник",
+      "forms": [
+        "en ansatt",
+        "den ansatte",
+        "ansatte",
+        "de ansatte"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "et lager",
+      "pos": "substantiv",
+      "ru": "склад",
+      "forms": [
+        "et lager",
+        "lageret",
+        "lagre",
+        "lagrene"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "selvstendig",
+      "pos": "adjektiv",
+      "ru": "самостоятельный, независимый",
+      "forms": [
+        "selvstendig",
+        "selvstendig",
+        "selvstendige"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "igjen",
+      "pos": "adverb",
+      "ru": "снова; обратно"
+    },
+    {
+      "type": "word",
+      "word": "utenfor",
+      "pos": "preposisjon/adverb",
+      "ru": "снаружи, за пределами"
+    },
+    {
+      "type": "word",
+      "word": "ned",
+      "pos": "adverb",
+      "ru": "вниз (куда?)",
+      "note": "ned — движение, nede — место"
+    },
+    {
+      "type": "word",
+      "word": "likevel",
+      "pos": "adverb",
+      "ru": "всё-таки, тем не менее"
+    },
+    {
+      "type": "word",
+      "word": "bred",
+      "pos": "adjektiv",
+      "ru": "широкий",
+      "forms": [
+        "bred",
+        "bredt",
+        "brede"
+      ],
+      "note": "en bredde — ширина"
+    },
+    {
+      "type": "word",
+      "word": "tett",
+      "pos": "adjektiv",
+      "ru": "плотный, близкий; близко",
+      "forms": [
+        "tett",
+        "tett",
+        "tette"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "alvorlig",
+      "pos": "adjektiv",
+      "ru": "серьёзный",
+      "forms": [
+        "alvorlig",
+        "alvorlig",
+        "alvorlige"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "kjedelig",
+      "pos": "adjektiv",
+      "ru": "скучный",
+      "forms": [
+        "kjedelig",
+        "kjedelig",
+        "kjedelige"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "plutselig",
+      "pos": "adverb",
+      "ru": "вдруг, внезапно"
+    },
+    {
+      "type": "word",
+      "word": "kjølig",
+      "pos": "adjektiv",
+      "ru": "прохладный",
+      "forms": [
+        "kjølig",
+        "kjølig",
+        "kjølige"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "mulig",
+      "pos": "adjektiv",
+      "ru": "возможный",
+      "forms": [
+        "mulig",
+        "mulig",
+        "mulige"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "enig",
+      "pos": "adjektiv",
+      "ru": "согласный",
+      "forms": [
+        "enig",
+        "enig",
+        "enige"
+      ],
+      "note": "å være enig med noen — соглашаться с кем-то"
+    },
+    {
+      "type": "word",
+      "word": "en tanke",
+      "pos": "substantiv",
+      "ru": "мысль",
+      "forms": [
+        "en tanke",
+        "tanken",
+        "tanker",
+        "tankene"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "et skift",
+      "pos": "substantiv",
+      "ru": "смена (на работе)",
+      "forms": [
+        "et skift",
+        "skiftet",
+        "skift",
+        "skiftene"
+      ]
+    },
+    {
+      "type": "word",
+      "word": "et miljø",
+      "pos": "substantiv",
+      "ru": "среда, окружение; атмосфера",
+      "forms": [
+        "et miljø",
+        "miljøet",
+        "miljøer",
+        "miljøene"
+      ]
+    },
+    {
+      "type": "expression",
+      "word": "Vi vil gjerne …",
+      "ru": "Мы бы с радостью / хотели бы …"
+    },
+    {
+      "type": "expression",
+      "word": "Det kommer an på …",
+      "ru": "Это зависит от …"
+    },
+    {
+      "type": "expression",
+      "word": "Jeg pleier å …",
+      "ru": "Я обычно …"
+    },
+    {
+      "type": "expression",
+      "word": "Jeg har lyst til å …",
+      "ru": "Мне хочется …"
+    },
+    {
+      "type": "expression",
+      "word": "Jeg har tenkt (til) å …",
+      "ru": "Я собираюсь / планирую …"
+    },
+    {
+      "type": "expression",
+      "word": "Det går bra.",
+      "ru": "Всё хорошо / нормально."
+    },
+    {
+      "type": "expression",
+      "word": "Hva synes du om …?",
+      "ru": "Что ты думаешь о …?"
+    },
+    {
+      "type": "expression",
+      "word": "Jeg er enig. / Jeg er ikke enig.",
+      "ru": "Я согласен. / Я не согласен."
+    },
+    {
+      "type": "expression",
+      "word": "Jeg skjønner. / Jeg forstår.",
+      "ru": "Я понимаю."
+    },
+    {
+      "type": "expression",
+      "word": "Jeg vet ikke.",
+      "ru": "Я не знаю."
+    },
+    {
+      "type": "expression",
+      "word": "Skjønner du?",
+      "ru": "Понимаешь?"
+    },
+    {
+      "type": "expression",
+      "word": "Vær så snill.",
+      "ru": "Пожалуйста (просьба)."
+    },
+    {
+      "type": "expression",
+      "word": "Er du sikker?",
+      "ru": "Ты уверен?"
+    },
+    {
+      "type": "expression",
+      "word": "å ha rett",
+      "ru": "быть правым (Du har rett. — Ты прав.)"
+    },
+    {
+      "type": "expression",
+      "word": "Tårene trillet.",
+      "ru": "Текли слёзы."
+    }
+  ]
+}

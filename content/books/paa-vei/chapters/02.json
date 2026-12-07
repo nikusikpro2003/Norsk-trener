@@ -1,0 +1,114 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Рассказ о себе", "Разные профессии", "На работе", "На курсах норвежского", "Дни недели", "Числа"],
+  "summary": {
+    "aboutRu": "Глава о работе и обычных делах. Профессии и обязанности на работе, курсы норвежского, дни недели и числа. Учимся рассказывать о себе и о том, чем занимаешься.",
+    "canDoRu": ["рассказать, кем и где ты работаешь", "назвать дни недели и сказать, когда работаешь", "спросить, как дела, и ответить", "поблагодарить и пожелать удачи"],
+    "phrases": [
+      { "no": "Jeg jobber som renholder.", "ru": "Я работаю уборщиком." },
+      { "no": "Hva jobber du med?", "ru": "Кем ты работаешь?" },
+      { "no": "På mandag har jeg fri.", "ru": "В понедельник у меня выходной." },
+      { "no": "Jeg går på norskkurs tre dager i uka.", "ru": "Я хожу на курсы норвежского три дня в неделю." },
+      { "no": "Hvordan går det? – Bra, takk!", "ru": "Как дела? — Хорошо, спасибо!" },
+      { "no": "Lykke til!", "ru": "Удачи!" }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "pronomen-objektsform", "titleRu": "Местоимения: объектная форма",
+      "explanationRu": "После глагола и после предлога местоимение стоит в объектной форме: meg, deg, ham/han, henne, den/det, oss, dere, dem.\nСравни: Jeg ser henne (я вижу её) — Hun ser meg (она видит меня).\nПосле предлогов тоже объектная форма: med meg, til deg, fra dem.\nВ букмоле «его» можно сказать и ham, и han: Jeg kjenner ham / han.\nТипичная ошибка: путать de и dem. De — «они» (подлежащее), dem — «их, им» (после глагола и предлога).",
+      "examples": [
+        { "no": "Hun hjelper meg.", "ru": "Она мне помогает." },
+        { "no": "Jeg besøker dem i helga.", "ru": "Я навещаю их на выходных." },
+        { "no": "Vi snakker med henne.", "ru": "Мы говорим с ней." },
+        { "no": "Treffer du oss i morgen?", "ru": "Встретишься с нами завтра?" }
+      ],
+      "choice": [
+        ["Hun hilser på ___.", "Она здоровается со мной.", "meg", [["jeg", "после предлога — объектная форма: meg"], ["min", "min — мой; нужно meg"]]],
+        ["Jeg besøker ___ hver søndag.", "Я навещаю их каждое воскресенье.", "dem", [["de", "de — они (подлежащее); после глагола — dem"], ["dere", "dere — вас; «их» — dem"]]],
+        ["Vi snakker med ___.", "Мы разговариваем с ней.", "henne", [["hun", "после предлога — henne"], ["hennes", "hennes — её (чей)"]]],
+        ["Treffer du ___ i kveld?", "Встретишься с нами вечером?", "oss", [["vi", "после глагола — oss"], ["våre", "våre — наши"]]],
+        ["Jeg savner ___.", "Я скучаю по тебе.", "deg", [["du", "после глагола — deg"], ["din", "din — твой"]]],
+        ["Per er hyggelig. Jeg liker ___.", "Пер приятный. Он мне нравится.", "ham", [["henne", "Пер — мужчина: ham или han"], ["hans", "hans — его (чей)"]]]
+      ],
+      "order": [
+        ["hun|hjelper|meg", "Hun hjelper meg.", "Она мне помогает."],
+        ["vi|besøker|dem|i dag", "Vi besøker dem i dag. / I dag besøker vi dem.", "Сегодня мы их навещаем."],
+        ["jeg|snakker|med|henne", "Jeg snakker med henne. / Med henne snakker jeg.", "Я говорю с ней."],
+        ["han|treffer|oss|på kafeen", "Han treffer oss på kafeen. / På kafeen treffer han oss.", "Он встречается с нами в кафе."],
+        ["de|ringer|deg|i morgen", "De ringer deg i morgen. / I morgen ringer de deg.", "Они позвонят тебе завтра."]
+      ],
+      "testChoice": [
+        ["Kjenner du ___? – Ja, de er naboene mine.", "Ты их знаешь? — Да, это мои соседи.", "dem", [["de", "после глагола — dem"], ["deres", "deres — их (чей)"]]],
+        ["Barna leker med ___.", "Дети играют с нами.", "oss", [["vi", "после предлога — oss"], ["våre", "våre — наши"]]],
+        ["Hun ringer ___ hver dag.", "Она звонит мне каждый день.", "meg", [["jeg", "после глагола — meg"], ["mitt", "mitt — моё"]]],
+        ["Hvor er Kari? Jeg ser ikke ___.", "Где Кари? Я её не вижу.", "henne", [["hun", "после глагола — henne"], ["ham", "Кари — женщина: henne"]]]
+      ],
+      "testOrder": [
+        ["vi|venter|på|dem", "Vi venter på dem. / På dem venter vi.", "Мы их ждём."],
+        ["jeg|forstår|deg|ikke", "Jeg forstår deg ikke. / Jeg forstår ikke deg.", "Я тебя не понимаю."]
+      ]
+    },
+    {
+      "id": "og-men", "titleRu": "Союзы og и men",
+      "explanationRu": "Og соединяет то, что идёт вместе: Jeg jobber, og hun studerer.\nMen противопоставляет: Jeg er sliten, men jeg trener.\nПосле og и men порядок слов прямой, как в обычном предложении: …, men jeg trener (не «men trener jeg»).\nПеред men обычно ставят запятую; перед og — когда соединяются два целых предложения.\nТипичная ошибка: после men ставить глагол перед подлежащим, как после наречия в начале предложения.",
+      "examples": [
+        { "no": "Jeg vasker, og han rydder.", "ru": "Я мою, а он убирает." },
+        { "no": "Hun er sliten, men hun jobber.", "ru": "Она устала, но работает." },
+        { "no": "Vi har fri, men vi trener.", "ru": "У нас выходной, но мы тренируемся." },
+        { "no": "Jeg drikker kaffe og spiser brød.", "ru": "Я пью кофе и ем хлеб." }
+      ],
+      "choice": [
+        ["Jeg liker jobben, ___ den er vanskelig.", "Мне нравится работа, но она трудная.", "men", [["og", "здесь противопоставление — men"], ["eller", "eller — или"]]],
+        ["Han vasker gulvet, ___ hun rydder.", "Он моет пол, а она убирает.", "og", [["men", "противопоставления нет, просто два действия — og"], ["eller", "eller — или"]]],
+        ["Vi er slitne, men ___.", "Мы устали, но тренируемся.", "vi trener", [["trener vi", "после men — прямой порядок: men vi trener"], ["vi trene", "нужен presens: trener"]]],
+        ["Hun er gift ___ har to barn.", "Она замужем, и у неё двое детей.", "og", [["men", "противопоставления нет"], ["eller", "eller — или"]]],
+        ["Jeg trenger en pause, ___ jeg har ikke tid.", "Мне нужен перерыв, но у меня нет времени.", "men", [["og", "противопоставление — men"], ["eller", "eller — или"]]],
+        ["Han jobber hver dag, og ___.", "Он работает каждый день, а она учится.", "hun studerer", [["studerer hun", "после og — прямой порядок"], ["hun studere", "нужен presens"]]]
+      ],
+      "order": [
+        ["jeg|er|sliten|men|jeg|trener", "Jeg er sliten, men jeg trener.", "Я устал, но тренируюсь."],
+        ["hun|vasker|og|han|rydder", "Hun vasker, og han rydder. / Han rydder, og hun vasker.", "Она моет, а он убирает."],
+        ["vi|har|fri|men|vi|jobber", "Vi har fri, men vi jobber.", "У нас выходной, но мы работаем."],
+        ["jobben|er|vanskelig|men|hyggelig", "Jobben er vanskelig, men hyggelig. / Jobben er hyggelig, men vanskelig.", "Работа трудная, но приятная."],
+        ["jeg|drikker|kaffe|og|spiser|brød", "Jeg drikker kaffe og spiser brød. / Jeg spiser brød og drikker kaffe.", "Я пью кофе и ем хлеб."]
+      ],
+      "testChoice": [
+        ["Hun er snill, ___ han er sur.", "Она добрая, а он сердитый.", "men", [["og", "противопоставление — men"], ["eller", "eller — или"]]],
+        ["Jeg lager mat, ___ du vasker opp.", "Я готовлю, а ты моешь посуду.", "og", [["men", "противопоставления нет"], ["eller", "eller — или"]]],
+        ["Det er kaldt, men ___.", "Холодно, но мы идём гулять.", "vi går på tur", [["går vi på tur", "после men — прямой порядок"], ["vi gå på tur", "нужен presens"]]],
+        ["Han er sliten, og ___.", "Он устал, и ему нужен перерыв.", "han trenger en pause", [["trenger han en pause", "после og — прямой порядок"], ["han trenge en pause", "нужен presens"]]]
+      ],
+      "testOrder": [
+        ["hun|jobber|men|han|studerer", "Hun jobber, men han studerer.", "Она работает, а он учится."],
+        ["jeg|rydder|og|du|vasker", "Jeg rydder, og du vasker. / Du vasker, og jeg rydder.", "Я убираю, а ты моешь."]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "k-g",
+      "explanationRu": "k и g различаются звонкостью, как русские «к» и «г»; k произносится с лёгким придыханием.\nПеред i, y, ei, øy k звучит как мягкое «хь», а g — как «й»: kino, gi. Это отдельная тема.",
+      "examples": ["kul", "gul", "kran", "gran", "kaffe", "gave"],
+      "pairs": [{ "a": "kul", "b": "gul", "ttsOk": true }, { "a": "kran", "b": "gran", "ttsOk": true }]
+    },
+    {
+      "id": "t-d",
+      "explanationRu": "t — глухой, с придыханием; d — звонкий.\nБуква d на конце слова часто не произносится: god, med, ned.",
+      "examples": ["tak", "dag", "to", "do", "tusj", "dusj"],
+      "pairs": [{ "a": "to", "b": "do", "ttsOk": true }, { "a": "tusj", "b": "dusj", "ttsOk": true }]
+    },
+    {
+      "id": "p-b",
+      "explanationRu": "p — глухой, с придыханием; b — звонкий: pil — стрела, bil — машина.",
+      "examples": ["pil", "bil", "pære", "bære", "pris", "bris"],
+      "pairs": [{ "a": "pil", "b": "bil", "ttsOk": true }, { "a": "pære", "b": "bære", "ttsOk": true }, { "a": "pris", "b": "bris", "ttsOk": true }]
+    },
+    {
+      "id": "uttale-av-enkeltlyder",
+      "explanationRu": "Гласные, которых нет в русском: y — губы вытянуты вперёд, как при «ю» без «й»; ø — похоже на «ё» в «тётя», губы округлены; æ — открытое «э»; å — близко к «о».",
+      "examples": ["syk", "sur", "søt", "sær", "sår", "sol"]
+    }
+  ]
+}

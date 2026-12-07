@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Norsk Trener — тесты</title>
+<style>body{font:14px/1.5 system-ui;margin:16px}.ok{color:#2e7d4f}.bad{color:#b3261e;font-weight:600}pre{white-space:pre-wrap}</style>
+</head><body>
+<h1>Тесты логики и валидация контента</h1>
+<div id="out"></div>
+<script src="content.js"></script>
+<script src="content2.js"></script>
+<script src="content3.js"></script>
+<script src="content4.js"></script>
+<script src="content5.js"></script>
+<script src="content6.js"></script>
+<script src="content7.js"></script>
+<script src="content8.js"></script>
+<script src="content-book.js"></script>
+<script src="content9.js"></script>
+<script src="content10.js"></script>
+<script src="content11.js"></script>
+<script src="content12.js"></script>
+<script src="content13.js"></script>
+<script src="content/steps.js"></script>
+<script src="content/personal/decks.js"></script>
+<script src="content/books/books.js"></script>
+<script src="navigation.js"></script>
+<script src="logic.js"></script>
+<script src="book-logic.js"></script>
+<script src="tests-fixture.js"></script>
+<script src="i18n.js"></script>
+<script>
+var L = NTLogic, out = document.getElementById("out"), pass = 0, fail = 0;
+/* SPEC-6 §6: tests.html?validate=<путь> — только проверки, относящиеся к файлу/папке; tests.html?only=<текст> — тесты с этим текстом в названии.
+ * content/books/… → проверки книг; content*.js и прочее → validate-проверки контента. Без параметров — полный прогон (перед коммитом). */
+var QS = new URLSearchParams(location.search), VPATH = QS.get("validate"), ONLY = QS.get("only");
+var FILTER = ONLY ? [ONLY] : VPATH != null ? (/^content[\\/]books/i.test(VPATH) ? ["книг", "глав", "validatebook"] : ["validate", "контент"]) : null;
+function t(name, fn) {
+  if (FILTER && !FILTER.some(function (k) { return name.toLowerCase().indexOf(k.toLowerCase()) >= 0; })) return;
+  var line = document.createElement("div");
+  try { fn(); pass++; line.className = "ok"; line.textContent = "✓ " + name; }
+  catch (e) { fail++; line.className = "bad"; line.textContent = "✗ " + name + " — " + e.message; }
+  out.appendChild(line);
+}
+function eq(a, b, m) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error((m || "") + " ожидалось " + JSON.stringify(b) + ", получено " + JSON.stringify(a)); }
+function ok(x, m) { if (!x) throw new Error(m || "условие ложно"); }
+
+var C = L.expandContent(NT_CONTENT, NT_CONTENT2, NT_CONTENT3);
+var BK = NTBooks;
+
+/* SPEC-5: книги */
+t("книги: På vei собрана из structure.json и words.json (16 глав + вводная часть)", function () {
+  var books = BK.buildBooks(NT_BOOKS_RAW), b = books.find(function (x) { return x.id === "paa-vei"; });
+  ok(b, "нет книги paa-vei"); eq(b.chapters.length, 16); ok(b.intro && b.intro.intro); eq(b.variant, "bokmal");
+  eq(b.chapters[2].titleNo, "Fra morgen til kveld");
+  eq(b.grammarFrom["preteritum"], 8); eq(b.grammarFrom["presens-perfektum"], 10); eq(b.grammarFrom["adjektiv-komparativ-og-superlativ"], 13);
+  var nw = b.chapters.reduce(function (a, c) { return a + c.src.words.length; }, 0), np = b.chapters.reduce(function (a, c) { return a + c.src.phrases.length; }, 0);
+  ok(nw > 400 && np > 120, "слов " + nw + ", выражений " + np);
+});
+t("навигация книг: Bøker, адреса книги, главы и блока", function () {
+  var N = NT_NAV; ok(N.BOOKS.some(function (b) { return b.id === "paa-vei" && b.chapters === 16; }));
+  eq(N.parse("#bok/paa-vei"), { page: "book", book: "paa-vei", hash: "bok/paa-vei" });
+  eq(N.parse("#bok/paa-vei/3"), { page: "chapter", book: "paa-vei", chapter: 3, block: null, hash: "bok/paa-vei/3" });
+  eq(N.parse("#bok/paa-vei/3/grammatikk").block, "grammatikk");
+  eq(N.parse("#bok/paa-vei/0/tall").block, "tall");
+  eq(N.parse("#bok/paa-vei/0/prove").block, null, "у вводной части нет теста");
+  eq(N.parse("#bok/paa-vei/99").page, "book"); eq(N.parse("#bok/ukjent").book, "paa-vei");
+});
+t("прогресс книг: слияние сохраняет «сдан» и лучший балл", function () {
+  var k = "book:paa-vei:ch:3:prove";
+  var m = L.mergeState({ bookProg: { [k]: { passed: true, best: 80, last: 80, at: "2026-11-01" } } }, { bookProg: { [k]: { passed: false, best: 55, last: 55, at: "2026-11-20" } } });
+  eq(m.bookProg[k].passed, true); eq(m.bookProg[k].best, 80); eq(m.bookProg[k].last, 55);
+});
+t("книги: валидация реальной книги без ошибок", function () {
+  BK.buildBooks(NT_BOOKS_RAW).forEach(function (b) { var r = BK.validateBook(b, C); if (!r.ok) throw new Error(r.errors.slice(0, 8).join("; ")); });
+});
+t("книги: код не привязан к På vei — вторая книга из минимальных данных", function () {
+  var b = BK.buildBook("test-book", { structure: { title: "Test", subtitle: "", variant: "bokmal",
+    chapters: [{ number: 1, titleNo: "En", titleRu: "Один", themes: ["A"], grammar: ["Pronomen"], pronunciation: [] }] }, words: { chapters: [] } });
+  eq(b.chapters.length, 1); eq(b.grammarFrom.pronomen, 1); ok(BK.validateBook(b, C).ok);
+});
+t("word-order: верный порядок, регистр и точка не важны, неверный порядок — ошибка", function () {
+  var w = BK.expandWordOrder({ id: "wo1", tokens: ["i dag", "jobber", "jeg"], accepted: ["I dag jobber jeg.", "Jeg jobber i dag."], translationRu: "Сегодня я работаю." }, "x");
+  var e = []; BK.validateWordOrder(w, e); eq(e.length, 0, e.join("; "));
+  ok(BK.checkWordOrder(["i dag", "jobber", "jeg"], w).correct); ok(BK.checkWordOrder("jeg jobber i dag", w).correct);
+  ok(!BK.checkWordOrder(["i dag", "jeg", "jobber"], w).correct);
+  var bad = BK.expandWordOrder({ id: "wo2", tokens: ["jeg", "bor"], accepted: ["Jeg bor her."], translationRu: "x" }, "x"), e2 = [];
+  BK.validateWordOrder(bad, e2); ok(e2.some(function (m) { return /не состоит ровно из tokens/.test(m); }));
+});
+t("Ordstilling: ≥6 заданий на каждый уровень и вариант, все валидны", function () {
+  var miss = [], errs = [];
+  ["bokmal", "nynorsk", "stril"].forEach(function (v) { ["A1", "A2", "B1", "B2"].forEach(function (lv) {
+    var n = C.wordOrder.filter(function (t) { return t.variant === v && t.level === lv; }).length; if (n < 6) miss.push(v + " " + lv + ": " + n);
+  }); });
+  C.wordOrder.forEach(function (t) { L.validateWordOrder(t, errs); if (t.variant === "stril" && t.verified) errs.push(t.id + " stril verified"); });
+  if (miss.length || errs.length) throw new Error(miss.concat(errs).slice(0, 8).join("; "));
+});
+t("Ordstilling: перемешивание никогда не выдаёт готовый ответ, любой accepted засчитывается", function () {
+  C.wordOrder.forEach(function (t) {
+    for (var s = 1; s <= 20; s++) { var o = L.shuffleWordOrder(t, s); ok(!L.checkWordOrder(o.map(function (i) { return t.tokens[i]; }), t).correct, t.id + " seed " + s); eq(o.slice().sort().join(), t.tokens.map(function (_, i) { return i; }).sort().join()); }
+    t.accepted.forEach(function (a) { ok(L.checkWordOrder(a.toLowerCase().replace(/[,.?]/g, ""), t).correct, t.id + ": " + a); });
+  });
+});
+t("Ordstilling: стрильский — me вместо vi, инфинитив на -a после модального", function () {
+  var t = C.wordOrder.find(function (x) { return x.variant === "stril" && x.id === "wo-b1-5"; });
+  ok(t.tokens.indexOf("me") >= 0 && t.tokens.indexOf("byrja") >= 0, t.tokens.join(" "));
+  ok(L.checkWordOrder(["difor", "må", "me", "byrja", "tidlegare"], t).correct);
+});
+var FX = BK.buildBook("paa-vei", NT_TEST_FIXTURE(C, NT_BOOKS_RAW["paa-vei"])), FXI = BK.makeIndex(FX, C), FXC = FX.chapters[0];
+t("движок книги: тестовая глава проходит валидацию", function () {
+  var r = BK.validateBook(FX, C); if (!r.ok) throw new Error(r.errors.slice(0, 6).join("; "));
+});
+t("движок книги: каждое ExerciseRef превращается в шаги существующих механик", function () {
+  var R = BK.wordRefs(FXC, FXI);
+  ok(R.learn.length >= 1 && R.match && R.name && R.insert && R.phrases && R.quiz, Object.keys(R).join(","));
+  var learn = BK.refsSteps(R.learn, FXI, { seed: 5, chapter: 1 });
+  ok(learn.length && learn.every(function (s) { return (s.type === "intro" || s.type === "choice") && s.coll === "items"; }), "ord-learn: только знакомство и выбор");
+  var ins = BK.refsSteps(R.insert, FXI, { seed: 5, chapter: 1 });
+  ok(ins.filter(function (s) { return s.type === "vsent"; }).every(function (s) { var v = FXI.verbs[s.itemId]; return v.sentences[s.sent].tense === "presens" && s.infHint; }), "глава 1: только presens, подсказка — инфинитив");
+  var g = BK.refsSteps(FXC.grammar[0].exercises, FXI, { seed: 5, chapter: 1 });
+  eq(g.length, 11); ok(g.some(function (s) { return s.type === "bchoice"; }) && g.some(function (s) { return s.type === "wordorder"; }));
+  var q = BK.refsSteps(R.quiz, FXI, { seed: 5, chapter: 1, quizPool: [] })[0];
+  eq(q.options.length, 4); ok(q.options.indexOf(FXI.items[q.itemId].translationRu) >= 0);
+  var tab = BK.refSteps({ type: "verb-table", verbIds: [ins.find(function (s) { return s.type === "vsent"; }).itemId] }, FXI, { seed: 1, chapter: 8 })[0];
+  eq(tab.cols, ["infinitiv", "presens", "preteritum"], "глава 8: без perfektum");
+});
+t("тест главы: 20 вопросов, доли частей, оценка и проходной балл 60", function () {
+  var qs = BK.buildChapterTest(FXC, FXI, 42, 20, []);
+  eq(qs.length, 20);
+  var parts = { word: 0, grammar: 0, phrase: 0 }; qs.forEach(function (q) { parts[q.part]++; });
+  eq(parts, { word: 8, grammar: 8, phrase: 4 });
+  var other = BK.buildChapterTest(FXC, FXI, 43, 20, []);
+  ok(qs.map(function (q) { return q.id; }).join() !== other.map(function (q) { return q.id; }).join(), "вопросы перемешиваются");
+  var res = qs.map(function (q, i) {
+    var right = q.kind === "mc" ? q.correct : q.kind === "order" ? q.accepted[0] : q.accepted[0];
+    return { correct: BK.gradeQuestion(q, i < 12 ? right : "feil") };
+  });
+  var s = BK.scoreTest(res); eq(s.score, 60); eq(s.passed, true);
+  eq(BK.scoreTest(res.map(function (r, i) { return { correct: i < 11 }; })).score, 55);
+});
+t("итоговый тест: 40 вопросов из готовых глав, повтор через 24 часа", function () {
+  var qs = BK.buildBookTest(FX, FXI, 7, 40, []); eq(qs.length, 40);
+  ok(BK.bookTestLockedUntil(new Date(Date.now() - 3600e3).toISOString())); eq(BK.bookTestLockedUntil(new Date(Date.now() - 25 * 3600e3).toISOString()), null);
+});
+t("тест главы: luketekst и вопросы с несколькими id не допускаются", function () {
+  var bad = JSON.parse(JSON.stringify(NT_TEST_FIXTURE(C, NT_BOOKS_RAW["paa-vei"])));
+  bad.chapters[1].testPool.push({ type: "luketekst", ids: ["luke-prep-a1"], part: "grammar" }, { type: "quiz", itemIds: [FXC.words[0].itemId, FXC.words[1].itemId], part: "word" });
+  var all = BK.validateBook(BK.buildBook("paa-vei", bad), C).errors.join("\n");
+  ok(/luketekst нельзя использовать в тесте/.test(all)); ok(/ровно один id/.test(all));
+});
+t("словарь книги: каждое слово и выражение из words.json обработано, формы и связи с базой", function () {
+  var b = BK.buildBooks(NT_BOOKS_RAW)[0], idx = BK.makeIndex(b, C), rep = BK.lexiconReport(b);
+  var r = BK.validateBook(b, C); if (!r.ok) throw new Error(r.errors.slice(0, 8).join("; "));
+  ok(rep.words >= 440, "слов " + rep.words); eq(rep.phrases, 149);
+  var hete = b.lexicon.byId["lex-aa-hete"]; eq(hete.forms.preteritum, ["het"]); eq(hete.display, "å hete");
+  var jente = b.lexicon.byId["lex-ei-vekkerklokke"]; eq(jente.gender, "f"); eq(jente.forms["bestemt entall"], ["vekkerklokka", "vekkerklokken"]); eq(jente.display, "ei vekkerklokke");
+  ok(b.lexicon.byId["lex-tung"].alsoIn.indexOf(13) >= 0, "tung — повтор в главе 13");
+  ok(idx.items["lex-aa-snakke"] && b.lexicon.byId["lex-aa-snakke"].link && b.lexicon.byId["lex-aa-snakke"].link.coll === "verbs", "snakke связано с Verb");
+  ok(rep.linked > 20, "связано с базой: " + rep.linked);
+  var q = BK.refSteps({ type: "quiz", itemIds: BK.chapterLexicon(b, 1).map(function (e) { return e.id; }) }, idx, { seed: 3 })[0];
+  eq(q.options.length, 4);
+});
+t("På vei, главы 1–16: готовы, все слова и выражения связаны, пул теста ≥ 60, каждый вопрос решается верным ответом", function () {
+  var b = BK.buildBooks(NT_BOOKS_RAW)[0], idx = BK.makeIndex(b, C), r = BK.validateBook(b, C);
+  if (!r.ok) throw new Error(r.errors.slice(0, 6).join("; "));
+  var lexLeft = b.lexicon.entries.filter(function (e) { return !e.link; }).map(function (e) { return e.source; });
+  eq(lexLeft, [], "слова без записи в общей базе");
+  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].forEach(function (n) {
+    var c = b.chapters[n - 1]; ok(c.ready, "глава " + n + " не готова");
+    eq(c.words.length, b.lexicon.entries.filter(function (e) { return e.chapter === n; }).length, "глава " + n + ": слова");
+    eq(c.phrases.length, b.lexicon.phrases.filter(function (p) { return p.chapter === n && p.kind === "expr"; }).length, "глава " + n + ": выражения");
+    ok(c.testPool.length >= 60, "глава " + n + ": пул " + c.testPool.length);
+    var qs = BK.buildChapterTest(c, idx, 7 + n, 20, Object.values(idx.words).slice(0, 40));
+    eq(qs.length, 20);
+    c.testPool.forEach(function (ref, k) {
+      var q = BK.toQuestion(ref, idx, { seed: k + 1, quizPool: Object.values(idx.words).slice(0, 40) }); ok(q, "глава " + n + ": вопрос не собирается " + ref.type);
+      ok(BK.gradeQuestion(q, q.kind === "mc" ? q.correct : q.accepted[0]), "глава " + n + ": " + q.id);
+    });
+  });
+  var trott = BK.toQuestion({ type: "word-gap", itemIds: ["adjektiv-troett"] }, idx, { seed: 1 });
+  ok(trott && BK.gradeQuestion(trott, "trett"), "trøtt/trett — оба варианта");
+});
+t("книги: валидатор ловит прогрессию, битые ссылки и маленький пул теста", function () {
+  var raw = JSON.parse(JSON.stringify(NT_BOOKS_RAW["paa-vei"]));
+  var verb = C.verbs.find(function (v) { return v.variant === "bokmal" && v.forms.infinitiv[0] === "spise"; });
+  raw.exercises = { 3: { choice: [{ id: "c1", prompt: "I går ___ jeg.", options: [{ text: "spiste", correct: true }, { text: "spiser", correct: false, whyWrongRu: "presens" }], grammar: ["preteritum"] }] } };
+  raw.chapters = { 3: { ready: true, themesRu: ["a", "b", "c", "d"], summary: { aboutRu: "x", canDoRu: ["a", "b", "c"], phrases: [1, 2, 3, 4, 5].map(function (i) { return { no: "n" + i, ru: "r" + i }; }) },
+    words: [{ itemId: "nope", kind: "word", whyHardRu: "x", source: "trøtt" }],
+    grammar: [{ id: "adverb", explanationRu: "x", examples: [{}, {}, {}], exercises: [{ type: "choice", cardIds: ["c1"] }, { type: "verb-sentences", verbIds: [verb.id], tenses: ["preteritum"] }] }],
+    testPool: [{ type: "choice", cardIds: ["c1"], part: "grammar" }] } };
+  var b = BK.buildBook("paa-vei", raw), r = BK.validateBook(b, C), all = r.errors.join("\n");
+  ok(/грамматика «preteritum» вводится только в главе 8/.test(all), "прогрессия choice");
+  ok(/время preteritum вводится только с главы 8/.test(all), "прогрессия verb");
+  ok(/nope не найдено/.test(all), "битая ссылка");
+  ok(/нужно ≥ 60/.test(all), "пул теста");
+  ok(/совпадает с тренировочным/.test(all), "тест = тренировка");
+});
+
+/* SPEC-4 §1: навигация */
+t("навигация: 6 разделов, у каждого задания уникальный адрес", function () {
+  var N = NT_NAV, keys = {};
+  eq(N.SECTIONS.map(function (s) { return s.id; }), ["ord", "verb", "setninger", "tekst", "samtale", "test"]);
+  N.SECTIONS.forEach(function (s) { s.tasks.forEach(function (x) { ok(!keys[x.key], "дубль " + x.key); keys[x.key] = 1; ok(x.titleNo && x.subRu && x.icon && x.view, "поля " + x.key); }); });
+  eq(N.MOBILE_TABS.length + 1, 5, "нижних вкладок 5");
+});
+t("навигация: старые адреса ведут в новые разделы", function () {
+  var P = NT_NAV.parse;
+  eq(P("#luke").hash, "setninger/luke"); eq(P("#ting").hash, "ord/ting"); eq(P("#syn").hash, "ord/syn");
+  eq(P("#uttrykk").hash, "setninger/uttrykk-gaps"); eq(P("#kontekst").hash, "tekst/kontekst");
+  eq(P("#ord").section, "ord"); eq(P("#verb").section, "verb"); eq(P("#samtale").section, "samtale");
+  eq(P("#verb/table").task, "verb/table"); eq(P("#profile").page, "profile"); eq(P("").page, "home");
+  eq(P("#nonsense"), null); eq(P("#ord/xyz").hash, "ord");
+});
+t("Luketekst: у каждой темы ≥5 заданий на каждом её уровне и варианте; id уникальны", function () {
+  var bad = [], seen = {};
+  C.luke.forEach(function (x) { var k = x.variant + ":" + x.id; if (seen[k]) bad.push("дубль " + k); seen[k] = 1; if (!x.topicId) bad.push("без темы " + x.id); });
+  C.lukeTopics.forEach(function (tp) { tp.levels.forEach(function (lv) { L.VARIANTS.forEach(function (v) {
+    var n = C.luke.filter(function (x) { return x.topicId === tp.id && x.level === lv && x.variant === v; }).length;
+    if (n < 5) bad.push(tp.id + " " + v + " " + lv + ": " + n);
+  }); }); });
+  if (bad.length) throw new Error(bad.join("; "));
+});
+t("Luketekst: каждое слово ответа есть в банке, лишние слова не совпадают с ответами", function () {
+  var bad = [];
+  C.luke.forEach(function (x) { var ids = L.lukeGaps(x); ids.forEach(function (id) { if (!x.answers[id]) bad.push(x.id + " пропуск " + id); }); });
+  if (bad.length) throw new Error(bad.slice(0, 5).join("; "));
+});
+t("Uttrykk: режимы «пропуски» и «своё предложение» — разные шаги", function () {
+  var ex = C.expressions.filter(function (e) { return e.variant === "bokmal" && e.level === "A1"; }).slice(0, 4);
+  var g = L.buildUttrykkSession(ex, 5, "gaps"), c = L.buildUttrykkSession(ex, 5, "compose"), all = L.buildUttrykkSession(ex, 5);
+  ok(!g.some(function (s) { return s.type === "compose"; }), "в пропусках нет compose");
+  ok(c.every(function (s) { return s.type === "eintro" || s.type === "compose"; }) && c.filter(function (s) { return s.type === "compose"; }).length === 4, "compose на каждое выражение");
+  eq(all.length, g.length + 4, "полная сессия = пропуски + compose");
+});
+
+t("validate-content: контент проходит все правила", function () {
+  var r = L.validateContent(C);
+  if (!r.ok) throw new Error(r.errors.join("; "));
+});
+t("покрытие: ≥10 выражений и ≥10 групп синонимов на каждый уровень и вариант", function () {
+  var bad = [];
+  L.VARIANTS.forEach(function (v) { L.LEVELS.forEach(function (lv) {
+    var e = C.expressions.filter(function (x) { return x.variant === v && x.level === lv; }).length;
+    var s = C.synonyms.filter(function (x) { return x.variant === v && x.level === lv; }).length;
+    if (e < 10) bad.push(v + " " + lv + ": выражений " + e); if (s < 10) bad.push(v + " " + lv + ": синонимов " + s);
+  }); });
+  if (bad.length) throw new Error(bad.join("; "));
+});
+t("покрытие: ≥5 слов Ord на каждый уровень и вариант (хватает на занятие)", function () {
+  var bad = [];
+  L.VARIANTS.forEach(function (v) { L.LEVELS.forEach(function (lv) {
+    var n = C.words.filter(function (x) { return x.variant === v && x.level === lv; }).length; if (n < 5) bad.push(v + " " + lv + ": " + n);
+  }); });
+  if (bad.length) throw new Error(bad.join("; "));
+});
+t("i18n: в переводах шаблонов те же {n}, что и в ключе", function () {
+  ["nb", "uk"].forEach(function (loc) { Object.keys(NT_I18N[loc]).forEach(function (k) {
+    var a = (k.match(/\{\d\}/g) || []).sort().join(), b = (NT_I18N[loc][k].match(/\{\d\}/g) || []).sort().join();
+    if (a !== b) throw new Error(loc + ": «" + k + "»");
+  }); });
+});
+t("Strilamål выведен из нюнорска: инфинитив на -a и «me»", function () {
+  var e = C.expressions.find(function (x) { return x.variant === "stril" && x.expression === "me snakkast"; }); ok(e, "нет «me snakkast»");
+  var w = C.words.find(function (x) { return x.variant === "stril" && x.lemma === "snakka"; }); ok(w, "нет snakka");
+  ok(w.choiceCards.some(function (c) { return c.options.some(function (o) { return /Me har snakka/.test(o.text) || /snakkar/.test(o.text); }); }));
+});
+/* ---------- этап 3 ---------- */
+t("checkStrict = checkGapStrict (общая строгая проверка)", function () {
+  ok(L.checkStrict("Har Drukket", ["har drukket"]).correct); ok(!L.checkStrict("drukket", ["har drukket"]).correct); ok(!L.checkStrict("drakk", ["drukket"]).correct);
+});
+t("Luketekst: валидация ловит пропуски не по порядку и лишнее слово, совпадающее с ответом", function () {
+  var bad = L.expandLuke({ id: "x", variant: "bokmal", level: "A1", kind: "story", topic: "t", titleRu: "t", paragraphs: ["{{1}} a {{3}} b {{2}} c {{4}}"], answers: ["a", "b", "c", "d"], distractors: ["a"] });
+  var e = []; L.validateLuke(bad, e); ok(e.length >= 2, e.join("; "));
+});
+t("Luketekst: в каждом варианте и уровне есть тексты обоих видов", function () {
+  var miss = [];
+  L.VARIANTS.forEach(function (v) { L.LEVELS.forEach(function (lv) { ["sentences", "story"].forEach(function (k) {
+    if (!C.luke.some(function (t) { return t.variant === v && t.level === lv && t.kind === k; })) miss.push(v + " " + lv + " " + k);
+  }); }); });
+  if (miss.length) throw new Error(miss.join("; "));
+});
+t("Verb: формы-массивы, perfektum с har, ≥4 предложений на разные времена", function () {
+  C.verbs.forEach(function (v) { var e = []; L.validateVerb(v, e); if (e.length) throw new Error(e.join("; ")); });
+});
+t("Verb: минимум 20 глаголов на каждом уровне и варианте, id уникальны", function () {
+  var miss = [], seen = {};
+  ["bokmal", "nynorsk", "stril"].forEach(function (v) { ["A1", "A2", "B1", "B2"].forEach(function (lv) {
+    var n = C.verbs.filter(function (x) { return x.variant === v && x.level === lv; }).length;
+    if (n < 20) miss.push(v + " " + lv + ": " + n);
+  }); });
+  C.verbs.forEach(function (x) { var k = x.variant + "/" + x.id; if (seen[k]) miss.push("дубль " + k); seen[k] = 1; });
+  if (miss.length) throw new Error(miss.join("; "));
+});
+t("Verb: в каждом предложении ответ совпадает с формой глагола", function () {
+  var bad = [];
+  C.verbs.forEach(function (v) { v.sentences.forEach(function (s) { if (!s.answer.length || !s.answer[0]) bad.push(v.variant + "/" + s.id); }); });
+  if (bad.length) throw new Error(bad.slice(0, 10).join("; "));
+});
+t("Verb: таблица принимает infinitiv с å и без, оба варианта букмола", function () {
+  var v = C.verbs.find(function (x) { return x.variant === "bokmal" && x.forms.infinitiv[0] === "snakke"; });
+  ok(L.verbCheckCell(v, "infinitiv", "å snakke").correct); ok(L.verbCheckCell(v, "infinitiv", "snakke").correct);
+  ok(L.verbCheckCell(v, "preteritum", "snakka").correct); ok(L.verbCheckCell(v, "perfektum", "har snakket").correct);
+  ok(!L.verbCheckCell(v, "perfektum", "snakket").correct);
+});
+t("buildVerbSession: таблица + 2 предложения с разными временами на глагол; режимы", function () {
+  var vs = C.verbs.filter(function (v) { return v.variant === "bokmal" && v.level === "A1"; }).slice(0, 5);
+  var s = L.buildVerbSession(vs, "all", 5);
+  vs.forEach(function (v) {
+    eq(s.filter(function (x) { return x.itemId === v.id && x.type === "vtable"; }).length, 1);
+    var ss = s.filter(function (x) { return x.itemId === v.id && x.type === "vsent"; });
+    eq(ss.length, 2); ok(v.sentences[ss[0].sent].tense !== v.sentences[ss[1].sent].tense, "одинаковые времена");
+    var ti = s.findIndex(function (x) { return x.itemId === v.id && x.type === "vtable"; }), si = s.findIndex(function (x) { return x.itemId === v.id && x.type === "vsent"; });
+    ok(ti < si, "таблица идёт раньше предложений");
+  });
+  ok(L.buildVerbSession(vs, "table", 1).every(function (x) { return x.type === "vtable"; }));
+  ok(L.buildVerbSession(vs, "sentences", 1).every(function (x) { return x.type === "vsent"; }));
+});
+t("buildVerbErrorRound: другое предложение и другая заполненная колонка", function () {
+  var vs = C.verbs.filter(function (v) { return v.variant === "bokmal"; }).slice(0, 2), byId = {}; vs.forEach(function (v) { byId[v.id] = v; });
+  var s = L.buildVerbSession(vs, "all", 9), r = L.buildVerbErrorRound(s, [vs[0].id], byId, "all", 9);
+  var usedS = s.filter(function (x) { return x.itemId === vs[0].id && x.type === "vsent"; }).map(function (x) { return x.sent; });
+  var usedC = s.find(function (x) { return x.itemId === vs[0].id && x.type === "vtable"; }).given;
+  ok(usedS.indexOf(r.find(function (x) { return x.type === "vsent"; }).sent) < 0); ok(r.find(function (x) { return x.type === "vtable"; }).given !== usedC);
+});
+t("Ting: 20 тем, в каждой теме и варианте ≥6 слов, ответы — формы слова", function () {
+  eq(C.tingTopics.length, 20);
+  L.VARIANTS.forEach(function (v) { C.tingTopics.forEach(function (tp) {
+    var n = C.ting.filter(function (x) { return x.variant === v && x.topicId === tp.id; }).length; if (n < 6) throw new Error(v + " " + tp.id + ": " + n);
+  }); });
+});
+t("Ting: ответ «что это?» с артиклем; букмол ж. р. — ei и en, нюнорск — только ei", function () {
+  var nb = C.ting.find(function (x) { return x.variant === "bokmal" && x.word === "jakke"; }), nn = C.ting.find(function (x) { return x.variant === "nynorsk" && x.word === "jakke"; });
+  ok(L.checkStrict("ei jakke", L.tingAnswers(nb)).correct && L.checkStrict("en jakke", L.tingAnswers(nb)).correct);
+  ok(L.checkStrict("ei jakke", L.tingAnswers(nn)).correct && !L.checkStrict("ein jakke", L.tingAnswers(nn)).correct);
+  ok(!L.checkStrict("jakke", L.tingAnswers(nb)).correct && L.checkStrict("jakke", L.tingAnswers(nb, true)).correct);
+  var v = C.ting.find(function (x) { return x.variant === "stril" && x.pos === "verb"; }); ok(/a$/.test(v.word) && L.tingAnswers(v)[0] === "å " + v.word);
+});
+t("buildTingSession: знакомство → сопоставление (с лишними словами) → «что это?» → предложение", function () {
+  var pool = C.ting.filter(function (x) { return x.variant === "bokmal" && x.topicId === "transport"; });
+  var s = L.buildTingSession(pool.slice(0, 5), pool, 3);
+  eq(s[0].type, "tintro");
+  var types = s.map(function (x) { return x.type; });
+  ok(types.lastIndexOf("tmatch") < types.indexOf("tname") && types.lastIndexOf("tname") < types.indexOf("tsent"));
+  var m = s.find(function (x) { return x.type === "tmatch"; }); ok(m.extra.length >= 1 && m.extra.every(function (id) { return m.items.indexOf(id) < 0; }));
+});
+t("check-images: у каждого предмета есть картинка с лицензией или заглушка-эмодзи", function () {
+  C.ting.forEach(function (x) { ok(x.emoji || (x.image && x.image.file && x.image.license), x.id); });
+});
+t("validate-content: ловит карточку с двумя верными вариантами", function () {
+  var w = JSON.parse(JSON.stringify(C.words[0])); w.choiceCards[0].options[0].correct = true; w.choiceCards[0].options[1].correct = true;
+  var e = []; L.validateWord(w, e); ok(e.length > 0);
+});
+t("validate-content: ловит gap без ____ и stril с verified:true", function () {
+  var c = JSON.parse(JSON.stringify(C)); c.expressions[0].gaps[0].sentence = "нет пропуска"; c.words.find(function (w) { return w.variant === "stril"; }).verified = true;
+  var r = L.validateContent(c); ok(!r.ok && r.errors.length >= 2);
+});
+
+[1, 2, 42, 999].forEach(function (seed) {
+  t("buildOrdSession (seed " + seed + "): 1 intro, 3 choice, ≥1 produce на слово; produce не раньше intro", function () {
+    var words = C.words.filter(function (w) { return w.variant === "bokmal" && w.level === "A1"; }).slice(0, 7);
+    var s = L.buildOrdSession(words, seed);
+    words.forEach(function (w) {
+      var mine = s.map(function (x, i) { return Object.assign({ i: i }, x); }).filter(function (x) { return x.itemId === w.id; });
+      eq(mine.filter(function (x) { return x.type === "intro"; }).length, 1, w.id + " intro");
+      eq(mine.filter(function (x) { return x.type === "choice"; }).length, 3, w.id + " choice");
+      ok(mine.filter(function (x) { return x.type === "produce"; }).length >= 1, w.id + " produce");
+      var intro = mine.find(function (x) { return x.type === "intro"; }).i;
+      mine.filter(function (x) { return x.type === "produce"; }).forEach(function (p) { ok(p.i > intro, "produce раньше intro"); });
+    });
+  });
+});
+t("buildOrdSession детерминирована по seed", function () {
+  var words = C.words.slice(0, 6); eq(L.buildOrdSession(words, 5), L.buildOrdSession(words, 5));
+});
+t("buildOrdSession: produce идёт вперемешку (после 2-го слова до конца новых слов)", function () {
+  var words = C.words.slice(0, 5), s = L.buildOrdSession(words, 3);
+  var lastIntro = s.map(function (x) { return x.type; }).lastIndexOf("intro");
+  ok(s.slice(0, lastIntro).some(function (x) { return x.type === "produce"; }));
+});
+t("buildUttrykkSession: каждое выражение — 1 intro и все пропуски", function () {
+  var ex = C.expressions.filter(function (e) { return e.variant === "bokmal"; });
+  var s = L.buildUttrykkSession(ex, 11);
+  ex.forEach(function (e) {
+    eq(s.filter(function (x) { return x.itemId === e.id && x.type === "eintro"; }).length, 1);
+    var gaps = s.filter(function (x) { return x.itemId === e.id && x.type === "gap"; }).map(function (x) { return x.gap; }).sort();
+    eq(gaps, e.gaps.map(function (_, i) { return i; }));
+  });
+});
+t("buildErrorRound: produce для Ord", function () {
+  var r = L.buildErrorRound("ord", ["a", "b"], {}, 1); eq(r.length, 2); ok(r.every(function (x) { return x.type === "produce" && x.round === "errors"; }));
+});
+
+t("normalize: регистр, пробелы, финальная пунктуация, кавычки", function () {
+  eq(L.normalize("  Det  GÅR bra!! "), "det går bra");
+  eq(L.normalize("«Hei»"), '"hei"');
+  eq(L.normalize("it’s"), "it's");
+});
+t("checkGapStrict: регистр не учитывается", function () { ok(L.checkGapStrict("Det går bra", ["det går bra"]).correct); });
+t("checkGapStrict: пробелы по краям и двойные пробелы убираются", function () { ok(L.checkGapStrict("  det   går  bra ", ["det går bra"]).correct); });
+t("checkGapStrict: ошибка в одной букве = неверно", function () { ok(!L.checkGapStrict("det går bro", ["det går bra"]).correct); });
+t("checkGapStrict: другой порядок слов = неверно", function () { ok(!L.checkGapStrict("går det bra", ["det går bra"]).correct); });
+t("checkGapStrict: o вместо ø / a вместо å = неверно", function () {
+  ok(!L.checkGapStrict("ikke noe problem", ["ikkje noko problem"]).correct);
+  ok(!L.checkGapStrict("har lyst til a", ["har lyst til å"]).correct);
+  ok(!L.checkGapStrict("sliten", ["sløten"]).correct);
+});
+t("checkGapStrict: совпадение с любым из accepted, пустой ответ неверен", function () {
+  ok(L.checkGapStrict("ha det", ["ha det bra", "ha det"]).correct); ok(!L.checkGapStrict("", ["x"]).correct);
+  ok(!L.checkGapStrict("det går bra!", ["det går bra"]).correct);
+});
+t("charDiff: подсвечивает отличия по буквам", function () {
+  var d = L.charDiff("har lyst til a", "har lyst til å");
+  ok(d.some(function (o) { return o.t === "del" && o.c === "a"; }) && d.some(function (o) { return o.t === "ins" && o.c === "å"; }));
+});
+t("containsExpression: без ИИ находит выражение и его формы", function () {
+  ok(L.containsExpression("Vi gleder oss til ferien.", "glede seg til"));
+  ok(L.containsExpression("Jeg hadde lyst til å reise.", "ha lyst til å"));
+  ok(!L.containsExpression("Jeg vil reise.", "ha lyst til å"));
+});
+t("checkSynonymOffline: синоним в любой форме и исходное слово", function () {
+  var g = C.synonyms.find(function (x) { return x.headword === "kjøpe"; });
+  eq(L.checkSynonymOffline("Vi handlet mye i går.", g), { usedSynonym: "handle", usedOriginalWord: false });
+  eq(L.checkSynonymOffline("Jeg kjøpe brød.", g).usedOriginalWord, true);
+});
+[3, 17].forEach(function (seed) {
+  t("buildUttrykkSession (seed " + seed + "): 1 intro, 3 gap, ≥1 compose; compose не раньше intro", function () {
+    var ex = C.expressions.filter(function (e) { return e.variant === "bokmal"; });
+    var s = L.buildUttrykkSession(ex, seed);
+    ex.forEach(function (e) {
+      var mine = s.map(function (x, i) { return Object.assign({ i: i }, x); }).filter(function (x) { return x.itemId === e.id; });
+      eq(mine.filter(function (x) { return x.type === "eintro"; }).length, 1, e.id);
+      eq(mine.filter(function (x) { return x.type === "gap"; }).length, 3, e.id);
+      var comp = mine.filter(function (x) { return x.type === "compose"; });
+      ok(comp.length >= 1, e.id + " compose");
+      var intro = mine.find(function (x) { return x.type === "eintro"; }).i;
+      comp.forEach(function (c) { ok(c.i > intro, "compose раньше intro"); });
+    });
+    var lastIntro = s.map(function (x) { return x.type; }).lastIndexOf("eintro");
+    ok(s.slice(0, lastIntro).some(function (x) { return x.type === "compose"; }), "compose вперемешку");
+  });
+});
+t("buildSynSession: flip, затем find и write по каждой группе", function () {
+  var gs = C.synonyms.filter(function (g) { return g.variant === "bokmal"; }).slice(0, 5);
+  var s = L.buildSynSession(gs, 9);
+  eq(s[0].type, "flip"); eq(s[0].items.length, 5);
+  gs.forEach(function (g) {
+    eq(s.filter(function (x) { return x.type === "find" && x.itemId === g.id; }).length, 1);
+    eq(s.filter(function (x) { return x.type === "write" && x.itemId === g.id; }).length, 1);
+  });
+  var lastFind = s.map(function (x) { return x.type; }).lastIndexOf("find"), firstWrite = s.map(function (x) { return x.type; }).indexOf("write");
+  ok(lastFind < firstWrite, "этапы по порядку");
+});
+t("validateSynGroup: ловит targetToken, которого нет, и headword в предложении", function () {
+  var g = JSON.parse(JSON.stringify(C.synonyms[0])); g.findTasks[0].targetToken = "nei"; g.findTasks[1].sentence = "Det er fin og pen.";
+  var e = []; L.validateSynGroup(g, e); ok(e.length >= 2);
+});
+t("tokenizeText + joinTokens восстанавливают текст", function () {
+  var s = "«Hei, Ole!» sier hun. Det går bra – takk.";
+  eq(L.joinTokens(L.tokenizeText(s).tokens), s);
+});
+t("тексты Kontekst: у каждого слова есть лемма, часть речи и перевод; выражения найдены", function () {
+  C.texts.forEach(function (tx) {
+    var e = [], w = []; L.validateText(tx, e, w, null); if (e.length) throw new Error(e.join("; "));
+  });
+});
+t("validateText: ловит слово без аннотации и неверную длину", function () {
+  var raw = JSON.parse(JSON.stringify(NT_CONTENT2.texts[0])); raw.paragraphs = [{ text: "Hei verden.", translationRu: "x" }]; raw.lex = { hei: ["hei", "interjeksjon", "", "привет"] };
+  var e = []; L.validateText(L.expandText(raw), e, [], null); ok(e.some(function (x) { return /verden/.test(x); }) && e.some(function (x) { return /длина/.test(x); }));
+});
+t("containsTargetWord: находит любую форму", function () {
+  var w = C.words.find(function (w) { return w.lemma === "snakke" && w.variant === "bokmal"; });
+  ok(L.containsTargetWord("I går snakket vi lenge.", w));
+  ok(L.containsTargetWord("Vi har snakket.", w));
+  ok(!L.containsTargetWord("Jeg spiser.", w));
+  var g = C.words.find(function (w) { return w.lemma === "gå"; }); ok(L.containsTargetWord("Hun gikk hjem.", g));
+});
+t("applyResult: счётчики и сила 0–5", function () {
+  var p = L.applyResult(null, true, "2026-01-01"); eq([p.seen, p.firstTryOk, p.strength], [1, 1, 1]);
+  p = L.applyResult(p, false, "2026-01-02"); eq([p.seen, p.mistakes, p.strength], [2, 1, 0]);
+  p = L.applyResult(p, false); eq(p.strength, 0);
+});
+t("mergeState: максимум счётчиков и более поздняя дата", function () {
+  var a = { progress: { k: { seen: 3, firstTryOk: 1, mistakes: 2, strength: 1, lastSeenAt: "2026-01-05" } }, userExpressions: [{ variant: "bokmal", expression: "Kos deg" }] };
+  var g = { progress: { k: { seen: 1, firstTryOk: 4, mistakes: 0, strength: 3, lastSeenAt: "2026-02-01" }, n: { seen: 1, firstTryOk: 1, mistakes: 0, strength: 1, lastSeenAt: "2026-01-01" } }, userExpressions: [{ variant: "bokmal", expression: "kos deg" }, { variant: "bokmal", expression: "uff da" }] };
+  var m = L.mergeState(a, g);
+  eq(m.progress.k, { seen: 3, firstTryOk: 4, mistakes: 2, strength: 3, lastSeenAt: "2026-02-01" });
+  ok(m.progress.n); eq(m.userExpressions.length, 2);
+});
+t("mergeDialogs: без дублей, не больше 20, новые первыми", function () {
+  var a = [], b = []; for (var i = 0; i < 15; i++) { a.push({ id: "a" + i, createdAt: "2026-01-" + (10 + i) }); b.push({ id: "b" + i, createdAt: "2025-12-" + (10 + i) }); }
+  var m = L.mergeDialogs(a, b.concat([a[0]])); eq(m.length, 20); eq(m[0].id, "a14");
+});
+t("wordDiff", function () {
+  var d = L.wordDiff("I går jeg snakket med sjef", "I går snakket jeg med sjefen");
+  ok(d.some(function (o) { return o.t === "del"; }) && d.some(function (o) { return o.t === "ins"; }));
+  eq(L.wordDiff("Hei på deg", "Hei på deg").every(function (o) { return o.t === "eq"; }), true);
+});
+t("AISchemas.checkSentence", function () {
+  ok(L.AISchemas.checkSentence({ correct: true, usesTargetWord: true, corrected: "x", errors: [], commentRu: "", betterExample: "y" }));
+  ok(!L.AISchemas.checkSentence({ correct: "yes" }));
+});
+/* SPEC-6: экономия ИИ */
+t("ИИ: бесплатная предпроверка — пусто, коротко, длинно, нет слова, готовый пример", function () {
+  var w = C.words.find(function (x) { return x.variant === "bokmal" && x.examples && x.examples.length; });
+  var o = { maxLen: 500, has: function (s) { return L.containsTargetWord(s, w); }, missingMsg: "нет", examples: w.examples.map(function (x) { return x.no; }) };
+  eq(L.precheckSentence("  ", o).kind, "input");
+  eq(L.precheckSentence("Hei der", o).kind, "input", "меньше 3 слов");
+  eq(L.precheckSentence(new Array(200).join("ord "), o).kind, "input", "длинно");
+  eq(L.precheckSentence("Det er fint vær i dag", o).kind, "wrong");
+  var jente = C.words.find(function (x) { return x.lemma === "jente" && x.variant === "bokmal"; });
+  ok(!L.containsTargetWord("Det er en fin dag", jente), "артикль «en» из «en/ei jente» — не форма слова");
+  ok(L.containsTargetWord("Hun er ei snill jente", jente));
+  eq(L.precheckSentence(w.examples[0].no.toUpperCase() + "  ", o).kind, "correct");
+  eq(L.precheckSentence("Jeg liker " + w.lemma + " veldig godt", o), null, "нужен ИИ");
+  var g = C.synonyms[0];
+  eq(L.precheckSentence("Jeg er " + g.headword + " i dag", { original: function (s) { return L.checkSynonymOffline(s, g).usedOriginalWord; } }).kind, "wrong");
+});
+t("ИИ: ключ кэша — нормализация ответа, версия промпта, язык", function () {
+  var a = L.aiCacheKey("check-word", "w1", "bokmal", "A1", "Jeg liker kaffe.", "ru");
+  eq(L.aiCacheKey("check-word", "w1", "bokmal", "A1", "  jeg liker  KAFFE ", "ru"), a);
+  ok(a !== L.aiCacheKey("check-word", "w1", "bokmal", "A2", "Jeg liker kaffe.", "ru"), "уровень");
+  ok(a !== L.aiCacheKey("check-word", "w1", "bokmal", "A1", "Jeg liker kaffe.", "uk"), "язык");
+  ok(a.indexOf("v" + L.AI_PROMPT_VERSION + "-") === 0 && !/[\/]/.test(a));
+});
+t("ИИ: пакетный ответ — потерянный или битый элемент не ломает остальные", function () {
+  var r = L.batchResults(["1", "2", "3"], { items: [{ id: "1", correct: true, corrected: "a", errors: [], commentRu: "" }, { id: 3, correct: false, corrected: "b", errors: [{ fragment: "x", fix: "y", type: "form", explanationRu: "z" }, null], commentRu: "c" }, { id: "2", correct: "?" }] });
+  eq(r[0].correct, true); eq(r[1], null); eq(r[2].errors.length, 1); eq(r[2].commentRu, "c");
+  eq(L.batchResults(["1"], null), [null]);
+  ok(L.AISchemas.checkBatch({ items: [] }) && !L.AISchemas.checkBatch({}));
+});
+t("ИИ: окно диалога, лимиты и сводка журнала", function () {
+  var hst = [1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return { role: i % 2 ? "ai" : "me", text: "t" + i }; });
+  eq(L.dialogWindow(hst, 6).length, 6); eq(L.dialogWindow(hst, 6)[0].text, "t3"); eq(L.dialogWindow(hst.slice(0, 3), 6).length, 3);
+  eq(L.aiLimitLeft({ date: "2026-12-01", count: 12 }, 30, "2026-12-01"), 18);
+  eq(L.aiLimitLeft({ date: "2026-11-30", count: 40 }, 30, "2026-12-01"), 30);
+  var now = Date.parse("2026-12-01T12:00:00Z");
+  var s = L.aiUsageSummary([{ t: "2026-12-01T10:00:00Z", task: "dialog", inLen: 100, outLen: 50 }, { t: "2026-12-01T11:00:00Z", task: "check", inLen: 10, outLen: 5, cached: true },
+    { t: "2026-11-28T11:00:00Z", task: "check", inLen: 30, outLen: 5 }, { t: "2026-11-01T11:00:00Z", task: "dialog", inLen: 999, outLen: 1 }], now);
+  eq([s.today, s.week, s.hitRate], [2, 3, 33]); eq(s.top[0].task, "dialog"); eq(s.top[1].chars, 35);
+});
+/* SPEC-7 §3.5: «Найди пару» */
+var PAIRS5 = [["a", "bil", "машина"], ["b", "hus", "дом"], ["c", "katt", "кошка"], ["d", "hund", "собака"], ["e", "bok", "книга"]].map(function (x) { return { id: x[0], left: x[1], right: x[2] }; });
+t("pairs: правая колонка перемешана, левая в исходном порядке", function () {
+  var st = L.pairsInit(PAIRS5, 42);
+  eq(st.left, ["a", "b", "c", "d", "e"]); eq(st.right.slice().sort(), ["a", "b", "c", "d", "e"]);
+  ok(st.right.join() !== st.left.join(), "правая колонка совпала с левой");
+  eq(L.pairsInit(PAIRS5, 42).right, st.right, "тот же seed — тот же порядок");
+});
+t("pairs: без ошибок — с первой попытки, по каждому элементу ok", function () {
+  var st = L.pairsInit(PAIRS5, 1);
+  ["a", "b", "c", "d", "e"].forEach(function (id) { L.pairsPick(st, "L", id); eq(st.last.kind, "select"); L.pairsPick(st, "R", id); eq(st.last.kind, "match"); });
+  ok(L.pairsDone(st)); var r = L.pairsResult(st); ok(r.firstOk); ok(r.keys.every(function (k) { return k.ok; }));
+});
+t("pairs: ошибка не проваливает раунд сразу, но первой попытки уже нет", function () {
+  var st = L.pairsInit(PAIRS5, 1);
+  L.pairsPick(st, "L", "a"); L.pairsPick(st, "R", "b"); eq(st.last.kind, "miss"); eq(st.mistakes, 1); ok(!st.matched.a && st.sel === null);
+  L.pairsPick(st, "R", "a"); L.pairsPick(st, "L", "a"); eq(st.last.kind, "match", "сначала перевод, потом слово — тоже можно");
+  L.pairsPick(st, "L", "a"); eq(st.last.kind, "ignore", "уже соединённое не нажимается");
+  L.pairsPick(st, "L", "b"); L.pairsPick(st, "L", "c"); eq(st.sel, { side: "L", id: "c" }, "повторный выбор слева меняет выделение");
+  ["c", "b", "d", "e"].forEach(function (id) { L.pairsPick(st, "L", id); L.pairsPick(st, "R", id); });
+  ok(L.pairsDone(st)); var r = L.pairsResult(st); ok(!r.firstOk); eq(r.keys.filter(function (k) { return !k.ok; }).map(function (k) { return k.k; }), ["a"]);
+});
+t("pairs: одинаковые переводы взаимозаменяемы; «Показать ответ» соединяет оставшиеся", function () {
+  var st = L.pairsInit([{ id: "x", left: "redd", right: "испуганный" }, { id: "y", left: "skremt", right: "Испуганный" }, { id: "z", left: "glad", right: "радостный" }], 3);
+  L.pairsPick(st, "L", "x"); L.pairsPick(st, "R", "y"); eq(st.last.kind, "match");
+  L.pairsGiveUp(st); ok(L.pairsDone(st) && st.gaveUp && st.filled.y && st.filled.z && !st.filled.x);
+  eq(st.matched.z, "z"); var r = L.pairsResult(st); ok(!r.firstOk); ok(r.keys.every(function (k) { return !k.ok; }));
+});
+t("навигация: #admin/ai", function () { eq(NT_NAV.parse("#admin/ai"), { page: "aiadmin", hash: "admin/ai" }); });
+/* SPEC-7 §1: Mix */
+function mixLevelOk(q, lv) { var i = L.LEVELS.indexOf(lv); return q.level === lv || (i > 0 && q.level === L.LEVELS[i - 1]); }
+t("Mix: 30 вопросов, типы по таблице ±2, уровень текущий или на один ниже (≈20%)", function () {
+  ["ord", "verb", "setninger"].forEach(function (sec) {
+    ["A1", "A2"].forEach(function (lv) {
+      [1, 2, 3].forEach(function (seed) {
+        var qs = L.buildMix(sec, C, lv, "bokmal", {}, seed), want = L.mixTable(sec), cnt = {};
+        eq(qs.length, 30, sec + " " + lv + " seed " + seed);
+        qs.forEach(function (q) { cnt[q.kind] = (cnt[q.kind] || 0) + 1; ok(mixLevelOk(q, lv), sec + " " + lv + ": уровень " + q.level); });
+        Object.keys(want).forEach(function (k) { ok(Math.abs((cnt[k] || 0) - want[k]) <= 2, sec + " " + lv + " " + k + ": " + (cnt[k] || 0) + " вместо " + want[k]); });
+        var low = qs.filter(function (q) { return q.lower; }).length;
+        ok(lv === "A1" ? low === 0 : low >= 3 && low <= 9, sec + " " + lv + ": с уровня ниже " + low);
+      });
+    });
+  });
+});
+t("Mix: элемент не больше 2 раз и в разных типах; одинаковый тип подряд — не больше 2 раз", function () {
+  ["ord", "verb", "setninger"].forEach(function (sec) {
+    [5, 6, 7].forEach(function (seed) {
+      var qs = L.buildMix(sec, C, "A2", "bokmal", {}, seed), uses = {}, kinds = {}, adj = 0;
+      qs.forEach(function (q, i) {
+        q.el.forEach(function (id) { uses[id] = (uses[id] || 0) + 1; ok(!kinds[q.kind + id], sec + ": " + id + " дважды в " + q.kind); kinds[q.kind + id] = 1; });
+        if (i && qs[i - 1].kind === q.kind) adj++;
+      });
+      ok(Object.keys(uses).every(function (id) { return uses[id] <= 2; }), sec + ": элемент больше 2 раз");
+      ok(adj <= 2, sec + ": один тип подряд " + adj + " раз");
+    });
+  });
+});
+t("Mix: тот же seed — тот же Mix; «Mix без ИИ» без write-sentence", function () {
+  eq(JSON.stringify(L.buildMix("ord", C, "A1", "bokmal", {}, 9)), JSON.stringify(L.buildMix("ord", C, "A1", "bokmal", {}, 9)));
+  ["ord", "verb", "setninger"].forEach(function (sec) {
+    var qs = L.buildMix(sec, C, "A1", "bokmal", {}, 4, { noAI: true });
+    eq(qs.length, 30); ok(!qs.some(function (q) { return q.kind === "write-sentence"; }), sec);
+  });
+  eq(L.buildMix("ord", C, "A1", "bokmal", {}, 4).filter(function (q) { return q.kind === "write-sentence"; }).length, 1);
+});
+t("Mix: глаголы — сильные/неправильные не меньше трети; слабые элементы попадают в Mix", function () {
+  var vs = {}; C.verbs.forEach(function (v) { vs[v.id] = v; });
+  [1, 2, 3].forEach(function (seed) {
+    var qs = L.buildMix("verb", C, "A1", "bokmal", {}, seed);
+    var strong = qs.filter(function (q) { return q.el.some(function (id) { return vs[id] && vs[id].type !== "weak"; }); }).length;
+    ok(strong >= 10, "сильных/неправильных " + strong);
+  });
+  var ws = C.words.filter(function (w) { return w.variant === "bokmal" && w.level === "A1"; }), prog = {};
+  ws.forEach(function (w, i) { prog["bokmal:" + w.id] = { seen: 3, firstTryOk: i < 8 ? 1 : 3, mistakes: i < 8 ? 2 : 0 }; });
+  var weak = {}; ws.slice(0, 8).forEach(function (w) { weak[w.id] = 1; });
+  var hit = L.buildMix("ord", C, "A1", "bokmal", prog, 11).filter(function (q) { return q.el.some(function (id) { return weak[id]; }); }).length;
+  ok(hit >= 4, "слабых слов в Mix: " + hit);
+});
+t("Mix Ord «Alle ordklasser»: n слов без повторов, доли частей речи ≈ 40/25/15/20, новые и слабые вперёд", function () {
+  var ws = C.words.filter(function (w) { return w.variant === "bokmal" && w.level === "A1"; });
+  [10, 15, 20, 30].forEach(function (n) {
+    var p = L.pickMixWords(ws, n, {}, "bokmal", n), c = { substantiv: 0, verb: 0, adjektiv: 0, other: 0 };
+    eq(p.length, n); eq(Object.keys(p.reduce(function (a, w) { a[w.id] = 1; return a; }, {})).length, n, "повтор слова");
+    p.forEach(function (w) { c[c[w.pos] !== undefined ? w.pos : "other"]++; });
+    var have = { substantiv: 0, verb: 0, adjektiv: 0, other: 0 }; ws.forEach(function (w) { have[have[w.pos] !== undefined && w.pos !== "other" ? w.pos : "other"]++; });
+    var q = { substantiv: Math.round(n * 0.4), verb: Math.round(n * 0.25), adjektiv: Math.round(n * 0.15) }; q.other = n - q.substantiv - q.verb - q.adjektiv;
+    Object.keys(q).forEach(function (k) { ok(c[k] >= Math.min(q[k], have[k]), "n=" + n + " " + k + ": " + c[k] + " из квоты " + q[k] + " (есть " + have[k] + ")"); });
+  });
+  /* все слова уже пройдены без ошибок, кроме 6 слабых — слабые попадают почти все */
+  var prog = {}; ws.forEach(function (w) { prog["bokmal:" + w.id] = { seen: 2, firstTryOk: 2, mistakes: 0 }; });
+  var weak = ws.filter(function (w) { return w.pos === "substantiv"; }).slice(0, 6);
+  weak.forEach(function (w) { prog["bokmal:" + w.id] = { seen: 2, firstTryOk: 0, mistakes: 2 }; });
+  var got = L.pickMixWords(ws, 15, prog, "bokmal", 3).filter(function (w) { return weak.indexOf(w) >= 0; }).length;
+  ok(got >= 3, "слабых: " + got);
+  eq(L.pickMixWords(ws.slice(0, 4), 15, {}, "bokmal", 1).length, 4, "слов меньше n — берём все");
+});
+/* SPEC-8 §1: прогресс в процентах */
+t("проценты: округление вниз, 0% для пустого набора, 100% только когда освоено всё", function () {
+  eq([L.percentOf(0, 0), L.percentOf(0, 10), L.percentOf(1, 3), L.percentOf(2, 3), L.percentOf(996, 1000), L.percentOf(999, 1000), L.percentOf(10, 10), L.percentOf(12, 10)], [0, 0, 33, 66, 99, 99, 100, 100]);
+  eq(L.sumProgress([{ done: 1, total: 10 }, { done: 9, total: 10 }, null]), { done: 10, total: 20, percent: 50 });
+  eq(L.milestonesReached(74), [25, 50]); eq(L.milestonesReached(100), [25, 50, 75, 100]); eq(L.milestonesReached(0), []);
+});
+t("проценты: освоен — сила ≥ 3 или все задания без единой ошибки; части id#… учитываются", function () {
+  var P = function (seen, ok, mis, str) { return { seen: seen, firstTryOk: ok, mistakes: mis, strength: str }; };
+  var prog = {
+    "bokmal:a": P(3, 3, 0, 3), "bokmal:b": P(1, 1, 0, 1), "bokmal:c": P(4, 2, 2, 1), "bokmal:d": P(5, 4, 1, 3),
+    "bokmal:v#presens": P(1, 1, 0, 1), "bokmal:v#preteritum": P(2, 1, 1, 0), "bokmal:w#presens": P(1, 1, 0, 1), "nynorsk:a": P(1, 0, 1, 0)
+  };
+  var ix = L.progressIndex(prog, "bokmal");
+  eq(["a", "b", "c", "d", "v", "w", "x"].map(function (id) { return L.isMastered(ix, id); }), [true, true, false, true, false, true, false]);
+  eq(L.isMastered(ix, "v", "main"), false); eq(L.isMastered(ix, "w", "sub"), true);
+  eq(L.masteredProgress(ix, ["a", "b", "c"]), { done: 2, total: 3, percent: 66 });
+  eq(L.masteredProgress(L.progressIndex(prog, "nynorsk"), ["a"]).percent, 0);
+});
+t("достижения: порог засчитывается один раз, после падения процента остаётся; слияние берёт раннюю дату", function () {
+  var ach = {};
+  eq(L.recordAchievements(ach, "k", 30, "2026-01-01"), [25]);
+  eq(L.recordAchievements(ach, "k", 80, "2026-01-02"), [50, 75]);
+  eq(L.recordAchievements(ach, "k", 40, "2026-01-03"), [], "процент упал — ничего нового");
+  eq(L.recordAchievements(ach, "k", 10, "2026-01-04"), []); eq(Object.keys(ach.k), ["25", "50", "75"]);
+  eq(L.recordAchievements(ach, "k", 100, "2026-01-05"), [100]);
+  eq(L.achievementList(ach).map(function (a) { return a.threshold; }), [25, 50, 75, 100]);
+  eq(L.achievementList(ach)[0], { key: "k", threshold: 25, achievedAt: "2026-01-01" });
+  var m = L.mergeAchievements({ k: { 25: "2026-02-01" } }, { k: { 25: "2026-01-01", 50: "2026-03-01" }, z: { 100: "2026-04-01" } });
+  eq(m, { k: { 25: "2026-01-01", 50: "2026-03-01" }, z: { 100: "2026-04-01" } });
+  eq(L.mergeState({ achievements: { k: { 25: "b" } } }, { achievements: { k: { 50: "a" } } }).achievements, { k: { 25: "b", 50: "a" } });
+});
+/* SPEC-8 §2: этапы */
+function ids(n, from) { var a = []; for (var i = from || 0; i < (from || 0) + n; i++) a.push("e" + i); return a; }
+t("этапы: по 10, маленький хвост объединяется (101 → 10 этапов, последний из 11)", function () {
+  var s = L.updateSteps([], ids(101));
+  eq(s.length, 10); eq(s.slice(0, 9).map(function (x) { return x.length; }), [10, 10, 10, 10, 10, 10, 10, 10, 10]); eq(s[9].length, 11);
+  eq(L.updateSteps([], ids(26)).map(function (x) { return x.length; }), [10, 10, 6]);
+  eq(L.updateSteps([], ids(3)).map(function (x) { return x.length; }), [3]);
+  var all = [].concat.apply([], s); eq(all.length, 101); eq(Object.keys(all.reduce(function (a, id) { a[id] = 1; return a; }, {})).length, 101, "элемент ровно в одном этапе");
+});
+t("этапы: повторный запуск ничего не меняет; новые элементы — в хвост, заполненные этапы не трогаются", function () {
+  var s1 = L.updateSteps([], ids(26));
+  eq(L.updateSteps(s1, ids(26)), s1, "повторный запуск");
+  var shuffled = ids(26).reverse();
+  eq(L.updateSteps(s1, shuffled), s1, "порядок в базе поменялся — этапы те же");
+  var s2 = L.updateSteps(s1, ids(26).concat(ids(12, 100)));
+  eq(s2[0], s1[0]); eq(s2[1], s1[1]); eq(s2[2].length, 10, "неполный этап дополнен до 10"); eq(s2[2].slice(0, 6), s1[2]);
+  eq(s2.length, 4); eq(s2[3].length, 8);
+  var s3 = L.updateSteps(s1, ids(26).filter(function (id) { return id !== "e3"; }));
+  eq(s3[0].indexOf("e3"), -1); eq(s3[1], s1[1], "удаление элемента не сдвигает другие этапы");
+});
+t("этапы: content/steps.js собран — каждый элемент текущей базы ровно в одном этапе своей категории (иначе запусти build-steps.ps1)", function () {
+  ok(window.NT_STEPS, "нет content/steps.js");
+  var fresh = L.buildAllSteps(C, window.NT_STEPS, window.NT_PERSONAL_DECKS || []);
+  eq(Object.keys(fresh).sort(), Object.keys(NT_STEPS).sort(), "набор категорий");
+  Object.keys(fresh).forEach(function (k) { eq(JSON.stringify(NT_STEPS[k]), JSON.stringify(fresh[k]), k + ": steps.js устарел"); });
+  eq(NT_STEPS["deck/mykyta-test-1"].map(function (s) { return s.length; }), [10, 10, 10, 10, 10, 10, 10, 10, 10, 11], "Mykyta test: 101 → 10 этапов, последний из 11");
+});
+/* SPEC-7 §3: личные наборы */
+function readJsonSync(path) { var x = new XMLHttpRequest(); x.open("GET", path, false); x.send(); return x.status === 200 ? JSON.parse(x.responseText) : null; }
+t("наборы: раздел #individuelle и #individuelle/{id}; старые #mine/{id} ведут туда же", function () {
+  eq(NT_NAV.parse("#individuelle/mykyta-test-1"), { page: "deck", deck: "mykyta-test-1", hash: "individuelle/mykyta-test-1" });
+  eq(NT_NAV.parse("#mine/mykyta-test-1").hash, "individuelle/mykyta-test-1");
+  eq(NT_NAV.parse("#individuelle").deck, null); eq(NT_NAV.parse("#individuelle/<x>").deck, null);
+  eq(NT_NAV.PERSONAL_GROUP.titleNo, "Individuelle oppgaver");
+});
+t("наборы: content/personal/decks.js собран из исходников (запусти build-decks.ps1 после правки набора)", function () {
+  var ix = readJsonSync("content/personal/index.json");
+  eq((window.NT_PERSONAL_DECKS || []).map(function (d) { return d.deckId; }), ix.decks.map(function (x) { return x.id; }));
+  ix.decks.forEach(function (x, i) {
+    eq(JSON.stringify(L.expandDeck(NT_PERSONAL_DECKS[i]).items), JSON.stringify(L.expandDeck(readDeckSync(x.file)).items), x.id + ": decks.js устарел");
+  });
+});
+t("наборы: каждый набор из content/personal/index.json читается и проходит проверку", function () {
+  var ix = readJsonSync("content/personal/index.json"); ok(ix && ix.decks.length >= 1, "нет index.json");
+  var known = {}; C.words.concat(C.verbs, C.expressions).forEach(function (x) { known[x.id] = 1; });
+  ix.decks.forEach(function (x) {
+    var d = L.expandDeck(readDeckSync(x.file)), errs = []; L.validateDeck(d, errs);
+    eq(errs, [], d.id); eq(d.id, x.id, "id в файле и в index.json");
+    var ids = {}; d.items.forEach(function (it) { ok(!ids[it.id], "дубль id " + it.id); ids[it.id] = 1; if (it.linkedItemId) ok(known[it.linkedItemId], it.id + ": нет в базе " + it.linkedItemId); });
+  });
+});
+function readDeckSync(file) {
+  var raw = readJsonSync("content/personal/" + file), dir = "content/personal/" + file.replace(/[^/]*$/, "");
+  if (raw && Array.isArray(raw.parts)) raw.items = [].concat.apply([], raw.parts.map(function (f) { return (readJsonSync(dir + f) || {}).items || []; }));
+  return raw;
+}
+t("набор Mykyta test 1: обработан, все 101 элемент исходника на месте (те же id и порядок), исходник не тронут", function () {
+  var src = L.expandDeck(readJsonSync("content/personal/mykyta-test-1.json")), d = L.expandDeck(readDeckSync("mykyta-test-1/deck.json")), c = L.deckCounts(d);
+  ok(d.processed, "deck.json без processed: true"); ok(!src.processed, "исходник изменён");
+  eq(d.items.map(function (it) { return it.id; }), src.items.map(function (it) { return it.id; }));
+  eq([c.verb, c.word, c.expression], [37, 49, 15]); eq(L.deckGroups(d, 8).length, 13); eq(L.deckGroups(d, 8)[12].length, 5);
+  ok(d.items.filter(function (it) { return it.linkedItemId; }).length >= 20, "связей с базой меньше 20");
+  /* у глагола пропуски на разные формы, у слова — не одно и то же дважды, где форм больше одной */
+  d.items.filter(function (it) { return it.type === "verb"; }).forEach(function (it) {
+    var a = it.gaps.map(function (g) { return g.accepted[0]; }); ok(a.every(function (x, i) { return a.indexOf(x) === i; }), it.id + ": одинаковые формы в пропусках");
+  });
+});
+t("набор: группа — знакомство и значение по порядку, пропуски/таблицы, 2 раунда пар по 5–6, свои предложения в конце", function () {
+  var d = L.expandDeck(readDeckSync("mykyta-test-1/deck.json")), groups = L.deckGroups(d, 8);
+  groups.forEach(function (g, gi) {
+    var st = L.buildDeckSession(g, gi + 1), types = st.map(function (s) { return s.type; });
+    ok(st.every(function (s) { return s.single; }), "не все шаги single");
+    eq(st.slice(0, g.length * 2).map(function (s) { return s.type + ":" + s.itemId; }), [].concat.apply([], g.map(function (it) { return ["dintro:" + it.id, "mcq:" + it.id]; })));
+    g.forEach(function (it) {
+      var mine = st.filter(function (s) { return s.itemId === it.id; });
+      if (it.type === "verb") { eq(mine.filter(function (s) { return s.type === "dgap"; }).length, 2, it.id); eq(mine.filter(function (s) { return s.type === "vtable"; }).length, 1, it.id); }
+      if (it.type === "word") eq(mine.filter(function (s) { return s.type === "dgap"; }).length, 1, it.id);
+      if (it.type === "expression") eq(mine.filter(function (s) { return s.type === "dgap" || s.type === "vtable"; }).length, 0, it.id);
+      var mcq = mine.find(function (s) { return s.type === "mcq"; }); eq(mcq.options.length, 4); ok(mcq.options.indexOf(it.ru) >= 0);
+    });
+    var pairs = st.filter(function (s) { return s.type === "pairs"; });
+    eq(pairs.length, 2, "группа " + (gi + 1)); pairs.forEach(function (p) { ok(p.pairs.length >= Math.min(5, g.length) && p.pairs.length <= 6, "размер пар " + p.pairs.length); });
+    var firstWrite = types.findIndex(function (t) { return t === "produce" || t === "compose"; });
+    ok(firstWrite > types.lastIndexOf("pairs") && types.slice(firstWrite).every(function (t) { return t === "produce" || t === "compose"; }), "свои предложения не в конце");
+  });
+  var weak = L.buildDeckSession(groups[0].slice(0, 3), 1, { intro: false, write: false });
+  ok(!weak.some(function (s) { return s.type === "dintro" || s.type === "produce" || s.type === "compose"; }), "в «слабых» нет знакомства и своих предложений");
+});
+t("набор: Mix по набору — 30 вопросов, элемент ≤ 2 раз, без ИИ нет своих предложений; пары по всему набору; слабые", function () {
+  var d = L.expandDeck(readDeckSync("mykyta-test-1/deck.json"));
+  [1, 2, 3].forEach(function (seed) {
+    var m = L.buildDeckMix(d, {}, seed), uses = {}, adj = 0;
+    eq(m.length, 30);
+    m.forEach(function (s, i) { (s.pairs ? s.pairs.map(function (p) { return p.id; }) : [s.itemId]).forEach(function (id) { uses[id] = (uses[id] || 0) + 1; }); if (i && m[i - 1].mixKind === s.mixKind) adj++; });
+    ok(Object.keys(uses).every(function (id) { return uses[id] <= 2; }), "элемент больше 2 раз"); ok(adj <= 2, "подряд " + adj);
+    eq(m.filter(function (s) { return s.mixKind === "write"; }).length, 2);
+    ok(!L.buildDeckMix(d, {}, seed, { noAI: true }).some(function (s) { return s.mixKind === "write"; }));
+  });
+  var pr = L.buildDeckPairs(d, {}, 5, 5); eq(pr.length, 5); pr.forEach(function (p) { ok(p.pairs.length >= 5 && p.pairs.length <= 6); });
+  var prog = {}; prog["bokmal:" + d.items[3].id] = { seen: 2, firstTryOk: 1, mistakes: 1 }; prog["bokmal:" + d.items[0].id + "#presens"] = { seen: 1, firstTryOk: 0, mistakes: 1 };
+  prog["bokmal:" + d.items[5].id] = { seen: 3, firstTryOk: 3, mistakes: 0 };
+  eq(L.deckWeak(d, prog).map(function (it) { return it.id; }), [d.items[0].id, d.items[3].id]);
+});
+t("наборы: валидатор ловит пустые поля и глагол без форм", function () {
+  var d = L.expandDeck({ deckId: "x", title: "X", items: [{ type: "verb", word: "å gå", ru: "идти", forms: { infinitiv: ["gå"] } }, { type: "noun", word: "", ru: "?" }] }), errs = [];
+  L.validateDeck(d, errs); eq(errs.length, 3, errs.join("; "));
+});
+t("Mix: luke-sentence — одно предложение с ___ и ответ среди 3–4 вариантов", function () {
+  var lk = C.luke.find(function (x) { return x.id === "luke-ida-a1"; });
+  eq(L.lukeSentence(lk, "2").text, "Hun ___ brød og drakk kaffe.");
+  L.buildMix("setninger", C, "A2", "bokmal", {}, 3).filter(function (q) { return q.options; }).forEach(function (q) {
+    ok(q.options.length >= 3 && q.options.length <= 4 && q.options.indexOf(q.answer) >= 0, q.kind + " " + q.itemId);
+    if (q.kind === "luke-sentence") ok((q.prompt.match(/___/g) || []).length === 1 && !/\{\{/.test(q.prompt), q.prompt);
+  });
+});
+
+var r = L.validateContent(C);
+var sum = document.createElement("h2"); sum.className = fail ? "bad" : "ok";
+sum.textContent = (fail ? "ЕСТЬ ОШИБКИ: " : "Все тесты пройдены: ") + pass + " ✓, " + fail + " ✗";
+sum.id = "summary"; out.prepend(sum);
+var rep = document.createElement("pre");
+rep.textContent = "Контент: " + C.words.length + " слов, " + C.expressions.length + " выражений, " + C.topics.length + " тем.\n" +
+  "Предупреждения: " + (r.warnings.join("; ") || "нет") + "\n\nОтчёт о покрытии вариантов (слово есть не во всех вариантах): " + r.missing.length + " записей\n" +
+  r.missing.slice(0, 40).map(function (m) { return "  " + m.key + " → нет в: " + m.missing.join(", "); }).join("\n");
+out.appendChild(rep);
+
+/* npm run coverage: покрытие в сравнении с таблицей SPEC-2 §4.1 (цели нарастающим итогом по слоям уровней) */
+var TARGET = { A1: [500, 80, 30, 10], A2: [700, 120, 30, 10], B1: [1000, 150, 30, 10], B2: [1200, 150, 30, 10] };
+var cov = document.createElement("table"); cov.border = 1; cov.cellPadding = 4; cov.style.borderCollapse = "collapse"; cov.style.marginTop = "16px";
+var hdr = "<tr><th>Вариант</th><th>Уровень</th><th>Слова</th><th>Выражения</th><th>Синонимы</th><th>Тексты</th></tr>";
+var rows = [];
+L.VARIANTS.forEach(function (v) { L.LEVELS.forEach(function (lv) {
+  function n(list) { return list.filter(function (x) { return x.variant === v && x.level === lv; }).length; }
+  var c = [n(C.words), n(C.expressions), n(C.synonyms), n(C.texts)], tg = TARGET[lv];
+  rows.push("<tr><td>" + v + "</td><td>" + lv + "</td>" + c.map(function (x, i) { return "<td>" + x + " / " + tg[i] + " (" + Math.round(100 * x / tg[i]) + "%)</td>"; }).join("") + "</tr>");
+}); });
+cov.innerHTML = hdr + rows.join("");
+if (!FILTER) { var ch = document.createElement("h2"); ch.textContent = "Покрытие контентом (coverage)"; out.appendChild(ch); out.appendChild(cov); }
+/* SPEC-8 §3: синонимы — цель 30 групп на уровень в каждом варианте */
+if (!FILTER) {
+  var sp = document.createElement("pre"); sp.id = "syn-coverage";
+  sp.textContent = L.VARIANTS.map(function (v) { return "Synonymer " + v + ": " + L.LEVELS.map(function (lv) { var n = C.synonyms.filter(function (g) { return g.variant === v && g.level === lv; }).length; return lv + " " + n + "/30 " + (n >= 30 ? "✓" : "✗"); }).join(", "); }).join("\n");
+  out.appendChild(sp);
+}
+/* SPEC-7 §1.1: чего не хватает для Mix (вопросы добираются другими типами) */
+if (!FILTER) {
+  var mx = [];
+  ["bokmal", "nynorsk"].forEach(function (v) { ["A1", "A2", "B1"].forEach(function (lv) {
+    var r = L.mixCoverage(C, lv, v);
+    Object.keys(r).forEach(function (sec) { var m = r[sec].missing, k = Object.keys(m); if (k.length || r[sec].total < 30) mx.push(v + " " + lv + " Mix " + sec + ": " + r[sec].total + "/30" + (k.length ? ", не хватает " + k.map(function (x) { return x + " ×" + m[x]; }).join(", ") : "")); });
+  }); });
+  var mp = document.createElement("pre"); mp.id = "mix-coverage";
+  mp.textContent = "Mix (SPEC-7): " + (mx.length ? "\n  ⚠ " + mx.join("\n  ⚠ ") : "контента хватает на всех уровнях A1–B1");
+  /* запас ×3 от доли типа в Mix (скилл norsk-content-author), A1–A2; для pairs — число групп по 5 */
+  var st3 = [];
+  ["bokmal", "nynorsk"].forEach(function (v) { ["A1", "A2"].forEach(function (lv) { ["ord", "verb", "setninger"].forEach(function (sec) {
+    var s = L.buildMixPlan(sec, C, lv, v, {}, 1, { stock: true }).stock;
+    var low = Object.keys(s).filter(function (k) { return s[k].have < s[k].need; }).map(function (k) { return k + " " + s[k].have + "/" + s[k].need; });
+    if (low.length) st3.push(v + " " + lv + " " + sec + ": " + low.join(", "));
+  }); }); });
+  mp.textContent += "\nЗапас ×3 (A1–A2): " + (st3.length ? "\n  · " + st3.join("\n  · ") : "везде есть");
+  out.appendChild(mp);
+}
+</script>
+</body></html>

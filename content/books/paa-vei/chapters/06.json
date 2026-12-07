@@ -1,0 +1,143 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Покупка одежды", "Помощь в продуктовом магазине", "Размеры, цвета и цены", "Рецепт"],
+  "summary": {
+    "aboutRu": "Глава о покупках: одежда, размеры, цвета и цены в торговом центре, помощь в продуктовом магазине и простой рецепт.",
+    "canDoRu": ["спросить продавца о размере", "понять цену и скидку", "попросить помочь найти товар", "прочитать простой рецепт"],
+    "phrases": [
+      { "no": "Har dere denne i størrelse M?", "ru": "Есть такая же в размере M?" },
+      { "no": "Hva koster den?", "ru": "Сколько она стоит?" },
+      { "no": "Er den på salg?", "ru": "Она со скидкой?" },
+      { "no": "Hvor finner jeg melk?", "ru": "Где найти молоко?" },
+      { "no": "Jeg tar denne.", "ru": "Я возьму эту." },
+      { "no": "Kan jeg betale med kort?", "ru": "Можно заплатить картой?" }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "adjektiv", "titleRu": "Прилагательные",
+      "explanationRu": "Прилагательное согласуется с существительным: en fin bil — et fint hus — fine biler.\nВ среднем роде добавляется -t, во мн. ч. -e: stor – stort – store.\nПрилагательные на -ig, -lig, -sk не получают -t: et billig skjørt, et norsk ord.\nПосле være прилагательное тоже согласуется: Huset er stort. Skoene er dyre.\nНеправильные: liten – lite – små, god – godt – gode.\nТипичная ошибка: забыть -t в среднем роде — «et stor hus».",
+      "examples": [
+        { "no": "Jeg kjøper en dyr jakke.", "ru": "Я покупаю дорогую куртку." },
+        { "no": "Det er et dyrt skjerf.", "ru": "Это дорогой шарф." },
+        { "no": "Skoene er dyre.", "ru": "Обувь дорогая." },
+        { "no": "Skjørtet er billig.", "ru": "Юбка дешёвая." }
+      ],
+      "choice": [
+        ["Jeg kjøper et ___ skjerf.", "Я покупаю красный шарф.", "rødt", [["rød", "skjerf — средний род: rødt"], ["røde", "после et — rødt"]]],
+        ["Skoene er ___.", "Туфли дорогие.", "dyre", [["dyr", "мн. ч. — dyre"], ["dyrt", "мн. ч. — dyre"]]],
+        ["Hun har en ___ kåpe.", "У неё новое пальто.", "ny", [["nytt", "kåpe — общий/женский род: ny"], ["nye", "после en — ny"]]],
+        ["Huset er ___.", "Дом большой.", "stort", [["stor", "hus — средний род: stort"], ["store", "ед. ч. — stort"]]],
+        ["Det er et ___ tilbud.", "Это хорошее предложение.", "godt", [["god", "tilbud — средний род: godt"], ["gode", "после et — godt"]]],
+        ["Vi har ___ naboer.", "У нас приятные соседи.", "hyggelige", [["hyggelig", "мн. ч. — hyggelige"], ["hyggeligt", "на -lig без -t; во мн. ч. — hyggelige"]]]
+      ],
+      "order": [
+        ["jeg|har|en|blå|kjole", "Jeg har en blå kjole.", "У меня синее платье."],
+        ["skjørtet|er|billig", "Skjørtet er billig.", "Юбка дешёвая."],
+        ["vi|kjøper|nye|sko", "Vi kjøper nye sko.", "Мы покупаем новую обувь."],
+        ["huset|er|stort|og|fint", "Huset er stort og fint. / Huset er fint og stort.", "Дом большой и красивый."],
+        ["hun|har|et|langt|skjerf", "Hun har et langt skjerf.", "У неё длинный шарф."]
+      ],
+      "testChoice": [
+        ["Det er et ___ rom.", "Это маленькая комната.", "lite", [["liten", "rom — средний род: lite"], ["små", "små — мн. ч."]]],
+        ["Buksene er ___.", "Брюки длинные.", "lange", [["lang", "мн. ч. — lange"], ["langt", "мн. ч. — lange"]]],
+        ["Vi spiser ___ brød.", "Мы едим свежий хлеб.", "ferskt", [["fersk", "brød — средний род: ferskt"], ["ferske", "ед. ч. — ferskt"]]],
+        ["Jeg har en ___ jakke.", "У меня тёплая куртка.", "varm", [["varmt", "jakke — общий/женский род: varm"], ["varme", "после en — varm"]]]
+      ],
+      "testOrder": [
+        ["vi|har|et|gammelt|hus", "Vi har et gammelt hus.", "У нас старый дом."],
+        ["skoene|er|for|små", "Skoene er for små.", "Обувь слишком маленькая."]
+      ]
+    },
+    {
+      "id": "denne-dette-disse", "titleRu": "Указательные denne – dette – disse",
+      "explanationRu": "Указательные: denne — общий и женский род, dette — средний, disse — мн. ч.: denne jakka, dette skjerfet, disse skoene.\nПосле них существительное в определённой форме: denne bilen (не «denne bil»).\nDette может значить «это» без существительного: Dette er Ola.\nТипичная ошибка: оставлять неопределённую форму после denne / dette / disse.",
+      "examples": [
+        { "no": "Denne jakka er fin.", "ru": "Эта куртка красивая." },
+        { "no": "Dette skjerfet er dyrt.", "ru": "Этот шарф дорогой." },
+        { "no": "Disse skoene passer.", "ru": "Эти туфли подходят." },
+        { "no": "Dette er Ola.", "ru": "Это Ола." }
+      ],
+      "choice": [
+        ["Hva koster ___ kjolen?", "Сколько стоит это платье?", "denne", [["dette", "kjole — общий род: denne"], ["disse", "ед. ч. — denne"]]],
+        ["Jeg liker ___ huset.", "Мне нравится этот дом.", "dette", [["denne", "hus — средний род: dette"], ["disse", "ед. ч. — dette"]]],
+        ["___ skoene er for store.", "Эти туфли велики.", "Disse", [["Denne", "мн. ч. — disse"], ["Dette", "мн. ч. — disse"]]],
+        ["Denne ___ er ny.", "Эта сумка новая.", "veska", [["veske", "после denne — определённая форма: veska"], ["veskene", "ед. ч. — veska"]]],
+        ["Dette ___ er billig.", "Эта юбка дешёвая.", "skjørtet", [["skjørt", "после dette — определённая форма"], ["skjørtene", "ед. ч. — skjørtet"]]],
+        ["___ er min venn Ali.", "Это мой друг Али.", "Dette", [["Denne", "«это» без существительного — dette"], ["Disse", "ед. ч. — dette"]]]
+      ],
+      "order": [
+        ["denne|jakka|er|fin", "Denne jakka er fin.", "Эта куртка красивая."],
+        ["dette|skjerfet|koster|200 kroner", "Dette skjerfet koster 200 kroner.", "Этот шарф стоит 200 крон."],
+        ["disse|skoene|passer", "Disse skoene passer.", "Эти туфли подходят."],
+        ["jeg|tar|denne", "Jeg tar denne. / Denne tar jeg.", "Я беру эту."],
+        ["liker|du|dette|huset", "Liker du dette huset?", "Тебе нравится этот дом?"]
+      ],
+      "testChoice": [
+        ["Kan jeg prøve ___ buksene?", "Можно примерить эти брюки?", "disse", [["denne", "мн. ч. — disse"], ["dette", "мн. ч. — disse"]]],
+        ["___ eplet er godt.", "Это яблоко вкусное.", "Dette", [["Denne", "eple — средний род: dette"], ["Disse", "ед. ч. — dette"]]],
+        ["Denne ___ er for kort.", "Это платье слишком короткое.", "kjolen", [["kjole", "после denne — kjolen"], ["kjolene", "ед. ч."]]],
+        ["Er ___ stolen ledig?", "Этот стул свободен?", "denne", [["dette", "stol — общий род: denne"], ["disse", "ед. ч."]]]
+      ],
+      "testOrder": [
+        ["disse|eplene|er|søte", "Disse eplene er søte.", "Эти яблоки сладкие."],
+        ["denne|boka|er|spennende", "Denne boka er spennende.", "Эта книга интересная."]
+      ]
+    },
+    {
+      "id": "verb-imperativ", "titleRu": "Повелительное наклонение",
+      "explanationRu": "Императив — инфинитив без конечного -e: å vente → vent!, å skrive → skriv!, å komme → kom!\nЕсли инфинитив не кончается на -e, он не меняется: å gå → gå!, å ta → ta!\nВежливость добавляют словами: Vær så snill og vent. Вопрос Kan du …? звучит мягче приказа.\nОтрицание: Ikke gå! Ikke glem!\nТипичная ошибка: оставлять -e — «Skrive her!» вместо Skriv her!",
+      "examples": [
+        { "no": "Vent litt!", "ru": "Подожди!" },
+        { "no": "Skriv navnet her.", "ru": "Напишите имя здесь." },
+        { "no": "Gå rett fram.", "ru": "Идите прямо." },
+        { "no": "Ikke glem nøklene!", "ru": "Не забудь ключи!" }
+      ],
+      "choice": [
+        ["___ litt!", "Подожди немного!", "Vent", [["Vente", "императив без -e: Vent!"], ["Venter", "это presens; приказ — Vent!"]]],
+        ["___ her, takk.", "Напишите здесь, пожалуйста.", "Skriv", [["Skrive", "без -e: Skriv!"], ["Skriver", "это presens; приказ — Skriv!"]]],
+        ["___ rett fram.", "Идите прямо.", "Gå", [["Gåe", "gå не меняется: Gå!"], ["Går", "это presens; приказ — Gå!"]]],
+        ["Ikke ___ nøklene!", "Не забудь ключи!", "glem", [["glemme", "без -e: glem!"], ["glemmer", "в приказе — glem!"]]],
+        ["___ boka på side ti.", "Откройте книгу на десятой странице.", "Åpne", [["Åpner", "это presens; приказ — Åpne!"], ["Åpen", "åpen — открытый (прилагательное)"]]],
+        ["___ på deg jakka!", "Надень куртку!", "Ta", [["Tar", "это presens; приказ — Ta!"], ["Tae", "ta не меняется"]]]
+      ],
+      "order": [
+        ["vent|litt", "Vent litt!", "Подожди немного!"],
+        ["skriv|navnet|her", "Skriv navnet her!", "Напишите имя здесь!"],
+        ["ikke|glem|nøklene", "Ikke glem nøklene!", "Не забудь ключи!"],
+        ["gå|rett fram", "Gå rett fram!", "Идите прямо!"],
+        ["ta|til venstre|ved butikken", "Ta til venstre ved butikken!", "У магазина поверните налево!"]
+      ],
+      "testChoice": [
+        ["___ døra, er du snill.", "Закрой дверь, пожалуйста.", "Lukk", [["Lukke", "без -e: Lukk!"], ["Lukker", "это presens"]]],
+        ["___ på meg!", "Подожди меня!", "Vent", [["Vente", "без -e"], ["Venter", "это presens"]]],
+        ["Ikke ___ så høyt!", "Не кричи так громко!", "rop", [["rope", "без -e: rop!"], ["roper", "это presens"]]],
+        ["___ hit!", "Иди сюда!", "Kom", [["Komme", "без -e: Kom!"], ["Kommer", "это presens"]]]
+      ],
+      "testOrder": [
+        ["ikke|rør|maten", "Ikke rør maten!", "Не трогай еду!"],
+        ["kjøp|melk|og|brød", "Kjøp melk og brød! / Kjøp brød og melk!", "Купи молоко и хлеб!"]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "i-y",
+      "explanationRu": "i — как русское «и»; y — тот же звук, но губы вытянуты трубочкой, как при «у».\nРазница меняет смысл: ni (девять) — ny (новый), bi (пчела) — by (город).",
+      "examples": ["ni", "ny", "bi", "by", "is", "lys", "syk"],
+      "pairs": [{ "a": "ni", "b": "ny", "ttsOk": true }, { "a": "bi", "b": "by", "ttsOk": true }]
+    },
+    {
+      "id": "kj-lyden",
+      "explanationRu": "kj, tj и k перед i, y — мягкий звук «хь», как немецкое ich: kjøpe, tjue, kino.\nНе путай его с «ш» (sj, skj): kjære (дорогой) — skjære (резать).",
+      "examples": ["kjøpe", "kjole", "kjedelig", "tjue", "kino", "kylling"],
+      "pairs": [{ "a": "kjære", "b": "skjære", "ttsOk": true }, { "a": "kjøre", "b": "skjøre", "ttsOk": true }]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "В skjerf и skjørt skj — «ш»; в kvittering ударение на -te-; в størrelse двойное rr.",
+      "examples": ["skjerf", "skjørt", "kvittering", "størrelse", "ferskvaredisk", "oppskrift"]
+    }
+  ]
+}

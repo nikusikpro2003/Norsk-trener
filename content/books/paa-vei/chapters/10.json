@@ -1,0 +1,67 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Немного географии", "Факты о Норвегии", "Транспорт и дорожные знаки", "Здоровье", "Благосостояние и налоги", "Что типично норвежское?"],
+  "summary": {
+    "aboutRu": "Глава о Норвегии: немного географии и фактов о стране, транспорт и дорожные знаки, здоровье, благосостояние и налоги, что считается типично норвежским.",
+    "canDoRu": ["рассказать, где ты уже был и что видел", "описать путешествие по Норвегии", "понять простые факты о стране", "рассказать, что изменилось в твоей жизни"],
+    "phrases": [
+      { "no": "Har du vært i Nord-Norge?", "ru": "Ты был на севере Норвегии?" },
+      { "no": "Jeg har aldri sett midnattssola.", "ru": "Я никогда не видел полуночное солнце." },
+      { "no": "Vi tok ferga over fjorden.", "ru": "Мы переправились через фьорд на пароме." },
+      { "no": "Jeg har bodd her i tre år.", "ru": "Я живу здесь три года." },
+      { "no": "Takk for sist!", "ru": "Спасибо за прошлую встречу!" },
+      { "no": "Livet mitt har forandret seg mye.", "ru": "Моя жизнь сильно изменилась." }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "presens-perfektum", "titleRu": "Presens perfektum",
+      "explanationRu": "Presens perfektum: har + причастие: Jeg har bodd i Norge i tre år.\nИспользуется, когда важен результат сейчас или действие длится до сих пор: Jeg har mistet nøklene (их нет сейчас). Vi har bodd her siden 2020.\nТакже для опыта без точного времени: Har du vært i Tromsø?\nС точным временем в прошлом (i går, i fjor) — preteritum: I fjor var jeg i Tromsø.\nПричастия: слабые -et/-a, -t, -d, -dd (snakket, spist, prøvd, bodd); сильные учат: gått, kommet, sett, tatt, vært.\nТипичная ошибка: «Jeg har vært der i fjor» — с i fjor нужен preteritum.",
+      "examples": [
+        { "no": "Jeg har bodd i Norge i tre år.", "ru": "Я живу в Норвегии три года." },
+        { "no": "Har du vært i Tromsø?", "ru": "Ты был в Тромсё?" },
+        { "no": "Hun har mistet telefonen.", "ru": "Она потеряла телефон." },
+        { "no": "Vi har aldri sett nordlyset.", "ru": "Мы никогда не видели северное сияние." }
+      ],
+      "choice": [
+        ["Jeg ___ i Norge siden 2019.", "Я живу в Норвегии с 2019 года.", "har bodd", [["bodde", "длится до сих пор — har bodd"], ["har bo", "после har — причастие: bodd"]]],
+        ["___ du vært i Bergen?", "Ты был в Бергене?", "Har", [["Er", "perfektum с har: Har du vært"], ["Var", "опыт без времени — Har du vært …?"]]],
+        ["I fjor ___ vi i Spania.", "В прошлом году мы были в Испании.", "var", [["har vært", "с i fjor — preteritum"], ["er", "прошлое — var"]]],
+        ["Hun har ___ telefonen.", "Она потеряла телефон.", "mistet", [["miste", "после har — причастие"], ["mister", "после har — причастие"]]],
+        ["Vi har aldri ___ nordlyset.", "Мы никогда не видели северное сияние.", "sett", [["så", "после har — sett"], ["se", "после har — sett"]]],
+        ["Har du ___ middag?", "Ты поел?", "spist", [["spiste", "после har — spist"], ["spiser", "после har — spist"]]]
+      ],
+      "order": [
+        ["jeg|har|bodd|her|i tre år", "Jeg har bodd her i tre år. / I tre år har jeg bodd her.", "Я живу здесь три года."],
+        ["har|du|vært|i Tromsø", "Har du vært i Tromsø?", "Ты был в Тромсё?"],
+        ["hun|har|mistet|nøklene", "Hun har mistet nøklene.", "Она потеряла ключи."],
+        ["vi|har|aldri|sett|en elg", "Vi har aldri sett en elg.", "Мы никогда не видели лося."],
+        ["de|har|kjøpt|ny bil", "De har kjøpt ny bil.", "Они купили новую машину."]
+      ],
+      "testChoice": [
+        ["Han ___ her i fem år.", "Он работает здесь пять лет.", "har jobbet", [["jobbet", "длится до сих пор — har jobbet"], ["har jobbe", "после har — причастие"]]],
+        ["I går ___ jeg ikke.", "Вчера я не работал.", "jobbet", [["har jobbet", "с i går — preteritum"], ["jobber", "прошлое — jobbet"]]],
+        ["Har du ___ boka?", "Ты прочитал книгу?", "lest", [["leste", "после har — lest"], ["lese", "после har — lest"]]],
+        ["Vi har ___ til Bergen.", "Мы переехали в Берген.", "flyttet", [["flytte", "после har — flyttet"], ["flytter", "после har — причастие"]]]
+      ],
+      "testOrder": [
+        ["jeg|har|aldri|vært|i Paris", "Jeg har aldri vært i Paris.", "Я никогда не был в Париже."],
+        ["har|dere|bestilt|bord", "Har dere bestilt bord?", "Вы заказали столик?"]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "v-lyd",
+      "explanationRu": "Норвежское v похоже на русское «в», но мягче. hv в начале слова читается как «в»: hva, hvor.\nНе оглушай v в f: vin (вино) — fin (красивый).",
+      "examples": ["vei", "vann", "vinter", "hva", "hvor", "hvit"],
+      "pairs": [{ "a": "vin", "b": "fin", "ttsOk": true }, { "a": "vest", "b": "fest", "ttsOk": true }]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "В sjøsyk sj — «ш»; в sjarmerende ударение на -me-; в strålende d не слышно.",
+      "examples": ["sjøsyk", "sjarmerende", "strålende", "landskap", "førerkort", "forresten"]
+    }
+  ]
+}

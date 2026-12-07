@@ -1,0 +1,172 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Жильё", "Аренда и покупка жилья", "Личные финансы", "Работа на замене", "Жизненные навыки", "Правила дорожного движения", "17 мая", "Месяцы", "Порядковые числительные"],
+  "summary": {
+    "aboutRu": "Глава о жилье: квартиры и дома, аренда и покупка, соседи и правила, личные деньги и бюджет. Ещё — национальный праздник 17 мая, месяцы и порядковые числительные.",
+    "canDoRu": ["описать свою квартиру или дом", "спросить о квартплате и условиях аренды", "составить простой бюджет", "назвать дату с порядковым числительным"],
+    "phrases": [
+      { "no": "Jeg leier en leilighet i sentrum.", "ru": "Я снимаю квартиру в центре." },
+      { "no": "Hvor mye er husleia?", "ru": "Сколько стоит аренда?" },
+      { "no": "Leiligheten er på 60 kvadratmeter.", "ru": "Квартира 60 квадратных метров." },
+      { "no": "Vi spleiser på gaven.", "ru": "Мы скидываемся на подарок." },
+      { "no": "Den 17. mai feirer vi nasjonaldagen.", "ru": "17 мая мы празднуем национальный день." },
+      { "no": "Er det noe galt?", "ru": "Что-то не так?" }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "possessiver-eiendomsord", "titleRu": "Притяжательные местоимения",
+      "explanationRu": "Притяжательные: min/mitt/mine (мой), din/ditt/dine (твой), vår/vårt/våre (наш), deres (ваш, их), hans (его), hennes (её).\nmin, din, vår согласуются с существительным: bilen min, huset mitt, bøkene mine.\nОбычно они стоят после существительного в определённой форме: bilen min. Перед существительным — когда выделяют: min bil, ikke din.\nhans, hennes, deres не меняются: bilen hans, huset hans.\nТипичная ошибка: не согласовать — «huset min» вместо huset mitt.",
+      "examples": [
+        { "no": "Bilen min er gammel.", "ru": "Моя машина старая." },
+        { "no": "Huset vårt er lite.", "ru": "Наш дом маленький." },
+        { "no": "Hvor er nøklene mine?", "ru": "Где мои ключи?" },
+        { "no": "Kona hans heter Siri.", "ru": "Его жену зовут Сири." }
+      ],
+      "choice": [
+        ["Huset ___ er stort.", "Мой дом большой.", "mitt", [["min", "hus — средний род: mitt"], ["mine", "ед. ч. — mitt"]]],
+        ["Hvor er nøklene ___?", "Где мои ключи?", "mine", [["min", "мн. ч. — mine"], ["mitt", "мн. ч. — mine"]]],
+        ["Leiligheten ___ er koselig.", "Наша квартира уютная.", "vår", [["vårt", "leilighet — общий род: vår"], ["våre", "ед. ч. — vår"]]],
+        ["Er dette sekken ___?", "Это твой рюкзак?", "din", [["ditt", "sekk — общий род: din"], ["dine", "ед. ч. — din"]]],
+        ["Barna ___ går på skolen.", "Её дети ходят в школу.", "hennes", [["hun", "«её» (чьи) — hennes"], ["henne", "henne — объектная форма, не притяжательная"]]],
+        ["Bilen ___ er ny.", "Его машина новая.", "hans", [["han", "«его» (чья) — hans"], ["sin", "в подлежащем sin нельзя — hans"]]]
+      ],
+      "order": [
+        ["bilen|min|er|gammel", "Bilen min er gammel.", "Моя машина старая."],
+        ["huset|vårt|er|lite", "Huset vårt er lite.", "Наш дом маленький."],
+        ["hvor|er|nøklene|mine", "Hvor er nøklene mine?", "Где мои ключи?"],
+        ["naboen|vår|er|hyggelig", "Naboen vår er hyggelig.", "Наш сосед приятный."],
+        ["kona|hans|heter|Siri", "Kona hans heter Siri.", "Его жену зовут Сири."]
+      ],
+      "testChoice": [
+        ["Rommet ___ er ryddig.", "Моя комната прибрана.", "mitt", [["min", "rom — средний род: mitt"], ["mine", "ед. ч."]]],
+        ["Er dette skoene ___?", "Это твои туфли?", "dine", [["din", "мн. ч. — dine"], ["ditt", "мн. ч. — dine"]]],
+        ["Barna ___ heter Ali og Sara.", "Наших детей зовут Али и Сара.", "våre", [["vår", "мн. ч. — våre"], ["vårt", "мн. ч. — våre"]]],
+        ["Faren ___ bor i Polen.", "Её отец живёт в Польше.", "hennes", [["henne", "«её» (чей) — hennes"], ["hun", "hun — она"]]]
+      ],
+      "testOrder": [
+        ["leiligheten|deres|er|stor", "Leiligheten deres er stor.", "Их квартира большая."],
+        ["hvor|er|telefonen|min", "Hvor er telefonen min?", "Где мой телефон?"]
+      ]
+    },
+    {
+      "id": "sin-sitt-sine", "titleRu": "Возвратные притяжательные sin – sitt – sine",
+      "explanationRu": "Sin, sitt, sine — «свой» для 3-го лица (han, hun, de): Han vasker bilen sin — он моет свою машину.\nСогласуются с предметом: bilen sin, huset sitt, barna sine.\nЕсли вещь принадлежит другому человеку — hans, hennes, deres: Han vasker bilen hans — он моет его (чужую) машину.\nSin не бывает в подлежащем: «Sin bil er ny» — неправильно; правильно Bilen hans er ny.\nТипичная ошибка: как русское «свой» для всех лиц. С jeg, du, vi — min, din, vår: Jeg vasker bilen min.",
+      "examples": [
+        { "no": "Han vasker bilen sin.", "ru": "Он моет свою машину." },
+        { "no": "Hun selger huset sitt.", "ru": "Она продаёт свой дом." },
+        { "no": "De besøker foreldrene sine.", "ru": "Они навещают своих родителей." },
+        { "no": "Jeg vasker bilen min.", "ru": "Я мою свою машину." }
+      ],
+      "choice": [
+        ["Han vasker bilen ___.", "Он моет свою машину.", "sin", [["hans", "своя машина — sin; hans — чужая"], ["sitt", "bil — общий род: sin"]]],
+        ["Hun selger huset ___.", "Она продаёт свой дом.", "sitt", [["sin", "hus — средний род: sitt"], ["hennes", "свой — sitt; hennes — чужой"]]],
+        ["De besøker foreldrene ___.", "Они навещают своих родителей.", "sine", [["deres", "свои — sine; deres — чужие"], ["sin", "мн. ч. — sine"]]],
+        ["Jeg vasker bilen ___.", "Я мою свою машину.", "min", [["sin", "sin — только для 3-го лица; с jeg — min"], ["mitt", "bil — общий род: min"]]],
+        ["Ali og kona ___ bor i Oslo.", "Али и его жена живут в Осло.", "hans", [["sin", "в подлежащем sin нельзя — hans"], ["sine", "в подлежащем нельзя — hans"]]],
+        ["Vi spleiser på gaven ___.", "Мы скидываемся на наш подарок.", "vår", [["sin", "с vi — vår"], ["sine", "с vi — vår"]]]
+      ],
+      "order": [
+        ["han|vasker|bilen|sin", "Han vasker bilen sin.", "Он моет свою машину."],
+        ["hun|selger|huset|sitt", "Hun selger huset sitt.", "Она продаёт свой дом."],
+        ["de|besøker|foreldrene|sine", "De besøker foreldrene sine.", "Они навещают своих родителей."],
+        ["jeg|leier ut|leiligheten|min", "Jeg leier ut leiligheten min.", "Я сдаю свою квартиру."],
+        ["Per|hjelper|naboen|sin", "Per hjelper naboen sin.", "Пер помогает своему соседу."]
+      ],
+      "testChoice": [
+        ["Hun hjelper naboen ___.", "Она помогает своему соседу.", "sin", [["hennes", "своему — sin"], ["sitt", "nabo — общий род"]]],
+        ["De feirer bryllupet ___.", "Они празднуют свою свадьбу.", "sitt", [["sin", "bryllup — средний род: sitt"], ["deres", "своё — sitt"]]],
+        ["Han ringer vennene ___.", "Он звонит своим друзьям.", "sine", [["sin", "мн. ч. — sine"], ["hans", "своим — sine"]]],
+        ["Kari og mannen ___ kommer i kveld.", "Кари и её муж придут вечером.", "hennes", [["sin", "в подлежащем sin нельзя"], ["sine", "в подлежащем нельзя"]]]
+      ],
+      "testOrder": [
+        ["hun|vasker|bilen|sin", "Hun vasker bilen sin.", "Она моет свою машину."],
+        ["de|selger|huset|sitt", "De selger huset sitt.", "Они продают свой дом."]
+      ]
+    },
+    {
+      "id": "genitiv", "titleRu": "Родительный падеж (-s и til)",
+      "explanationRu": "Принадлежность выражают окончанием -s без апострофа: Olas bil, mammas jakke, naboens hund.\nЕсли слово уже кончается на -s, ставят только апостроф: Hans' bil.\nВ разговоре чаще говорят с til: bilen til Ola, jakka til mamma.\nПосле формы с -s существительное без окончания: Olas bil (не «Olas bilen»).\nТипичная ошибка: писать апостроф, как в английском — «Ola's bil».",
+      "examples": [
+        { "no": "Olas bil er rød.", "ru": "Машина Олы красная." },
+        { "no": "Bilen til Ola er rød.", "ru": "Машина Олы красная." },
+        { "no": "Naboens hund bjeffer.", "ru": "Собака соседа лает." },
+        { "no": "Mammas kake er best.", "ru": "Мамин торт лучше всех." }
+      ],
+      "choice": [
+        ["Dette er ___ jakke.", "Это куртка Сары.", "Saras", [["Sara's", "без апострофа: Saras"], ["Sara", "нужен -s: Saras"]]],
+        ["Bilen ___ Ola er ny.", "Машина Олы новая.", "til", [["av", "принадлежность — til: bilen til Ola"], ["for", "принадлежность — til"]]],
+        ["___ hund er snill.", "Собака соседа добрая.", "Naboens", [["Naboen's", "без апострофа"], ["Naboen", "нужен -s: naboens"]]],
+        ["Hun låner ___ bil.", "Она берёт машину брата.", "brorens", [["broren", "нужен -s: brorens"], ["broren's", "без апострофа"]]],
+        ["Jakka ___ mamma henger i gangen.", "Мамина куртка висит в прихожей.", "til", [["av", "принадлежность — til"], ["på", "принадлежность — til"]]],
+        ["Det er ___ bursdag i dag.", "Сегодня день рождения Ханса.", "Hans'", [["Hanss", "если имя кончается на -s — только апостроф: Hans'"], ["Hans's", "только апостроф: Hans'"]]]
+      ],
+      "order": [
+        ["dette|er|Olas|bil", "Dette er Olas bil.", "Это машина Олы."],
+        ["bilen|til|Ola|er|rød", "Bilen til Ola er rød.", "Машина Олы красная."],
+        ["naboens|hund|er|snill", "Naboens hund er snill.", "Собака соседа добрая."],
+        ["mammas|kake|er|best", "Mammas kake er best.", "Мамин торт лучше всех."],
+        ["huset|til|naboen|er|stort", "Huset til naboen er stort.", "Дом соседа большой."]
+      ],
+      "testChoice": [
+        ["Det er ___ telefon.", "Это телефон Али.", "Alis", [["Ali's", "без апострофа"], ["Ali", "нужен -s"]]],
+        ["Leiligheten ___ Kari er stor.", "Квартира Кари большая.", "til", [["av", "принадлежность — til"], ["for", "принадлежность — til"]]],
+        ["___ bil står ute.", "Машина отца стоит на улице.", "Pappas", [["Pappa's", "без апострофа"], ["Pappa", "нужен -s"]]],
+        ["Kona ___ Per heter Liv.", "Жену Пера зовут Лив.", "til", [["av", "принадлежность — til"], ["med", "принадлежность — til"]]]
+      ],
+      "testOrder": [
+        ["dette|er|Saras|sykkel", "Dette er Saras sykkel.", "Это велосипед Сары."],
+        ["katten|til|naboen|er|svart", "Katten til naboen er svart.", "Кошка соседа чёрная."]
+      ]
+    },
+    {
+      "id": "ja-jo", "titleRu": "Ja и jo",
+      "explanationRu": "На обычный вопрос отвечают ja (да) или nei (нет): Kommer du? – Ja.\nНа вопрос с отрицанием ikke «да» — это jo: Kommer du ikke? – Jo! (= приду).\nJo в утверждении значит «ведь, же»: Det er jo fint! — Это же хорошо!\nТипичная ошибка: отвечать ja на вопрос с ikke — собеседник не поймёт, «да, приду» или «да, не приду».",
+      "examples": [
+        { "no": "Har du bil? – Ja.", "ru": "У тебя есть машина? — Да." },
+        { "no": "Har du ikke bil? – Jo, jeg har bil.", "ru": "У тебя нет машины? — Есть." },
+        { "no": "Liker du ikke fisk? – Nei, jeg liker ikke fisk.", "ru": "Ты не любишь рыбу? — Нет, не люблю." },
+        { "no": "Du kommer jo i morgen.", "ru": "Ты же придёшь завтра." }
+      ],
+      "choice": [
+        ["Bor du i Oslo? – ___, i sentrum.", "Ты живёшь в Осло? — Да, в центре.", "Ja", [["Jo", "на вопрос без ikke — ja"], ["Nei", "nei — нет; дальше «в центре»"]]],
+        ["Bor du ikke i Oslo? – ___, i sentrum.", "Ты не живёшь в Осло? — Живу, в центре.", "Jo", [["Ja", "на вопрос с ikke «да» — jo"], ["Nei", "nei — «не живу»"]]],
+        ["Har du ikke tid? – ___, jeg har tid.", "У тебя нет времени? — Есть.", "Jo", [["Ja", "после вопроса с ikke — jo"], ["Nei", "nei — «нет времени»"]]],
+        ["Liker du ikke kaffe? – ___, jeg drikker bare te.", "Ты не любишь кофе? — Нет, пью только чай.", "Nei", [["Jo", "jo значило бы «люблю»"], ["Ja", "на вопрос с ikke ja не отвечают"]]],
+        ["Det er ___ fint vær i dag!", "Сегодня же хорошая погода!", "jo", [["ja", "«же, ведь» — jo"], ["ikke", "ikke меняет смысл"]]],
+        ["Kommer du på festen? – ___, gjerne!", "Придёшь на праздник? — Да, с удовольствием!", "Ja", [["Jo", "вопрос без ikke — ja"], ["Nei", "nei не сочетается с gjerne"]]]
+      ],
+      "order": [
+        ["jo|jeg|har|tid", "Jo, jeg har tid.", "Есть, у меня есть время."],
+        ["det|er|jo|koselig", "Det er jo koselig.", "Это же уютно."],
+        ["ja|jeg|kommer", "Ja, jeg kommer.", "Да, я приду."],
+        ["nei|jeg|bor|ikke|her", "Nei, jeg bor ikke her.", "Нет, я здесь не живу."],
+        ["du|kjenner|jo|Ola", "Du kjenner jo Ola.", "Ты же знаешь Олу."]
+      ],
+      "testChoice": [
+        ["Snakker du ikke norsk? – ___, litt.", "Ты не говоришь по-норвежски? — Говорю, немного.", "Jo", [["Ja", "после ikke — jo"], ["Nei", "nei — «не говорю»"]]],
+        ["Er du sulten? – ___, veldig!", "Ты голоден? — Да, очень!", "Ja", [["Jo", "вопрос без ikke — ja"], ["Nei", "nei не сочетается с veldig"]]],
+        ["Vi har ___ fri i morgen.", "У нас же завтра выходной.", "jo", [["ja", "«же» — jo"], ["nei", "nei меняет смысл"]]],
+        ["Har du ikke bil? – ___, jeg tar bussen.", "У тебя нет машины? — Нет, я езжу на автобусе.", "Nei", [["Jo", "jo — «есть машина»"], ["Ja", "на вопрос с ikke ja не отвечают"]]]
+      ],
+      "testOrder": [
+        ["jo|det|gjør|jeg", "Jo, det gjør jeg.", "Да нет, делаю."],
+        ["det|er|jo|sant", "Det er jo sant.", "Это же правда."]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "u-lyd",
+      "explanationRu": "Норвежское u — звук между русскими «у» и «ю»: губы вытянуты, язык подвинут вперёд.\nНе путай его с o, которое часто звучит как русское «у»: hus (дом) — hos (у кого-то).",
+      "examples": ["hus", "du", "sur", "ute", "buss", "lunsj"],
+      "pairs": [{ "a": "hus", "b": "hos", "ttsOk": true }, { "a": "bur", "b": "bor", "ttsOk": true }]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "В etasje sj — «ш»; в budsjett ударение на -sjett; в leilighet ударение на первый слог; в nysgjerrig gj — «й».",
+      "examples": ["etasje", "budsjett", "leilighet", "nysgjerrig", "husleie", "kvadratmeter"]
+    }
+  ]
+}

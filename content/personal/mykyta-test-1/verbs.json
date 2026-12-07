@@ -1,0 +1,348 @@
+{
+  "items": [
+    { "type": "verb", "word": "å bygge", "ru": "строить, построить",
+      "forms": { "infinitiv": ["bygge"], "presens": ["bygger"], "preteritum": ["bygde", "bygget"], "perfektum": ["har bygd", "har bygget"], "imperativ": ["bygg"] },
+      "explanationRu": "Строить дом, мост, дорогу, а также «строить» в переносном смысле (bygge opp et firma — создать фирму). Слабый глагол, в прошедшем времени допустимы обе формы: bygde и bygget.",
+      "examples": [{ "no": "De bygde et nytt hus på landet.", "ru": "Они построили новый дом за городом." }, { "no": "Her bygger de en ny skole.", "ru": "Здесь строят новую школу." }],
+      "meaningOptions": ["ломать, разрушать", "покупать", "красить"],
+      "gaps": [
+        { "id": "g1", "sentence": "Nå ____ kommunen en ny bro over elva.", "accepted": ["bygger"], "formHintRu": "presens: «nå» — сейчас" },
+        { "id": "g2", "sentence": "I fjor ____ vi en garasje ved huset.", "accepted": ["bygde", "bygget"], "formHintRu": "preteritum: «i fjor» — в прошлом году" },
+        { "id": "g3", "sentence": "Faren min ____ tre hus i hele livet.", "accepted": ["har bygd", "har bygget"], "formHintRu": "perfektum: опыт за всю жизнь (i hele livet)" } ] },
+
+    { "type": "verb", "word": "å få øye på", "ru": "заметить, увидеть (вдруг)",
+      "forms": { "infinitiv": ["få øye på"], "presens": ["får øye på"], "preteritum": ["fikk øye på"], "perfektum": ["har fått øye på"], "imperativ": ["få øye på"] },
+      "explanationRu": "Внезапно увидеть, заметить кого-то или что-то: глаз «зацепился». Чаще всего в прошедшем: Plutselig fikk jeg øye på… Глагол få неправильный: får – fikk – har fått.",
+      "examples": [{ "no": "Plutselig fikk hun øye på en elg i skogen.", "ru": "Вдруг она заметила лося в лесу." }],
+      "meaningOptions": ["закрыть глаза", "искать, разыскивать", "смотреть телевизор"],
+      "gaps": [
+        { "id": "g1", "sentence": "Jeg ____ en gammel venn på bussen i går.", "accepted": ["fikk øye på"], "formHintRu": "preteritum: «i går»" },
+        { "id": "g2", "sentence": "Katten ____ fuglene hver gang de lander i hagen.", "accepted": ["får øye på"], "formHintRu": "presens: «hver gang» — каждый раз" } ] },
+
+    { "type": "verb", "word": "å gjenta", "ru": "повторить, повторять", "linkedItemId": "verb-gjenta",
+      "forms": { "infinitiv": ["gjenta"], "presens": ["gjentar"], "preteritum": ["gjentok"], "perfektum": ["har gjentatt"], "imperativ": ["gjenta"] },
+      "explanationRu": "Сказать или сделать ещё раз. Kan du gjenta? — вежливая просьба повторить. Спрягается как ta: gjentok, har gjentatt.",
+      "examples": [{ "no": "Kan du gjenta spørsmålet?", "ru": "Можешь повторить вопрос?" }, { "no": "Læreren gjentok ordet to ganger.", "ru": "Учитель повторил слово два раза." }],
+      "meaningOptions": ["забыть", "перевести", "записать"],
+      "gaps": [
+        { "id": "g1", "sentence": "Hver morgen ____ jeg de nye ordene.", "accepted": ["gjentar"], "formHintRu": "presens: «hver morgen» — каждое утро" },
+        { "id": "g2", "sentence": "I går ____ sjefen beskjeden på møtet.", "accepted": ["gjentok"], "formHintRu": "preteritum: «i går»" },
+        { "id": "g3", "sentence": "Jeg ____ det mange ganger, men ingen hører.", "accepted": ["har gjentatt"], "formHintRu": "perfektum: «mange ganger» — много раз до сих пор" } ] },
+
+    { "type": "verb", "word": "å forårsake", "ru": "вызвать, стать причиной",
+      "forms": { "infinitiv": ["forårsake"], "presens": ["forårsaker"], "preteritum": ["forårsaket", "forårsaka"], "perfektum": ["har forårsaket", "har forårsaka"], "imperativ": ["forårsak"] },
+      "explanationRu": "Быть причиной чего-то, обычно плохого: аварии, проблемы, задержки. Слово нейтрально-книжное; в разговоре чаще føre til (привести к).",
+      "examples": [{ "no": "Glatt vei forårsaket ulykken.", "ru": "Скользкая дорога стала причиной аварии." }],
+      "meaningOptions": ["предотвратить", "объяснить", "исправить"],
+      "gaps": [
+        { "id": "g1", "sentence": "Stormen i går ____ store problemer for togene.", "accepted": ["forårsaket", "forårsaka"], "formHintRu": "preteritum: «i går»" },
+        { "id": "g2", "sentence": "Røyking ____ mange sykdommer.", "accepted": ["forårsaker"], "formHintRu": "presens: общий факт" } ] },
+
+    { "type": "verb", "word": "å lyve", "ru": "врать, лгать",
+      "forms": { "infinitiv": ["lyve"], "presens": ["lyver"], "preteritum": ["løy"], "perfektum": ["har løyet"], "imperativ": ["lyv"] },
+      "explanationRu": "Говорить неправду. Сильный глагол: lyve – løy – har løyet. Lyve for noen — врать кому-то (с предлогом for). Существительное — en løgn (ложь).",
+      "examples": [{ "no": "Han løy for meg.", "ru": "Он мне соврал." }, { "no": "Ikke lyv!", "ru": "Не ври!" }],
+      "meaningOptions": ["шутить", "молчать", "спорить"],
+      "gaps": [
+        { "id": "g1", "sentence": "Hun ____ aldri for foreldrene sine. Hun er alltid ærlig.", "accepted": ["lyver"], "formHintRu": "presens: привычка, «alltid ærlig»" },
+        { "id": "g2", "sentence": "I går ____ han om hvor han hadde vært.", "accepted": ["løy"], "formHintRu": "preteritum: «i går»" },
+        { "id": "g3", "sentence": "Jeg vet at du ____ for meg flere ganger.", "accepted": ["har løyet"], "formHintRu": "perfektum: «flere ganger» — несколько раз до сих пор" } ] },
+
+    { "type": "verb", "word": "å såre", "ru": "обидеть, ранить",
+      "forms": { "infinitiv": ["såre"], "presens": ["sårer"], "preteritum": ["såret", "såra"], "perfektum": ["har såret", "har såra"], "imperativ": ["sår"] },
+      "explanationRu": "Причинить боль — чаще душевную (обидеть словами), реже физическую (ранить). Bli såret — быть обиженным или раненым. Существительное et sår — рана.",
+      "examples": [{ "no": "Ordene hans såret meg.", "ru": "Его слова меня обидели." }],
+      "meaningOptions": ["утешить", "вылечить", "поблагодарить"],
+      "gaps": [
+        { "id": "g1", "sentence": "Forrige uke ____ jeg vennen min med en dum kommentar.", "accepted": ["såret", "såra"], "formHintRu": "preteritum: «forrige uke» — на прошлой неделе" },
+        { "id": "g2", "sentence": "Jeg vil ikke ____ deg, men jeg må si sannheten.", "accepted": ["såre"], "formHintRu": "infinitiv после vil" } ] },
+
+    { "type": "verb", "word": "å bevise", "ru": "доказать, доказывать",
+      "forms": { "infinitiv": ["bevise"], "presens": ["beviser"], "preteritum": ["beviste"], "perfektum": ["har bevist"], "imperativ": ["bevis"] },
+      "explanationRu": "Показать фактами, что что-то правда. Не путать с bevisst (сознательный) и et bevis (доказательство).",
+      "examples": [{ "no": "Kan du bevise det?", "ru": "Ты можешь это доказать?" }],
+      "meaningOptions": ["отрицать", "спрятать", "обещать"],
+      "gaps": [
+        { "id": "g1", "sentence": "I fjor ____ forskerne at teorien var feil.", "accepted": ["beviste"], "formHintRu": "preteritum: «i fjor»" },
+        { "id": "g2", "sentence": "Hun ____ mange ganger at hun er flink.", "accepted": ["har bevist"], "formHintRu": "perfektum: «mange ganger»" },
+        { "id": "g3", "sentence": "Du må ____ at du bor i Norge.", "accepted": ["bevise"], "formHintRu": "infinitiv после må" } ] },
+
+    { "type": "verb", "word": "å fortsette", "ru": "продолжать",
+      "forms": { "infinitiv": ["fortsette"], "presens": ["fortsetter"], "preteritum": ["fortsatte"], "perfektum": ["har fortsatt"], "imperativ": ["fortsett"] },
+      "explanationRu": "Не останавливаться, делать дальше. Fortsette med noe — продолжать что-то; fortsette å + инфинитив. Fortsatt также наречие «всё ещё»: Han bor fortsatt her.",
+      "examples": [{ "no": "Vi fortsetter etter lunsj.", "ru": "Продолжим после обеда." }],
+      "meaningOptions": ["начинать", "прекращать", "отдыхать"],
+      "gaps": [
+        { "id": "g1", "sentence": "Etter pausen i går ____ vi å jobbe til sju.", "accepted": ["fortsatte"], "formHintRu": "preteritum: «i går»" },
+        { "id": "g2", "sentence": "Hvis det regner i morgen, skal vi ____ inne.", "accepted": ["fortsette"], "formHintRu": "infinitiv после skal" },
+        { "id": "g3", "sentence": "Han ____ alltid å snakke, selv om ingen hører.", "accepted": ["fortsetter"], "formHintRu": "presens: «alltid»" } ] },
+
+    { "type": "verb", "word": "å skjønne", "ru": "понимать", "linkedItemId": "verb-skjoenne",
+      "forms": { "infinitiv": ["skjønne"], "presens": ["skjønner"], "preteritum": ["skjønte"], "perfektum": ["har skjønt"], "imperativ": ["skjønn"] },
+      "explanationRu": "Разговорный синоним forstå. Jeg skjønner — «понятно», Skjønner du? — «понимаешь?». В официальной речи чаще forstå.",
+      "examples": [{ "no": "Jeg skjønner ikke hva du mener.", "ru": "Я не понимаю, что ты имеешь в виду." }],
+      "meaningOptions": ["слышать", "забывать", "объяснять"],
+      "gaps": [
+        { "id": "g1", "sentence": "Nå ____ jeg endelig oppgaven!", "accepted": ["skjønner"], "formHintRu": "presens: «nå»" },
+        { "id": "g2", "sentence": "I går ____ jeg ingenting på kurset.", "accepted": ["skjønte"], "formHintRu": "preteritum: «i går»" },
+        { "id": "g3", "sentence": "Jeg tror ikke at hun ____ oppgaven ennå.", "accepted": ["har skjønt"], "formHintRu": "perfektum: «ennå» — ещё (не)" } ] },
+
+    { "type": "verb", "word": "å fungere", "ru": "работать (о технике, системе), функционировать",
+      "forms": { "infinitiv": ["fungere"], "presens": ["fungerer"], "preteritum": ["fungerte"], "perfektum": ["har fungert"], "imperativ": ["funger"] },
+      "explanationRu": "Работать — о приборе, плане, системе: Telefonen fungerer ikke. О человеке, который ходит на работу, говорят jobbe или arbeide.",
+      "examples": [{ "no": "Heisen fungerer ikke i dag.", "ru": "Лифт сегодня не работает." }],
+      "meaningOptions": ["ломаться", "включать", "чинить"],
+      "gaps": [
+        { "id": "g1", "sentence": "Vaskemaskinen ____ ikke nå. Vi må ringe en reparatør.", "accepted": ["fungerer"], "formHintRu": "presens: «nå»" },
+        { "id": "g2", "sentence": "Planen ____ dårlig i fjor, så vi prøver noe nytt.", "accepted": ["fungerte"], "formHintRu": "preteritum: «i fjor»" } ] },
+
+    { "type": "verb", "word": "å lure på", "ru": "задаваться вопросом, интересоваться",
+      "forms": { "infinitiv": ["lure på"], "presens": ["lurer på"], "preteritum": ["lurte på"], "perfektum": ["har lurt på"], "imperativ": ["lur på"] },
+      "explanationRu": "Думать о вопросе, хотеть узнать: Jeg lurer på om… — «Мне интересно, …». Вежливый способ спросить. Без på — lure noen — «обмануть кого-то».",
+      "examples": [{ "no": "Jeg lurer på om butikken er åpen.", "ru": "Интересно, открыт ли магазин." }],
+      "meaningOptions": ["обмануть", "быть уверенным", "ждать"],
+      "gaps": [
+        { "id": "g1", "sentence": "Unnskyld, jeg ____ hvor stasjonen er.", "accepted": ["lurer på"], "formHintRu": "presens: вопрос сейчас" },
+        { "id": "g2", "sentence": "Hele kvelden i går satt jeg og ____ hva hun mente.", "accepted": ["lurte på"], "formHintRu": "preteritum: «i går», как и satt" } ] },
+
+    { "type": "verb", "word": "å kunne", "ru": "мочь, уметь",
+      "forms": { "infinitiv": ["kunne"], "presens": ["kan"], "preteritum": ["kunne"], "perfektum": ["har kunnet"] },
+      "explanationRu": "Модальный глагол: kan + инфинитив без å (Jeg kan svømme). Значит и «уметь», и «мочь, иметь возможность». Также «знать» язык или предмет: Hun kan norsk. Preteritum совпадает с инфинитивом: kunne.",
+      "examples": [{ "no": "Kan du hjelpe meg?", "ru": "Можешь мне помочь?" }, { "no": "Da jeg var liten, kunne jeg ikke svømme.", "ru": "Когда я был маленьким, я не умел плавать." }],
+      "meaningOptions": ["хотеть", "быть должным", "собираться"],
+      "gaps": [
+        { "id": "g1", "sentence": "Hun ____ tre språk nå.", "accepted": ["kan"], "formHintRu": "presens: «nå»" },
+        { "id": "g2", "sentence": "I fjor ____ jeg ikke snakke norsk.", "accepted": ["kunne"], "formHintRu": "preteritum: «i fjor»" } ] },
+
+    { "type": "verb", "word": "å klemme", "ru": "обнимать; сжимать",
+      "forms": { "infinitiv": ["klemme"], "presens": ["klemmer"], "preteritum": ["klemte"], "perfektum": ["har klemt"], "imperativ": ["klem"] },
+      "explanationRu": "Обнять кого-то (дружески) или сжать, прищемить что-то. En klem — объятие; в сообщениях «Klem!» — «Обнимаю!».",
+      "examples": [{ "no": "Hun klemte meg da vi møttes.", "ru": "Она обняла меня, когда мы встретились." }],
+      "meaningOptions": ["целовать", "толкать", "махать рукой"],
+      "gaps": [
+        { "id": "g1", "sentence": "Han ____ alltid mora si når han kommer hjem.", "accepted": ["klemmer"], "formHintRu": "presens: «alltid»" },
+        { "id": "g2", "sentence": "På flyplassen i går ____ vi hverandre lenge.", "accepted": ["klemte"], "formHintRu": "preteritum: «i går»" } ] },
+
+    { "type": "verb", "word": "å lengte etter", "ru": "тосковать по, скучать по",
+      "forms": { "infinitiv": ["lengte etter"], "presens": ["lengter etter"], "preteritum": ["lengtet etter", "lengta etter"], "perfektum": ["har lengtet etter", "har lengta etter"], "imperativ": ["lengt etter"] },
+      "explanationRu": "Сильно хотеть, чтобы кто-то или что-то было рядом: lengte etter familien, etter sommeren. Сильнее и поэтичнее, чем savne (скучать).",
+      "examples": [{ "no": "Jeg lengter etter sommeren.", "ru": "Я тоскую по лету." }],
+      "meaningOptions": ["ждать с нетерпением", "искать", "надоесть"],
+      "gaps": [
+        { "id": "g1", "sentence": "Jeg ____ familien min nå.", "accepted": ["lengter etter"], "formHintRu": "presens: «nå»" },
+        { "id": "g2", "sentence": "Vi ____ sol og varme hele vinteren i fjor.", "accepted": ["lengtet etter", "lengta etter"], "formHintRu": "preteritum: «i fjor»" } ] },
+
+    { "type": "verb", "word": "å pakke opp", "ru": "распаковать, развернуть (подарок, покупку)",
+      "note": "pakke opp — развернуть подарок, свёрток; распаковать чемодан — чаще pakke ut",
+      "forms": { "infinitiv": ["pakke opp"], "presens": ["pakker opp"], "preteritum": ["pakket opp", "pakka opp"], "perfektum": ["har pakket opp", "har pakka opp"], "imperativ": ["pakk opp"] },
+      "explanationRu": "Снять упаковку: pakke opp en gave — развернуть подарок. Распаковать чемодан или вещи после переезда — обычно pakke ut. Противоположное — pakke inn (завернуть).",
+      "examples": [{ "no": "Barna pakket opp gavene på julaften.", "ru": "Дети развернули подарки в сочельник." }],
+      "meaningOptions": ["упаковать, завернуть", "выбросить", "отправить посылку"],
+      "gaps": [
+        { "id": "g1", "sentence": "Hun ____ pakken fra mormor i går kveld.", "accepted": ["pakket opp", "pakka opp"], "formHintRu": "preteritum: «i går kveld»" },
+        { "id": "g2", "sentence": "Vent litt! Du får ____ gaven etter middag.", "accepted": ["pakke opp"], "formHintRu": "infinitiv после får" } ] },
+
+    { "type": "verb", "word": "å veie", "ru": "весить; взвешивать",
+      "note": "два значения: Kofferten veier 20 kilo — весит; Hun veier eplene — взвешивает",
+      "forms": { "infinitiv": ["veie"], "presens": ["veier"], "preteritum": ["veide"], "perfektum": ["har veid"], "imperativ": ["vei"] },
+      "explanationRu": "Иметь вес (Babyen veier fire kilo) или взвешивать что-то (Hun veier eplene). Hvor mye veier du? — Сколько ты весишь? Существительное en vekt — вес, весы.",
+      "examples": [{ "no": "Kofferten veier 23 kilo.", "ru": "Чемодан весит 23 килограмма." }],
+      "meaningOptions": ["измерять длину", "считать", "платить"],
+      "gaps": [
+        { "id": "g1", "sentence": "Hvor mye ____ pakken nå?", "accepted": ["veier"], "formHintRu": "presens: «nå»" },
+        { "id": "g2", "sentence": "Da hun ble født, ____ hun tre kilo.", "accepted": ["veide"], "formHintRu": "preteritum: событие в прошлом (da hun ble født)" } ] },
+
+    { "type": "verb", "word": "å si ifra", "ru": "сообщить, дать знать; сказать (о проблеме)",
+      "note": "пишут и si fra, и si ifra — обе формы правильные",
+      "forms": { "infinitiv": ["si ifra", "si fra"], "presens": ["sier ifra", "sier fra"], "preteritum": ["sa ifra", "sa fra"], "perfektum": ["har sagt ifra", "har sagt fra"], "imperativ": ["si ifra", "si fra"] },
+      "explanationRu": "Сообщить кому-то, предупредить или пожаловаться: Si ifra hvis du trenger hjelp — «Скажи, если нужна помощь». Si ifra om noe — сообщить о чём-то. Пишется и si fra.",
+      "examples": [{ "no": "Si ifra hvis du blir syk.", "ru": "Дай знать, если заболеешь." }],
+      "meaningOptions": ["промолчать", "отказаться", "попрощаться"],
+      "gaps": [
+        { "id": "g1", "sentence": "Jeg ____ til sjefen om problemet i går.", "accepted": ["sa ifra", "sa fra"], "formHintRu": "preteritum: «i går»" },
+        { "id": "g2", "sentence": "Du må ____ hvis du ikke kan komme.", "accepted": ["si ifra", "si fra"], "formHintRu": "infinitiv после må" } ] },
+
+    { "type": "verb", "word": "å gjette", "ru": "угадывать, догадываться",
+      "forms": { "infinitiv": ["gjette"], "presens": ["gjetter"], "preteritum": ["gjettet", "gjetta"], "perfektum": ["har gjettet", "har gjetta"], "imperativ": ["gjett"] },
+      "explanationRu": "Предполагать ответ, не зная точно. Gjett hva! — «Угадай, что!» перед новостью. Gjette riktig — угадать.",
+      "examples": [{ "no": "Gjett hvem jeg møtte i dag!", "ru": "Угадай, кого я сегодня встретил!" }],
+      "meaningOptions": ["знать наверняка", "спрашивать", "проверять"],
+      "gaps": [
+        { "id": "g1", "sentence": "I går ____ jeg riktig svar på quizen.", "accepted": ["gjettet", "gjetta"], "formHintRu": "preteritum: «i går»" },
+        { "id": "g2", "sentence": "Jeg vet ikke svaret, jeg bare ____ nå.", "accepted": ["gjetter"], "formHintRu": "presens: «nå»" } ] },
+
+    { "type": "verb", "word": "å stelle", "ru": "ухаживать (за кем-то, чем-то), заботиться",
+      "forms": { "infinitiv": ["stelle"], "presens": ["steller"], "preteritum": ["stelte"], "perfektum": ["har stelt"], "imperativ": ["stell"] },
+      "explanationRu": "Ухаживать на практике: stelle hagen (сад), stelle barn (детей), stelle seg — привести себя в порядок. Про заботу в общем смысле чаще ta vare på.",
+      "examples": [{ "no": "Hun steller blomstene hver dag.", "ru": "Она каждый день ухаживает за цветами." }],
+      "meaningOptions": ["продавать", "забывать", "ломать"],
+      "gaps": [
+        { "id": "g1", "sentence": "Bestefar ____ hagen sin hver sommer.", "accepted": ["steller"], "formHintRu": "presens: «hver sommer»" },
+        { "id": "g2", "sentence": "Mens mamma var syk i fjor, ____ jeg babyen.", "accepted": ["stelte"], "formHintRu": "preteritum: «i fjor»" } ] },
+
+    { "type": "verb", "word": "å forsøke", "ru": "пытаться, пробовать",
+      "forms": { "infinitiv": ["forsøke"], "presens": ["forsøker"], "preteritum": ["forsøkte"], "perfektum": ["har forsøkt"], "imperativ": ["forsøk"] },
+      "explanationRu": "То же, что prøve, но чуть книжнее. Forsøke å + инфинитив: Jeg forsøker å forstå. Et forsøk — попытка.",
+      "examples": [{ "no": "Jeg forsøkte å ringe deg.", "ru": "Я пытался тебе позвонить." }],
+      "meaningOptions": ["отказываться", "добиваться успеха", "мешать"],
+      "gaps": [
+        { "id": "g1", "sentence": "I går ____ jeg å fikse sykkelen selv.", "accepted": ["forsøkte"], "formHintRu": "preteritum: «i går»" },
+        { "id": "g2", "sentence": "Vi ____ alltid å spise middag sammen.", "accepted": ["forsøker"], "formHintRu": "presens: «alltid»" },
+        { "id": "g3", "sentence": "Jeg ____ mange ganger, men det går ikke.", "accepted": ["har forsøkt"], "formHintRu": "perfektum: «mange ganger»" } ] },
+
+    { "type": "verb", "word": "å forsvinne", "ru": "исчезать, пропадать", "linkedItemId": "verb-forsvinne",
+      "forms": { "infinitiv": ["forsvinne"], "presens": ["forsvinner"], "preteritum": ["forsvant"], "perfektum": ["har forsvunnet", "er forsvunnet"], "imperativ": ["forsvinn"] },
+      "note": "в perfektum и har forsvunnet, и er forsvunnet (er — когда важен результат: «пропал и нет»)",
+      "explanationRu": "Перестать быть видимым, пропасть. Сильный глагол: forsvant, forsvunnet. В perfektum возможно и er forsvunnet — о состоянии «пропал».",
+      "examples": [{ "no": "Katten forsvant i natt.", "ru": "Кот пропал ночью." }],
+      "meaningOptions": ["появляться", "прятаться", "возвращаться"],
+      "gaps": [
+        { "id": "g1", "sentence": "I går kveld ____ lommeboka mi på kafeen.", "accepted": ["forsvant"], "formHintRu": "preteritum: «i går kveld»" },
+        { "id": "g2", "sentence": "Om vinteren ____ sola nesten helt i Nord-Norge.", "accepted": ["forsvinner"], "formHintRu": "presens: регулярно, «om vinteren»" } ] },
+
+    { "type": "verb", "word": "å lukke", "ru": "закрывать",
+      "forms": { "infinitiv": ["lukke"], "presens": ["lukker"], "preteritum": ["lukket", "lukka"], "perfektum": ["har lukket", "har lukka"], "imperativ": ["lukk"] },
+      "explanationRu": "Закрыть дверь, окно, глаза. Противоположное — åpne. Про магазин говорят и stenge: Butikken stenger klokka ni.",
+      "examples": [{ "no": "Kan du lukke vinduet?", "ru": "Можешь закрыть окно?" }],
+      "meaningOptions": ["открывать", "мыть", "ломать"],
+      "gaps": [
+        { "id": "g1", "sentence": "Lukk døra! — Jeg ____ den allerede.", "accepted": ["har lukket", "har lukka"], "formHintRu": "perfektum: «allerede» — уже" },
+        { "id": "g2", "sentence": "I går ____ jeg ikke vinduet, og det ble kaldt.", "accepted": ["lukket", "lukka"], "formHintRu": "preteritum: «i går»" } ] },
+
+    { "type": "verb", "word": "å flykte", "ru": "бежать, спасаться бегством",
+      "forms": { "infinitiv": ["flykte"], "presens": ["flykter"], "preteritum": ["flyktet", "flykta"], "perfektum": ["har flyktet", "har flykta"], "imperativ": ["flykt"] },
+      "explanationRu": "Убегать от опасности, войны, преследования: flykte fra krigen. Человек, который бежал, — en flyktning. Просто «бежать» (спорт, спешка) — løpe.",
+      "examples": [{ "no": "Familien flyktet fra krigen i 2022.", "ru": "Семья бежала от войны в 2022 году." }],
+      "meaningOptions": ["путешествовать", "переезжать", "возвращаться домой"],
+      "gaps": [
+        { "id": "g1", "sentence": "I 2015 ____ mange mennesker fra Syria.", "accepted": ["flyktet", "flykta"], "formHintRu": "preteritum: «i 2015»" },
+        { "id": "g2", "sentence": "Hver dag ____ folk fra krig og fattigdom.", "accepted": ["flykter"], "formHintRu": "presens: «hver dag»" } ] },
+
+    { "type": "verb", "word": "å låne", "ru": "одалживать; брать взаймы",
+      "note": "låne noe av noen — взять у кого-то; låne noe til noen / låne bort — дать кому-то",
+      "forms": { "infinitiv": ["låne"], "presens": ["låner"], "preteritum": ["lånte"], "perfektum": ["har lånt"], "imperativ": ["lån"] },
+      "explanationRu": "В норвежском один глагол на оба направления. Kan jeg låne pennen din? — «Можно взять твою ручку?» Låne bort / låne ut — дать на время. Et lån — кредит.",
+      "examples": [{ "no": "Jeg lånte en bok på biblioteket.", "ru": "Я взял книгу в библиотеке." }],
+      "meaningOptions": ["покупать", "дарить", "красть"],
+      "gaps": [
+        { "id": "g1", "sentence": "I går ____ jeg bilen til broren min.", "accepted": ["lånte"], "formHintRu": "preteritum: «i går»" },
+        { "id": "g2", "sentence": "Kan jeg ____ telefonen din et øyeblikk?", "accepted": ["låne"], "formHintRu": "infinitiv после kan" } ] },
+
+    { "type": "verb", "word": "å holde", "ru": "держать",
+      "forms": { "infinitiv": ["holde"], "presens": ["holder"], "preteritum": ["holdt"], "perfektum": ["har holdt"], "imperativ": ["hold"] },
+      "explanationRu": "Держать в руке; также держать слово (holde et løfte), длиться (Melken holder til fredag — молоко хорошее до пятницы). Holde på med — заниматься чем-то.",
+      "examples": [{ "no": "Hold meg i hånda!", "ru": "Держи меня за руку!" }],
+      "meaningOptions": ["бросать", "ловить", "отпускать"],
+      "gaps": [
+        { "id": "g1", "sentence": "Hun ____ babyen i armene nå.", "accepted": ["holder"], "formHintRu": "presens: «nå»" },
+        { "id": "g2", "sentence": "I går ____ han en tale på bryllupet.", "accepted": ["holdt"], "formHintRu": "preteritum: «i går»" } ] },
+
+    { "type": "verb", "word": "å gi opp", "ru": "сдаться, бросить (не доделать)",
+      "forms": { "infinitiv": ["gi opp"], "presens": ["gir opp"], "preteritum": ["ga opp", "gav opp"], "perfektum": ["har gitt opp"], "imperativ": ["gi opp"] },
+      "explanationRu": "Перестать пытаться: Ikke gi opp! — «Не сдавайся!». Неправильный глагол gi: ga/gav, har gitt.",
+      "examples": [{ "no": "Ikke gi opp!", "ru": "Не сдавайся!" }],
+      "meaningOptions": ["начать заново", "победить", "отдать подарок"],
+      "gaps": [
+        { "id": "g1", "sentence": "Han ____ etter tre forsøk i går.", "accepted": ["ga opp", "gav opp"], "formHintRu": "preteritum: «i går»" },
+        { "id": "g2", "sentence": "Det er vanskelig, men vi skal ikke ____.", "accepted": ["gi opp"], "formHintRu": "infinitiv после skal" } ] },
+
+    { "type": "verb", "word": "å hente", "ru": "забирать; сходить и принести", "linkedItemId": "verb-hente",
+      "forms": { "infinitiv": ["hente"], "presens": ["henter"], "preteritum": ["hentet", "henta"], "perfektum": ["har hentet", "har henta"], "imperativ": ["hent"] },
+      "explanationRu": "Пойти куда-то и взять или привести: hente barna i barnehagen, hente en pakke på posten. Отличие от bringe: hente — «сходить и забрать сюда», bringe — «принести, доставить туда».",
+      "examples": [{ "no": "Jeg henter deg på stasjonen.", "ru": "Я заберу тебя на вокзале." }],
+      "meaningOptions": ["оставлять", "отправлять", "терять"],
+      "gaps": [
+        { "id": "g1", "sentence": "Hver dag klokka fire ____ jeg sønnen min i barnehagen.", "accepted": ["henter"], "formHintRu": "presens: «hver dag»" },
+        { "id": "g2", "sentence": "I går ____ hun pakken på postkontoret.", "accepted": ["hentet", "henta"], "formHintRu": "preteritum: «i går»" } ] },
+
+    { "type": "verb", "word": "å orke", "ru": "быть в силах (ikke orke — не иметь сил)",
+      "forms": { "infinitiv": ["orke"], "presens": ["orker"], "preteritum": ["orket", "orka"], "perfektum": ["har orket", "har orka"], "imperativ": ["ork"] },
+      "explanationRu": "Иметь силы или желание что-то делать; почти всегда с отрицанием: Jeg orker ikke mer — «Я больше не могу / нет сил». Без å перед следующим глаголом: Jeg orker ikke lage mat.",
+      "examples": [{ "no": "Jeg orker ikke å gå på trening i dag.", "ru": "У меня нет сил идти сегодня на тренировку." }],
+      "meaningOptions": ["успевать", "нравиться", "уметь"],
+      "gaps": [
+        { "id": "g1", "sentence": "Jeg er så trøtt nå. Jeg ____ ikke å lage middag.", "accepted": ["orker"], "formHintRu": "presens: «nå»" },
+        { "id": "g2", "sentence": "I går var jeg syk og ____ ikke å stå opp.", "accepted": ["orket", "orka"], "formHintRu": "preteritum: «i går»" } ] },
+
+    { "type": "verb", "word": "å skifte", "ru": "менять, сменить", "linkedItemId": "verb-skifte",
+      "forms": { "infinitiv": ["skifte"], "presens": ["skifter"], "preteritum": ["skiftet", "skifta"], "perfektum": ["har skiftet", "har skifta"], "imperativ": ["skift"] },
+      "explanationRu": "Заменить одно на другое: skifte dekk (шины), skifte jobb, skifte klær (переодеться). Близко к bytte; skifte чаще о замене старого на новое того же рода.",
+      "examples": [{ "no": "Jeg må skifte klær før festen.", "ru": "Мне нужно переодеться перед праздником." }],
+      "meaningOptions": ["чинить", "стирать", "сохранять"],
+      "gaps": [
+        { "id": "g1", "sentence": "Forrige uke ____ vi dekk på bilen.", "accepted": ["skiftet", "skifta"], "formHintRu": "preteritum: «forrige uke»" },
+        { "id": "g2", "sentence": "Han ____ jobb tre ganger de siste fem årene.", "accepted": ["har skiftet", "har skifta"], "formHintRu": "perfektum: «de siste fem årene» — до сих пор" } ] },
+
+    { "type": "verb", "word": "å kaste ut", "ru": "выбросить; выгнать",
+      "forms": { "infinitiv": ["kaste ut"], "presens": ["kaster ut"], "preteritum": ["kastet ut", "kasta ut"], "perfektum": ["har kastet ut", "har kasta ut"], "imperativ": ["kast ut"] },
+      "explanationRu": "Выбросить ненужное (kaste ut gamle klær) или выгнать человека (Han ble kastet ut av leiligheten). Просто «выбросить в мусор» — чаще kaste.",
+      "examples": [{ "no": "Vi kastet ut den gamle sofaen.", "ru": "Мы выбросили старый диван." }],
+      "meaningOptions": ["пригласить", "хранить", "купить"],
+      "gaps": [
+        { "id": "g1", "sentence": "Vi ____ alle de gamle avisene forrige helg.", "accepted": ["kastet ut", "kasta ut"], "formHintRu": "preteritum: «forrige helg» — в прошлые выходные" },
+        { "id": "g2", "sentence": "Hvis du ikke betaler husleia, kan eieren ____ deg.", "accepted": ["kaste ut"], "formHintRu": "infinitiv после kan" } ] },
+
+    { "type": "verb", "word": "å passere", "ru": "проходить мимо, проезжать",
+      "forms": { "infinitiv": ["passere"], "presens": ["passerer"], "preteritum": ["passerte"], "perfektum": ["har passert"], "imperativ": ["passer"] },
+      "explanationRu": "Пройти или проехать мимо чего-то: Bussen passerer sentrum. Также о времени: Det har passert midnatt. В разговоре часто gå forbi / kjøre forbi.",
+      "examples": [{ "no": "Toget passerte stasjonen uten å stoppe.", "ru": "Поезд проехал станцию без остановки." }],
+      "meaningOptions": ["останавливаться", "опаздывать", "разворачиваться"],
+      "gaps": [
+        { "id": "g1", "sentence": "Bussen ____ skolen min hver morgen.", "accepted": ["passerer"], "formHintRu": "presens: «hver morgen»" },
+        { "id": "g2", "sentence": "For en time siden ____ vi grensa til Sverige.", "accepted": ["passerte"], "formHintRu": "preteritum: «for en time siden»" } ] },
+
+    { "type": "verb", "word": "å miste", "ru": "потерять", "linkedItemId": "verb-miste",
+      "forms": { "infinitiv": ["miste"], "presens": ["mister"], "preteritum": ["mistet", "mista"], "perfektum": ["har mistet", "har mista"], "imperativ": ["mist"] },
+      "explanationRu": "Потерять вещь, работу, близкого человека, опоздать на транспорт (miste bussen). Не путать с savne — скучать.",
+      "examples": [{ "no": "Jeg har mistet nøklene mine.", "ru": "Я потерял ключи." }],
+      "meaningOptions": ["найти", "скучать", "забыть"],
+      "gaps": [
+        { "id": "g1", "sentence": "I morges ____ jeg bussen og kom for sent.", "accepted": ["mistet", "mista"], "formHintRu": "preteritum: «i morges»" },
+        { "id": "g2", "sentence": "Jeg finner ikke telefonen. Jeg tror jeg ____ den.", "accepted": ["har mistet", "har mista"], "formHintRu": "perfektum: результат сейчас («finner ikke»)" } ] },
+
+    { "type": "verb", "word": "å stole på", "ru": "доверять, полагаться на",
+      "forms": { "infinitiv": ["stole på"], "presens": ["stoler på"], "preteritum": ["stolte på"], "perfektum": ["har stolt på"], "imperativ": ["stol på"] },
+      "explanationRu": "Верить, что человек не подведёт: Jeg stoler på deg. Обязательно с på. Ha tillit til — книжный синоним.",
+      "examples": [{ "no": "Du kan stole på meg.", "ru": "Ты можешь на меня положиться." }],
+      "meaningOptions": ["сомневаться в", "бояться", "ревновать"],
+      "gaps": [
+        { "id": "g1", "sentence": "Jeg ____ deg fullt og helt.", "accepted": ["stoler på"], "formHintRu": "presens: сейчас" },
+        { "id": "g2", "sentence": "Kollegene ____ henne i fjor, men nå er alt annerledes.", "accepted": ["stolte på"], "formHintRu": "preteritum: «i fjor»" } ] },
+
+    { "type": "verb", "word": "å bringe", "ru": "приносить, доставлять",
+      "forms": { "infinitiv": ["bringe"], "presens": ["bringer"], "preteritum": ["brakte"], "perfektum": ["har brakt"], "imperativ": ["bring"] },
+      "explanationRu": "Принести, доставить (книжнее, чем ta med). Bringe gode nyheter — принести хорошие новости. В быту чаще ta med: Ta med kake!",
+      "examples": [{ "no": "Postbudet brakte en stor pakke.", "ru": "Почтальон принёс большую посылку." }],
+      "meaningOptions": ["забирать", "уносить", "прятать"],
+      "gaps": [
+        { "id": "g1", "sentence": "I går ____ naboen oss et brev som lå feil.", "accepted": ["brakte"], "formHintRu": "preteritum: «i går»" },
+        { "id": "g2", "sentence": "Budet ____ varene hver fredag.", "accepted": ["bringer"], "formHintRu": "presens: «hver fredag»" } ] },
+
+    { "type": "verb", "word": "å løfte", "ru": "поднимать",
+      "forms": { "infinitiv": ["løfte"], "presens": ["løfter"], "preteritum": ["løftet", "løfta"], "perfektum": ["har løftet", "har løfta"], "imperativ": ["løft"] },
+      "explanationRu": "Поднять что-то вверх: løfte en kasse, løfte hånda. Et løfte — обещание (другое слово того же написания).",
+      "examples": [{ "no": "Kan du hjelpe meg å løfte sofaen?", "ru": "Можешь помочь мне поднять диван?" }],
+      "meaningOptions": ["ронять", "толкать", "тащить по земле"],
+      "gaps": [
+        { "id": "g1", "sentence": "I går ____ jeg tunge esker hele dagen.", "accepted": ["løftet", "løfta"], "formHintRu": "preteritum: «i går»" },
+        { "id": "g2", "sentence": "Du må ikke ____ tungt etter operasjonen.", "accepted": ["løfte"], "formHintRu": "infinitiv после må" } ] },
+
+    { "type": "verb", "word": "å forandre", "ru": "изменять, менять",
+      "forms": { "infinitiv": ["forandre"], "presens": ["forandrer"], "preteritum": ["forandret", "forandra"], "perfektum": ["har forandret", "har forandra"], "imperativ": ["forandre"] },
+      "explanationRu": "Сделать другим: forandre planene. Forandre seg — измениться: Byen har forandret seg mye. Близкий синоним — endre (endre seg).",
+      "examples": [{ "no": "Du har ikke forandret deg i det hele tatt!", "ru": "Ты совсем не изменился!" }],
+      "meaningOptions": ["сохранять", "повторять", "исправлять ошибку"],
+      "gaps": [
+        { "id": "g1", "sentence": "Byen ____ seg mye de siste ti årene.", "accepted": ["har forandret", "har forandra"], "formHintRu": "perfektum: «de siste ti årene» — до сих пор" },
+        { "id": "g2", "sentence": "I fjor ____ vi planene våre i siste liten.", "accepted": ["forandret", "forandra"], "formHintRu": "preteritum: «i fjor»" } ] },
+
+    { "type": "verb", "word": "å krangle", "ru": "ссориться, спорить", "linkedItemId": "verb-krangle",
+      "forms": { "infinitiv": ["krangle"], "presens": ["krangler"], "preteritum": ["kranglet", "krangla"], "perfektum": ["har kranglet", "har krangla"], "imperativ": ["krangle"] },
+      "explanationRu": "Ссориться, ругаться: krangle med noen om noe — ссориться с кем-то из-за чего-то. En krangel — ссора. Спокойно спорить, обсуждать — diskutere.",
+      "examples": [{ "no": "Barna krangler om hvem som skal sitte foran.", "ru": "Дети ссорятся, кто сядет впереди." }],
+      "meaningOptions": ["мириться", "шутить", "обниматься"],
+      "gaps": [
+        { "id": "g1", "sentence": "Naboene ____ hver kveld. Vi hører alt.", "accepted": ["krangler"], "formHintRu": "presens: «hver kveld»" },
+        { "id": "g2", "sentence": "I går ____ jeg med kjæresten min om penger.", "accepted": ["kranglet", "krangla"], "formHintRu": "preteritum: «i går»" } ] }
+  ]
+}

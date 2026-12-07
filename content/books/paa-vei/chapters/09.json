@@ -1,0 +1,172 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Времена года, погода и климат", "Занятия на улице и дома", "Совместная жизнь без брака", "Права гомосексуалов"],
+  "summary": {
+    "aboutRu": "Глава о погоде и временах года: климат, занятия на улице и дома в разное время года. Ещё — совместная жизнь без брака и равные права в норвежском обществе.",
+    "canDoRu": ["описать погоду и время года", "рассказать, чем ты занимаешься зимой и летом", "высказать мнение (synes) и предположение (tror)", "пересказать, что сказал другой человек (at, om)"],
+    "phrases": [
+      { "no": "Det er ti kuldegrader i dag.", "ru": "Сегодня минус десять." },
+      { "no": "Om vinteren går vi på ski.", "ru": "Зимой мы катаемся на лыжах." },
+      { "no": "I sommer skal vi på hytta.", "ru": "Этим летом мы поедем на дачу." },
+      { "no": "Jeg synes det er for kaldt.", "ru": "По-моему, слишком холодно." },
+      { "no": "Jeg tror det blir sol i morgen.", "ru": "Думаю, завтра будет солнце." },
+      { "no": "Klart det!", "ru": "Конечно!" }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "setninger-med-det-som-subjekt", "titleRu": "Предложения с det в роли подлежащего",
+      "explanationRu": "В норвежском у предложения всегда есть подлежащее. Если по смыслу его нет, ставят формальное det: Det regner. Det er kaldt. Det snør.\nDet + være или finnes — «есть, имеется»: Det er mange folk her. Det finnes ingen buss.\nВ русском «холодно», «идёт дождь» — без подлежащего; в норвежском det обязательно.\nПри V2 det встаёт после глагола: I dag regner det.\nТипичная ошибка: пропускать det — «Er kaldt i dag».",
+      "examples": [
+        { "no": "Det regner.", "ru": "Идёт дождь." },
+        { "no": "Det er kaldt i dag.", "ru": "Сегодня холодно." },
+        { "no": "I morgen snør det.", "ru": "Завтра будет снег." },
+        { "no": "Det er mange turister i byen.", "ru": "В городе много туристов." }
+      ],
+      "choice": [
+        ["___ regner i dag.", "Сегодня идёт дождь.", "Det", [["Den", "формальное подлежащее — det"], ["Han", "о погоде — det"]]],
+        ["I dag snør ___.", "Сегодня идёт снег.", "det", [["den", "формальное подлежащее — det"], ["han", "о погоде — det"]]],
+        ["___ kaldt ute.", "На улице холодно.", "Det er", [["Er", "нужно подлежащее: Det er kaldt"], ["Det har", "«холодно» — det er kaldt"]]],
+        ["___ mange folk på stranda.", "На пляже много людей.", "Det er", [["Er det", "в утверждении — Det er"], ["Det har", "«есть, имеется» — det er"]]],
+        ["I går ___ det hele dagen.", "Вчера весь день дул ветер.", "blåste", [["blåser", "i går — прошедшее"], ["blåst", "без har — blåste"]]],
+        ["Om vinteren ___ tidlig.", "Зимой рано темнеет.", "blir det mørkt", [["det blir mørkt", "V2: Om vinteren blir det mørkt"], ["blir mørkt", "нужно det"]]]
+      ],
+      "order": [
+        ["det|regner|i dag", "Det regner i dag. / I dag regner det.", "Сегодня идёт дождь."],
+        ["det|er|kaldt|ute", "Det er kaldt ute. / Ute er det kaldt.", "На улице холодно."],
+        ["i morgen|snør|det", "I morgen snør det. / Det snør i morgen.", "Завтра будет снег."],
+        ["det|er|mange|turister|her", "Det er mange turister her. / Her er det mange turister.", "Здесь много туристов."],
+        ["om natta|blir|det|glatt", "Om natta blir det glatt. / Det blir glatt om natta.", "Ночью становится скользко."]
+      ],
+      "testChoice": [
+        ["___ tordner.", "Гремит гром.", "Det", [["Den", "формальное подлежащее — det"], ["Han", "о погоде — det"]]],
+        ["I natt ___ det.", "Ночью шёл снег.", "snødde", [["snør", "прошедшее — snødde"], ["snøde", "snø → snødde"]]],
+        ["___ varmt i dag.", "Сегодня тепло.", "Det er", [["Er", "нужно det"], ["Den er", "формальное подлежащее — det"]]],
+        ["Nå ___ sommer.", "Сейчас лето.", "er det", [["det er", "V2: Nå er det sommer"], ["er", "нужно det"]]]
+      ],
+      "testOrder": [
+        ["det|blåser|mye", "Det blåser mye.", "Сильный ветер."],
+        ["i går|var|det|varmt", "I går var det varmt. / Det var varmt i går.", "Вчера было тепло."]
+      ]
+    },
+    {
+      "id": "preposisjoner-om-vinteren-i-vinter", "titleRu": "Предлоги времени: om vinteren — i vinter",
+      "explanationRu": "Om + определённая форма — регулярно, каждый раз: om vinteren (зимой вообще), om morgenen (по утрам).\nI + слово без окончания — одна конкретная (эта, ближайшая или прошедшая): i vinter (этой зимой), i kveld (сегодня вечером), i morges (сегодня утром).\nС днями недели: på mandag (в этот понедельник), om mandagen (по понедельникам).\nТипичная ошибка: «i vinteren» — с i форма без окончания: i vinter.",
+      "examples": [
+        { "no": "Om vinteren går vi på ski.", "ru": "Зимой (всегда) мы катаемся на лыжах." },
+        { "no": "I vinter skal vi til Tromsø.", "ru": "Этой зимой мы поедем в Тромсё." },
+        { "no": "Om morgenen drikker jeg kaffe.", "ru": "По утрам я пью кофе." },
+        { "no": "I kveld skal jeg lese.", "ru": "Сегодня вечером я буду читать." }
+      ],
+      "choice": [
+        ["___ er det mørkt i Norge.", "Зимой (всегда) в Норвегии темно.", "Om vinteren", [["I vinter", "регулярно — om vinteren"], ["På vinteren", "здесь — om vinteren"]]],
+        ["___ skal vi til Spania.", "Этим летом мы поедем в Испанию.", "I sommer", [["Om sommeren", "один раз, этим летом — i sommer"], ["I sommeren", "с i — без окончания: i sommer"]]],
+        ["Jeg drikker kaffe ___.", "Я пью кофе по утрам.", "om morgenen", [["i morgen", "i morgen — завтра"], ["i morgenen", "регулярно — om morgenen"]]],
+        ["___ skal jeg på kino.", "Сегодня вечером я пойду в кино.", "I kveld", [["Om kvelden", "один раз — i kveld"], ["På kvelden", "сегодня вечером — i kveld"]]],
+        ["Vi har norskkurs ___.", "У нас курсы по понедельникам.", "om mandagen", [["i mandag", "по понедельникам — om mandagen"], ["på mandagen", "регулярно — om mandagen"]]],
+        ["___ var det mye snø.", "Этой (прошедшей) зимой было много снега.", "I vinter", [["Om vinteren", "одна зима — i vinter"], ["I vinteren", "без окончания: i vinter"]]]
+      ],
+      "order": [
+        ["om vinteren|går|vi|på ski", "Om vinteren går vi på ski. / Vi går på ski om vinteren.", "Зимой мы катаемся на лыжах."],
+        ["i sommer|skal|vi|til Norge", "I sommer skal vi til Norge. / Vi skal til Norge i sommer.", "Этим летом мы поедем в Норвегию."],
+        ["om morgenen|drikker|jeg|te", "Om morgenen drikker jeg te. / Jeg drikker te om morgenen.", "По утрам я пью чай."],
+        ["i kveld|ser|vi|film", "I kveld ser vi film. / Vi ser film i kveld.", "Сегодня вечером мы смотрим фильм."],
+        ["om høsten|regner|det|mye", "Om høsten regner det mye. / Det regner mye om høsten.", "Осенью много дождей."]
+      ],
+      "testChoice": [
+        ["___ er det varmt i Spania.", "Летом в Испании тепло.", "Om sommeren", [["I sommer", "регулярно — om sommeren"], ["I sommeren", "регулярно — om sommeren"]]],
+        ["___ skal vi pusse opp.", "Этой осенью мы будем делать ремонт.", "I høst", [["Om høsten", "один раз — i høst"], ["I høsten", "без окончания"]]],
+        ["Jeg trener ___.", "Я тренируюсь по вечерам.", "om kvelden", [["i kveld", "i kveld — сегодня вечером"], ["i kvelden", "регулярно — om kvelden"]]],
+        ["___ var jeg syk.", "Этой весной я болел.", "I vår", [["Om våren", "один раз — i vår"], ["I våren", "без окончания"]]]
+      ],
+      "testOrder": [
+        ["om våren|smelter|snøen", "Om våren smelter snøen. / Snøen smelter om våren.", "Весной тает снег."],
+        ["i vinter|var|det|kaldt", "I vinter var det kaldt. / Det var kaldt i vinter.", "Этой зимой было холодно."]
+      ]
+    },
+    {
+      "id": "leddsetninger-med-at-og-om", "titleRu": "Придаточные с at и om",
+      "explanationRu": "At — «что»: Jeg vet at hun kommer.\nOm — «ли» в косвенном вопросе: Jeg lurer på om hun kommer.\nВ придаточном прямой порядок: подлежащее — глагол, а ikke, alltid, aldri стоят перед глаголом: Han sier at han ikke kommer.\nAt в речи часто опускают: Jeg tror (at) det blir fint.\nТипичная ошибка: путать om и hvis. Om — «ли», hvis — «если».",
+      "examples": [
+        { "no": "Jeg vet at hun er syk.", "ru": "Я знаю, что она больна." },
+        { "no": "Han sier at han ikke kommer.", "ru": "Он говорит, что не придёт." },
+        { "no": "Jeg lurer på om butikken er åpen.", "ru": "Интересно, открыт ли магазин." },
+        { "no": "Vet du om bussen går?", "ru": "Ты знаешь, ходит ли автобус?" }
+      ],
+      "choice": [
+        ["Jeg tror ___ det blir regn.", "Я думаю, что будет дождь.", "at", [["om", "«что» — at; om — «ли»"], ["hvis", "hvis — если"]]],
+        ["Vet du ___ hun kommer?", "Ты знаешь, придёт ли она?", "om", [["at", "«ли» — om"], ["hvis", "«ли» — om, не hvis"]]],
+        ["Han sier at han ___.", "Он говорит, что не придёт.", "ikke kommer", [["kommer ikke", "в придаточном ikke перед глаголом"], ["ikke komme", "нужен presens: ikke kommer"]]],
+        ["Jeg lurer på ___ butikken er åpen.", "Интересно, открыт ли магазин.", "om", [["at", "«ли» — om"], ["hva", "hva — что (вопрос)"]]],
+        ["Hun sier at ___ sliten.", "Она говорит, что устала.", "hun er", [["er hun", "в придаточном — прямой порядок"], ["hun være", "нужен presens: er"]]],
+        ["Jeg vet at du ___ fisk.", "Я знаю, что ты никогда не ешь рыбу.", "aldri spiser", [["spiser aldri", "в придаточном aldri перед глаголом"], ["aldri spise", "нужен presens"]]]
+      ],
+      "order": [
+        ["jeg|vet|at|hun|er|syk", "Jeg vet at hun er syk.", "Я знаю, что она больна."],
+        ["han|sier|at|han|ikke|kommer", "Han sier at han ikke kommer.", "Он говорит, что не придёт."],
+        ["jeg|lurer på|om|butikken|er|åpen", "Jeg lurer på om butikken er åpen.", "Интересно, открыт ли магазин."],
+        ["vet|du|om|bussen|går", "Vet du om bussen går?", "Ты знаешь, ходит ли автобус?"],
+        ["hun|tror|at|det|blir|fint", "Hun tror at det blir fint.", "Она думает, что будет хорошо."]
+      ],
+      "testChoice": [
+        ["Jeg håper ___ du kommer.", "Надеюсь, что ты придёшь.", "at", [["om", "«что» — at"], ["hvis", "hvis — если"]]],
+        ["Spør henne ___ hun vil ha kaffe.", "Спроси её, хочет ли она кофе.", "om", [["at", "«ли» — om"], ["hvis", "«ли» — om"]]],
+        ["Han sier at han ___ tid.", "Он говорит, что у него нет времени.", "ikke har", [["har ikke", "в придаточном ikke перед глаголом"], ["ikke ha", "нужен presens"]]],
+        ["Vet du om ___ åpent?", "Ты знаешь, открыто ли?", "det er", [["er det", "в придаточном — прямой порядок"], ["det være", "нужен presens"]]]
+      ],
+      "testOrder": [
+        ["jeg|tror|at|hun|bor|her", "Jeg tror at hun bor her.", "Я думаю, что она живёт здесь."],
+        ["vi|vet|ikke|om|han|kommer", "Vi vet ikke om han kommer.", "Мы не знаем, придёт ли он."]
+      ]
+    },
+    {
+      "id": "synes-tror", "titleRu": "Synes и tror",
+      "explanationRu": "Synes — мнение по своему опыту, вкус: Jeg synes filmen er bra (посмотрел, и мне понравилось).\nTro — предположение, когда точно не знаешь: Jeg tror det blir regn.\nTenke — думать как процесс: Jeg tenker på deg.\nПо-русски везде «думаю», поэтому их легко спутать.\nТипичная ошибка: «Jeg tror maten er god» после того, как попробовал. Правильно: Jeg synes maten er god.",
+      "examples": [
+        { "no": "Jeg synes Norge er et fint land.", "ru": "По-моему, Норвегия — красивая страна." },
+        { "no": "Jeg tror det blir sol i morgen.", "ru": "Думаю, завтра будет солнце." },
+        { "no": "Hva synes du om jobben?", "ru": "Что ты думаешь о работе?" },
+        { "no": "Jeg tenker på familien min.", "ru": "Я думаю о своей семье." }
+      ],
+      "choice": [
+        ["Jeg ___ maten er god.", "По-моему, еда вкусная (я попробовал).", "synes", [["tror", "мнение по опыту — synes"], ["tenker", "tenke — процесс мысли"]]],
+        ["Jeg ___ det blir regn i morgen.", "Думаю, завтра будет дождь.", "tror", [["synes", "предположение — tror"], ["tenker", "предположение — tror"]]],
+        ["Hva ___ du om filmen?", "Что ты думаешь о фильме?", "synes", [["tror", "мнение — synes"], ["tenker", "мнение — synes"]]],
+        ["Jeg ___ på deg hver dag.", "Я думаю о тебе каждый день.", "tenker", [["synes", "«думать о ком-то» — tenke på"], ["tror", "«думать о ком-то» — tenke på"]]],
+        ["Jeg ___ hun bor i Bergen, men jeg vet ikke.", "Думаю, она живёт в Бергене, но не уверен.", "tror", [["synes", "предположение — tror"], ["tenker", "предположение — tror"]]],
+        ["Jeg ___ det er kaldt her.", "По-моему, здесь холодно.", "synes", [["tror", "ощущение, мнение — synes"], ["tenker", "мнение — synes"]]]
+      ],
+      "order": [
+        ["jeg|synes|filmen|er|bra", "Jeg synes filmen er bra.", "По-моему, фильм хороший."],
+        ["jeg|tror|det|blir|sol", "Jeg tror det blir sol.", "Думаю, будет солнце."],
+        ["hva|synes|du|om jobben", "Hva synes du om jobben?", "Что ты думаешь о работе?"],
+        ["jeg|tenker|på|familien", "Jeg tenker på familien.", "Я думаю о семье."],
+        ["vi|tror|at|bussen|kommer|snart", "Vi tror at bussen kommer snart.", "Мы думаем, что автобус скоро придёт."]
+      ],
+      "testChoice": [
+        ["Jeg ___ kjolen er fin.", "Мне кажется, платье красивое.", "synes", [["tror", "мнение — synes"], ["tenker", "мнение — synes"]]],
+        ["Jeg ___ toget er forsinket.", "Думаю, поезд задерживается.", "tror", [["synes", "предположение — tror"], ["tenker", "предположение — tror"]]],
+        ["Hva ___ du om været?", "Как тебе погода?", "synes", [["tror", "мнение — synes"], ["tenker", "мнение — synes"]]],
+        ["Hun ___ på ferien.", "Она думает об отпуске.", "tenker", [["synes", "«думать о» — tenke på"], ["tror", "«думать о» — tenke på"]]]
+      ],
+      "testOrder": [
+        ["jeg|synes|det|er|vanskelig", "Jeg synes det er vanskelig.", "По-моему, это трудно."],
+        ["jeg|tror|hun|er|hjemme", "Jeg tror hun er hjemme.", "Думаю, она дома."]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "sj-lyden",
+      "explanationRu": "sj, skj, а также sk перед i, y, ø, øy звучат как мягкое «ш»: sju, skjorte, ski. Сочетание rs тоже звучит как «ш»: norsk.\nНе путай его с kj — мягким «хь»: skjønn (красивый) — kjønn (пол).",
+      "examples": ["sju", "ski", "skjorte", "sjø", "norsk", "sjokolade"],
+      "pairs": [{ "a": "skjønn", "b": "kjønn", "ttsOk": true }, { "a": "skjede", "b": "kjede", "ttsOk": true }]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "В skrubbsulten ударение на skrubb; в overskyet — на o; в kuldegrader d в kulde не слышно.",
+      "examples": ["skrubbsulten", "overskyet", "kuldegrader", "nordlys", "samboer", "egentlig"]
+    }
+  ]
+}

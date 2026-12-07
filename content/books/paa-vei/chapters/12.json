@@ -1,0 +1,78 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Тело и здоровье", "Питание", "Больничный", "Здоровье населения", "Как держать себя в форме", "Номера экстренных служб", "Семейный врач", "Профессии в здравоохранении"],
+  "summary": {
+    "aboutRu": "Глава о теле и здоровье: питание, больничный, как держать себя в форме, номера экстренных служб, семейный врач и профессии в здравоохранении.",
+    "canDoRu": ["описать, что болит", "поговорить с врачом и понять его вопросы", "рассказать, как ты держишь себя в форме", "вызвать помощь по телефону"],
+    "phrases": [
+      { "no": "Jeg har vondt i ryggen.", "ru": "У меня болит спина." },
+      { "no": "Det gjør vondt her.", "ru": "Болит вот здесь." },
+      { "no": "Jeg må bestille time hos fastlegen.", "ru": "Мне надо записаться к семейному врачу." },
+      { "no": "Ring 113 hvis det er akutt.", "ru": "Если срочно, звони 113." },
+      { "no": "Hun er sykmeldt i en uke.", "ru": "Она на больничном неделю." },
+      { "no": "God bedring!", "ru": "Выздоравливай!" }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "leddsetninger-med-spoerreord", "titleRu": "Придаточные с вопросительными словами",
+      "explanationRu": "Косвенный вопрос начинается с вопросительного слова: hva, hvem, hvor, når, hvorfor, hvordan, hvor mye.\nВ нём прямой порядок: вопросительное слово — подлежащее — глагол: Jeg vet ikke hvor hun bor (не «hvor bor hun»).\nikke, alltid, aldri стоят перед глаголом: Jeg lurer på hvorfor han ikke kommer.\nЕсли вопросительное слово само является подлежащим, добавляют som: Jeg vet ikke hvem som kommer.\nТипичная ошибка: оставлять порядок прямого вопроса — «Kan du si hvor er apoteket?».",
+      "examples": [
+        { "no": "Jeg vet ikke hvor apoteket er.", "ru": "Я не знаю, где аптека." },
+        { "no": "Kan du si hva klokka er?", "ru": "Можешь сказать, который час?" },
+        { "no": "Legen spør hvordan jeg har det.", "ru": "Врач спрашивает, как я себя чувствую." },
+        { "no": "Vet du hvem som kommer?", "ru": "Ты знаешь, кто придёт?" }
+      ],
+      "choice": [
+        ["Kan du si hvor ___?", "Можешь сказать, где аптека?", "apoteket er", [["er apoteket", "в придаточном — подлежащее перед глаголом"], ["apoteket", "нужен глагол: apoteket er"]]],
+        ["Jeg vet ikke ___ hun heter.", "Я не знаю, как её зовут.", "hva", [["hvem", "имя — hva hun heter"], ["hvordan", "как зовут — hva"]]],
+        ["Legen spør hvordan ___.", "Врач спрашивает, как я себя чувствую.", "jeg har det", [["har jeg det", "в придаточном — прямой порядок"], ["jeg det har", "глагол после подлежащего: jeg har det"]]],
+        ["Vet du hvem ___ kommer?", "Ты знаешь, кто придёт?", "som", [["at", "если вопросительное слово — подлежащее, нужно som"], ["om", "om — ли"]]],
+        ["Jeg lurer på hvorfor han ___.", "Мне интересно, почему он не приходит.", "ikke kommer", [["kommer ikke", "ikke перед глаголом в придаточном"], ["ikke komme", "нужен presens"]]],
+        ["Hun spør ___ timen koster.", "Она спрашивает, сколько стоит приём.", "hvor mye", [["hvor mange", "о цене — hvor mye"], ["hva mye", "сколько — hvor mye"]]]
+      ],
+      "order": [
+        ["jeg|vet|ikke|hvor|apoteket|er", "Jeg vet ikke hvor apoteket er.", "Я не знаю, где аптека."],
+        ["kan|du|si|hva|klokka|er", "Kan du si hva klokka er?", "Можешь сказать, который час?"],
+        ["legen|spør|hvordan|jeg|har det", "Legen spør hvordan jeg har det.", "Врач спрашивает, как я себя чувствую."],
+        ["vet|du|hvem|som|kommer", "Vet du hvem som kommer?", "Ты знаешь, кто придёт?"],
+        ["jeg|lurer på|hvorfor|hun|ikke|svarer", "Jeg lurer på hvorfor hun ikke svarer.", "Интересно, почему она не отвечает."]
+      ],
+      "testChoice": [
+        ["Vet du når ___?", "Ты знаешь, когда идёт автобус?", "bussen går", [["går bussen", "в придаточном — прямой порядок"], ["bussen", "нужен глагол"]]],
+        ["Jeg forstår ikke ___ du sier.", "Я не понимаю, что ты говоришь.", "hva", [["hvem", "что — hva"], ["hvor", "что — hva"]]],
+        ["Kan du si meg hvem ___ har nøkkelen?", "Скажи, у кого ключ?", "som", [["at", "вопросительное слово — подлежащее: hvem som"], ["om", "om — ли"]]],
+        ["Hun lurer på hvorfor legen ___.", "Ей интересно, почему врач не звонит.", "ikke ringer", [["ringer ikke", "в придаточном ikke перед глаголом"], ["ikke ringe", "нужен presens"]]]
+      ],
+      "testOrder": [
+        ["vet|du|hvor|legevakta|er", "Vet du hvor legevakta er?", "Ты знаешь, где неотложка?"],
+        ["jeg|lurer på|hva|det|koster", "Jeg lurer på hva det koster.", "Интересно, сколько это стоит."]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "k-l",
+      "explanationRu": "Сочетание kl произносится слитно, без вставного гласного: klokke, klær, klage. Не говори «келокке».\nСравни kl и gl: klo (коготь) — glo (пялиться).",
+      "examples": ["klokke", "klær", "klage", "klatre", "sykkel", "enkel"],
+      "pairs": [{ "a": "klo", "b": "glo", "ttsOk": true }, { "a": "kli", "b": "gli", "ttsOk": true }]
+    },
+    {
+      "id": "t-r",
+      "explanationRu": "tr — слитно, без вставного гласного: tre, trene, trøste. Норвежское r на востоке — короткий удар языка, на западе — горловое.",
+      "examples": ["tre", "trene", "trøste", "trapp", "tro", "streng"],
+      "pairs": [{ "a": "tro", "b": "dro", "ttsOk": true }]
+    },
+    {
+      "id": "n-d",
+      "explanationRu": "nd часто звучит как nn — d не слышно: land [lann], hånd [hånn], vind [vinn]. Внутри слова d иногда слышно: under.",
+      "examples": ["land", "hånd", "vind", "under", "sende", "finne"]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "В kvalm kv в начале слова; в legevakt ударение на le-; в fysioterapeut — на -peut.",
+      "examples": ["kvalm", "legevakt", "fysioterapeut", "sykmelding", "smertestillende", "taushetsplikt"]
+    }
+  ]
+}

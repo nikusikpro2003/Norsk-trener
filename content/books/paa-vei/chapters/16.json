@@ -1,0 +1,67 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Опыт на рынке труда", "Планы на будущее", "Участие в работе и обучении", "Заявление и резюме", "NAV", "Рабочее время, зарплата и налоги"],
+  "summary": {
+    "aboutRu": "Глава о работе: опыт на рынке труда, планы на будущее, участие в работе и обучении, заявление и резюме, служба NAV, рабочее время, зарплата и налоги.",
+    "canDoRu": ["написать короткое заявление о работе", "описать своё образование и опыт в резюме", "рассказать о планах после курсов", "понять информацию о зарплате и налогах"],
+    "phrases": [
+      { "no": "Jeg søker stillingen som renholder.", "ru": "Я подаю на должность уборщика." },
+      { "no": "Jeg har relevant erfaring.", "ru": "У меня есть подходящий опыт." },
+      { "no": "Jeg måtte begynne på nytt i Norge.", "ru": "В Норвегии мне пришлось начинать заново." },
+      { "no": "Jeg ser lyst på framtida.", "ru": "Я с оптимизмом смотрю в будущее." },
+      { "no": "Hvor mye skatt betaler jeg?", "ru": "Сколько налогов я плачу?" },
+      { "no": "Lykke til med søknaden!", "ru": "Удачи с заявлением!" }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "modalverb-i-preteritum", "titleRu": "Модальные глаголы в прошедшем времени",
+      "explanationRu": "Прошедшее время модальных глаголов: kan → kunne, vil → ville, må → måtte, skal → skulle, bør → burde.\nПосле них, как и в presens, — инфинитив без å: Jeg måtte jobbe i går.\nKunne, ville, skulle, burde используют и для вежливости или совета: Kunne du hjelpe meg? Du burde søke på jobben.\nТипичная ошибка: «Jeg måtte å jobbe» или «Jeg kunne ikke kom» — после модального только инфинитив без å.",
+      "examples": [
+        { "no": "Jeg måtte jobbe i går.", "ru": "Вчера мне пришлось работать." },
+        { "no": "Hun kunne ikke komme.", "ru": "Она не смогла прийти." },
+        { "no": "Vi skulle reise, men flyet ble innstilt.", "ru": "Мы собирались лететь, но рейс отменили." },
+        { "no": "Kunne du hjelpe meg?", "ru": "Не могли бы вы мне помочь?" }
+      ],
+      "choice": [
+        ["I går ___ jeg jobbe overtid.", "Вчера мне пришлось работать сверхурочно.", "måtte", [["må", "i går — прошедшее: måtte"], ["måtte å", "после måtte — без å"]]],
+        ["Hun ___ ikke komme på møtet.", "Она не смогла прийти на собрание.", "kunne", [["kan", "прошедшее — kunne"], ["kunnet", "без har — kunne"]]],
+        ["Vi ___ reise i går, men flyet ble innstilt.", "Мы собирались улететь вчера, но рейс отменили.", "skulle", [["skal", "прошедшее — skulle"], ["skullet", "без har — skulle"]]],
+        ["___ du hjelpe meg med søknaden?", "Не могли бы вы помочь мне с заявлением?", "Kunne", [["Kan å", "после модального — без å"], ["Kunnet", "вежливая форма — Kunne"]]],
+        ["Jeg måtte ___ søknaden før fredag.", "Мне надо было сдать заявление до пятницы.", "levere", [["leverte", "после måtte — инфинитив"], ["å levere", "после måtte — без å"]]],
+        ["Du ___ søke på den jobben.", "Тебе стоило бы подать на эту работу.", "burde", [["bør å", "без å"], ["burdet", "без har — burde"]]]
+      ],
+      "order": [
+        ["jeg|måtte|jobbe|i går", "Jeg måtte jobbe i går. / I går måtte jeg jobbe.", "Вчера мне пришлось работать."],
+        ["hun|kunne|ikke|komme", "Hun kunne ikke komme.", "Она не смогла прийти."],
+        ["kunne|du|hjelpe|meg", "Kunne du hjelpe meg?", "Не мог бы ты мне помочь?"],
+        ["vi|skulle|reise|i går", "Vi skulle reise i går. / I går skulle vi reise.", "Мы собирались уехать вчера."],
+        ["du|burde|søke|på jobben", "Du burde søke på jobben.", "Тебе стоило бы подать на эту работу."]
+      ],
+      "testChoice": [
+        ["Jeg ___ ikke sove i natt.", "Я не мог спать этой ночью.", "kunne", [["kan", "прошедшее — kunne"], ["kunnet", "без har — kunne"]]],
+        ["Han ___ bli lege da han var liten.", "В детстве он хотел стать врачом.", "ville", [["vil", "прошедшее — ville"], ["villet", "без har — ville"]]],
+        ["Vi måtte ___ tidlig.", "Нам пришлось встать рано.", "stå opp", [["sto opp", "после måtte — инфинитив"], ["å stå opp", "без å"]]],
+        ["___ jeg få et glass vann?", "Можно мне стакан воды?", "Kunne", [["Kan å", "без å"], ["Kunnet", "вежливая форма — Kunne"]]]
+      ],
+      "testOrder": [
+        ["hun|ville|bli|sykepleier", "Hun ville bli sykepleier.", "Она хотела стать медсестрой."],
+        ["vi|måtte|vente|lenge", "Vi måtte vente lenge.", "Нам пришлось долго ждать."]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "vokaler",
+      "explanationRu": "В норвежском девять гласных: a, e, i, o, u, y, æ, ø, å. Каждая бывает долгой (перед одной согласной) и краткой (перед двумя).\nДлина меняет смысл: vin (вино) — vinn (выиграй), mat (еда) — matt (матовый, усталый).",
+      "examples": ["tak", "takk", "vin", "vinn", "sol", "sønn"],
+      "pairs": [{ "a": "vin", "b": "vinn", "ttsOk": true }, { "a": "mat", "b": "matt", "ttsOk": true }]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "В vikariat ударение на -at; в autorisasjon — на -sjon; в oversiktlig t почти не слышно.",
+      "examples": ["vikariat", "autorisasjon", "oversiktlig", "regnskap", "opplysning", "norskprøven"]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>steps:build</title></head>
+<body>
+<!-- Генератор этапов (SPEC-8 §2.4). Запускается из build-steps.ps1 (Edge без окна, --dump-dom),
+     можно открыть и вручную: результат — в блоке ниже, его содержимое = content/steps.js. -->
+<script src="../content.js"></script>
+<script src="../content2.js"></script>
+<script src="../content3.js"></script>
+<script src="../content4.js"></script>
+<script src="../content5.js"></script>
+<script src="../content6.js"></script>
+<script src="../content7.js"></script>
+<script src="../content8.js"></script>
+<script src="../content-book.js"></script>
+<script src="../content9.js"></script>
+<script src="../content10.js"></script>
+<script src="../content11.js"></script>
+<script src="../content12.js"></script>
+<script src="../content13.js"></script>
+<script src="../content/personal/decks.js"></script>
+<script src="../logic.js"></script>
+<script src="../content/steps.js"></script>
+<pre id="out"></pre>
+<script>
+(function () {
+  var L = window.NTLogic, C = L.expandContent(window.NT_CONTENT, window.NT_CONTENT2, window.NT_CONTENT3);
+  var steps = L.buildAllSteps(C, window.NT_STEPS || {}, window.NT_PERSONAL_DECKS || []);
+  var keys = Object.keys(steps).sort(), lines = keys.map(function (k) { return "  " + JSON.stringify(k) + ": " + JSON.stringify(steps[k]); });
+  var js = "/* Этапы по 10 элементов (SPEC-8 §2.4). Сгенерировано build-steps.ps1 (tools/steps-build.html) — не править вручную.\n" +
+    " * Состав существующих этапов фиксирован: новые элементы базы попадают только в хвост. */\n" +
+    "window.NT_STEPS = {\n" + lines.join(",\n") + "\n};\n";
+  document.getElementById("out").textContent = "@@STEPS@@" + js + "@@END@@";
+})();
+</script>
+</body></html>

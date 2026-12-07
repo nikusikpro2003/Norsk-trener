@@ -1,0 +1,174 @@
+{
+  "ready": true,
+  "auto": true,
+  "note": "Слова и выражения главы берутся из lexicon.json (связь с общей базой), пул теста дополняется автоматически. Грамматика: choice — [пример с ___, перевод, верный, [[неверный, почему]…], пояснение?]; order — [токены через |, допустимые ответы через / , перевод, пояснение?]. Всё написано заново, тексты книги не используются.",
+  "themesRu": ["Здороваться", "Представляться", "Страны и языки", "Части света"],
+  "summary": {
+    "aboutRu": "Первая глава — о знакомстве. Как поздороваться, назвать себя, сказать, откуда ты и на каких языках говоришь. Здесь же — названия стран, языков и частей света.",
+    "canDoRu": ["поздороваться и представиться", "спросить и сказать, откуда человек", "сказать, на каких языках ты говоришь", "переспросить и попросить назвать слово по буквам"],
+    "phrases": [
+      { "no": "Hei! Jeg heter Olga.", "ru": "Привет! Меня зовут Ольга." },
+      { "no": "Jeg kommer fra Ukraina.", "ru": "Я из Украины." },
+      { "no": "Jeg snakker russisk og litt norsk.", "ru": "Я говорю по-русски и немного по-норвежски." },
+      { "no": "Hvor bor du?", "ru": "Где ты живёшь?" },
+      { "no": "Jeg forstår ikke.", "ru": "Я не понимаю." },
+      { "no": "Hyggelig å treffe deg!", "ru": "Приятно познакомиться!" },
+      { "no": "Ha det bra!", "ru": "Всего хорошего!" }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "pronomen", "titleRu": "Личные местоимения",
+      "explanationRu": "Личные местоимения в роли подлежащего: jeg (я), du (ты), han (он), hun (она), den / det (он, она, оно — о предметах), vi (мы), dere (вы), de (они).\nВежливого «Вы» в обычной речи нет: незнакомому взрослому тоже говорят du.\nО предметах: den — для слов общего рода (en bil → den), det — для среднего (et hus → det). В русском «он/она» зависит от слова, в норвежском — от рода по-норвежски.\nТипичная ошибка: путать de (они) и dere (вы). De bor i Oslo — они живут в Осло; Dere bor i Oslo — вы живёте в Осло.",
+      "examples": [
+        { "no": "Jeg heter Ali.", "ru": "Меня зовут Али." },
+        { "no": "Hun kommer fra Polen.", "ru": "Она из Польши." },
+        { "no": "Vi snakker norsk.", "ru": "Мы говорим по-норвежски." },
+        { "no": "Bilen er ny. Den er rød.", "ru": "Машина новая. Она красная." }
+      ],
+      "choice": [
+        ["Anna kommer fra Polen. ___ snakker polsk.", "Анна из Польши. Она говорит по-польски.", "Hun", [["Han", "han — он; про женщину — hun"], ["Den", "den — о предметах, не о людях"]]],
+        ["Ali og jeg bor i Oslo. ___ bor i Oslo.", "Али и я живём в Осло.", "Vi", [["De", "de — они; «Али и я» — vi"], ["Dere", "dere — вы"]]],
+        ["Du og Per, hvor kommer ___ fra?", "Ты и Пер, откуда вы?", "dere", [["de", "de — они; к собеседникам — dere"], ["du", "к нескольким людям — dere"]]],
+        ["Jeg har en bil. ___ er ny.", "У меня есть машина. Она новая.", "Den", [["Hun", "hun — только о женщине; о слове общего рода — den"], ["Det", "bil — общего рода (en bil), поэтому den"]]],
+        ["Vi har et hus. ___ er stort.", "У нас есть дом. Он большой.", "Det", [["Den", "hus — среднего рода (et hus), поэтому det"], ["Han", "han — только о мужчине"]]],
+        ["Maria og Ola kommer fra Norge. ___ snakker norsk.", "Мария и Ола из Норвегии. Они говорят по-норвежски.", "De", [["Dere", "dere — вы; о других людях — de"], ["Vi", "vi — мы"]]]
+      ],
+      "order": [
+        ["hun|heter|Maria", "Hun heter Maria.", "Её зовут Мария."],
+        ["vi|bor|i Bergen", "Vi bor i Bergen. / I Bergen bor vi.", "Мы живём в Бергене."],
+        ["hvor|bor|dere", "Hvor bor dere?", "Где вы живёте?"],
+        ["de|snakker|engelsk", "De snakker engelsk. / Engelsk snakker de.", "Они говорят по-английски."],
+        ["han|kommer|fra Chile", "Han kommer fra Chile. / Fra Chile kommer han.", "Он из Чили."]
+      ],
+      "testChoice": [
+        ["Per er lærer. ___ bor i Tromsø.", "Пер учитель. Он живёт в Тромсё.", "Han", [["Hun", "Пер — мужчина: han"], ["Det", "det — о предметах среднего рода"]]],
+        ["Jeg og Sara snakker norsk. ___ er på kurs.", "Я и Сара говорим по-норвежски. Мы на курсах.", "Vi", [["De", "«я и Сара» — vi"], ["Dere", "dere — вы"]]],
+        ["Hvor er boka? ___ er på bordet.", "Где книга? Она на столе.", "Den", [["Hun", "о предмете — den, не hun"], ["Det", "bok — общего рода, поэтому den"]]],
+        ["Hei, Ola og Kari! Snakker ___ engelsk?", "Привет, Ола и Кари! Вы говорите по-английски?", "dere", [["de", "обращаемся к ним — dere"], ["vi", "vi — мы"]]]
+      ],
+      "testOrder": [
+        ["vi|kommer|fra Syria", "Vi kommer fra Syria. / Fra Syria kommer vi.", "Мы из Сирии."],
+        ["de|bor|i Norge", "De bor i Norge. / I Norge bor de.", "Они живут в Норвегии."]
+      ]
+    },
+    {
+      "id": "verb-i-presens", "titleRu": "Глагол в настоящем времени",
+      "explanationRu": "В presens глагол получает -r: å snakke → snakker, å bo → bor.\nФорма одна для всех лиц: jeg snakker, du snakker, vi snakker, de snakker. Спряжение по лицам, как в русском, учить не нужно.\nPresens — это и «сейчас», и «обычно», и ближайшее будущее: Jeg jobber nå / Jeg jobber hver dag / Jeg jobber i morgen.\nНесколько неправильных глаголов: å være → er, å gjøre → gjør, å si → sier, å vite → vet.\nТипичная ошибка: оставить инфинитив — «Jeg snakke norsk» вместо Jeg snakker norsk.",
+      "examples": [
+        { "no": "Jeg snakker russisk.", "ru": "Я говорю по-русски." },
+        { "no": "Han bor i Oslo.", "ru": "Он живёт в Осло." },
+        { "no": "Vi er fra Ukraina.", "ru": "Мы из Украины." },
+        { "no": "De forstår norsk.", "ru": "Они понимают по-норвежски." }
+      ],
+      "choice": [
+        ["Jeg ___ i Trondheim.", "Я живу в Тронхейме.", "bor", [["bo", "нужен presens: bor"], ["boer", "bo → bor, без -e-"]]],
+        ["Hun ___ norsk og engelsk.", "Она говорит по-норвежски и по-английски.", "snakker", [["snakke", "в presens: snakker"], ["snakkes", "snakkes — другая форма; нужно snakker"]]],
+        ["Vi ___ fra Iran.", "Мы из Ирана.", "er", [["være", "в presens: er"], ["erer", "være → er (неправильный глагол)"]]],
+        ["Hva ___ du?", "Как тебя зовут?", "heter", [["hete", "в presens: heter"], ["heten", "такой формы нет"]]],
+        ["De ___ ikke svensk.", "Они не понимают по-шведски.", "forstår", [["forstå", "в presens: forstår"], ["forstårer", "forstå → forstår"]]],
+        ["Du ___ fint.", "Ты красиво пишешь.", "skriver", [["skrive", "в presens: skriver"], ["skriv", "skriv — повелительное наклонение"]]]
+      ],
+      "order": [
+        ["jeg|snakker|litt norsk", "Jeg snakker litt norsk.", "Я немного говорю по-норвежски."],
+        ["han|bor|i Stavanger", "Han bor i Stavanger. / I Stavanger bor han.", "Он живёт в Ставангере."],
+        ["vi|forstår|ikke", "Vi forstår ikke.", "Мы не понимаем."],
+        ["hun|skriver|en e-post", "Hun skriver en e-post.", "Она пишет письмо."],
+        ["dere|er|fra Polen", "Dere er fra Polen. / Fra Polen er dere.", "Вы из Польши."]
+      ],
+      "testChoice": [
+        ["Barna ___ engelsk.", "Дети говорят по-английски.", "snakker", [["snakke", "presens: snakker"], ["snakkes", "нужно snakker"]]],
+        ["Jeg ___ ikke.", "Я не понимаю.", "forstår", [["forstå", "presens: forstår"], ["forstås", "нужно forstår"]]],
+        ["Hun ___ i Bergen.", "Она живёт в Бергене.", "bor", [["bo", "presens: bor"], ["boer", "bo → bor"]]],
+        ["Hva ___ det?", "Что это значит?", "betyr", [["bety", "presens: betyr"], ["betyder", "bety → betyr"]]]
+      ],
+      "testOrder": [
+        ["hun|heter|Sara", "Hun heter Sara.", "Её зовут Сара."],
+        ["vi|bor|i Oslo", "Vi bor i Oslo. / I Oslo bor vi.", "Мы живём в Осло."]
+      ]
+    },
+    {
+      "id": "setning", "titleRu": "Порядок слов в предложении",
+      "explanationRu": "Обычный порядок: подлежащее — глагол — остальное: Jeg bor i Oslo.\nГлагол всегда стоит на втором месте (правило V2). Если предложение начинается не с подлежащего, подлежащее переходит за глагол: I dag jobber jeg.\nОтрицание ikke стоит сразу после глагола: Jeg snakker ikke svensk.\nВ русском порядок слов свободный, в норвежском — нет: «Сегодня я работаю» — I dag jobber jeg, а не «I dag jeg jobber».\nТипичная ошибка: ставить ikke перед глаголом, как «не» в русском.",
+      "examples": [
+        { "no": "Jeg bor i Bergen.", "ru": "Я живу в Бергене." },
+        { "no": "I dag snakker vi norsk.", "ru": "Сегодня мы говорим по-норвежски." },
+        { "no": "Hun forstår ikke engelsk.", "ru": "Она не понимает по-английски." },
+        { "no": "Nå bor de i Oslo.", "ru": "Сейчас они живут в Осло." }
+      ],
+      "choice": [
+        ["I dag ___ norsk.", "Сегодня мы говорим по-норвежски.", "snakker vi", [["vi snakker", "Глагол на втором месте: I dag snakker vi."], ["vi snakke", "Нужен presens и V2: snakker vi."]]],
+        ["Jeg ___ svensk.", "Я не говорю по-шведски.", "snakker ikke", [["ikke snakker", "ikke — после глагола: snakker ikke."], ["ikke snakke", "ikke — после глагола, и нужен presens."]]],
+        ["Nå ___ i Bergen.", "Сейчас она живёт в Бергене.", "bor hun", [["hun bor", "После Nå — глагол на втором месте: Nå bor hun."], ["bo hun", "Нужен presens: bor."]]],
+        ["Han ___ engelsk.", "Он не понимает по-английски.", "forstår ikke", [["ikke forstår", "ikke стоит после глагола."], ["forstå ikke", "Нужен presens: forstår."]]],
+        ["I Norge ___ to offisielle språk.", "В Норвегии у нас два официальных языка.", "har vi", [["vi har", "V2: I Norge har vi …"], ["vi ha", "V2 и presens: har vi."]]],
+        ["Om kvelden ___ norsk.", "По вечерам я учу норвежский.", "lærer jeg", [["jeg lærer", "V2: после «Om kvelden» — глагол, потом подлежащее."], ["jeg lære", "V2 и presens: lærer jeg."]]]
+      ],
+      "order": [
+        ["i dag|snakker|vi|norsk", "I dag snakker vi norsk. / Vi snakker norsk i dag. / Norsk snakker vi i dag.", "Сегодня мы говорим по-норвежски."],
+        ["jeg|forstår|ikke|svensk", "Jeg forstår ikke svensk. / Svensk forstår jeg ikke.", "Я не понимаю по-шведски."],
+        ["nå|bor|hun|i Tromsø", "Nå bor hun i Tromsø. / Hun bor i Tromsø nå. / I Tromsø bor hun nå.", "Сейчас она живёт в Тромсё."],
+        ["han|snakker|ikke|engelsk", "Han snakker ikke engelsk. / Engelsk snakker han ikke.", "Он не говорит по-английски."],
+        ["om kvelden|skriver|jeg|e-poster", "Om kvelden skriver jeg e-poster. / Jeg skriver e-poster om kvelden.", "По вечерам я пишу письма."]
+      ],
+      "testChoice": [
+        ["I Oslo ___ mange språk.", "В Осло люди говорят на многих языках.", "snakker folk", [["folk snakker", "V2: I Oslo snakker folk …"], ["snakke folk", "Нужен presens."]]],
+        ["Vi ___ i Bergen.", "Мы не живём в Бергене.", "bor ikke", [["ikke bor", "ikke — после глагола."], ["bo ikke", "Нужен presens: bor."]]],
+        ["Nå ___ jeg norsk.", "Теперь я понимаю по-норвежски.", "forstår", [["forstå", "Нужен presens: forstår."], ["ikke forstår", "ikke не может стоять перед глаголом."]]],
+        ["Hver dag ___ nye ord.", "Каждый день она учит новые слова.", "lærer hun", [["hun lærer", "V2: Hver dag lærer hun …"], ["hun lære", "V2 и presens."]]]
+      ],
+      "testOrder": [
+        ["i dag|skriver|vi|på norsk", "I dag skriver vi på norsk. / Vi skriver på norsk i dag.", "Сегодня мы пишем по-норвежски."],
+        ["hun|forstår|ikke|ordet", "Hun forstår ikke ordet.", "Она не понимает слово."]
+      ]
+    },
+    {
+      "id": "spoersmaal-og-svar", "titleRu": "Вопросы и ответы",
+      "explanationRu": "Вопрос с вопросительным словом: вопросительное слово — глагол — подлежащее: Hvor bor du? Hva heter du?\nВопросительные слова: hva (что), hvem (кто), hvor (где, куда), hvordan (как), når (когда), hvorfor (почему), hvor mange (сколько).\nВопрос без вопросительного слова начинается с глагола: Snakker du norsk? Bor du i Oslo?\nКороткие ответы: Ja. / Nei. На вопрос с ikke утвердительно отвечают jo: Snakker du ikke norsk? – Jo!\nТипичная ошибка: «Hvor du bor?» — глагол должен стоять сразу после вопросительного слова.",
+      "examples": [
+        { "no": "Hva heter du? – Jeg heter Olga.", "ru": "Как тебя зовут? — Меня зовут Ольга." },
+        { "no": "Hvor kommer du fra? – Fra Litauen.", "ru": "Откуда ты? — Из Литвы." },
+        { "no": "Snakker du engelsk? – Ja, litt.", "ru": "Ты говоришь по-английски? — Да, немного." },
+        { "no": "Forstår du ikke? – Jo, jeg forstår.", "ru": "Ты не понимаешь? — Понимаю." }
+      ],
+      "choice": [
+        ["___ heter du?", "Как тебя зовут?", "Hva", [["Hvem", "hvem — кто; имя спрашивают с hva"], ["Hvordan", "hvordan — как, каким образом"]]],
+        ["___ bor du? – I Drammen.", "Где ты живёшь? — В Драммене.", "Hvor", [["Hva", "hva — что"], ["Når", "når — когда"]]],
+        ["___ du norsk? – Ja, litt.", "Ты говоришь по-норвежски? — Да, немного.", "Snakker", [["Snakke", "Нужен presens: Snakker du …?"], ["Du snakker", "Вопрос без вопросительного слова начинается с глагола."]]],
+        ["Hvor ___ fra?", "Откуда ты?", "kommer du", [["du kommer", "После вопросительного слова — сначала глагол."], ["du kommer ikke", "После вопросительного слова — сначала глагол, и ikke здесь лишнее."]]],
+        ["Snakker du ikke engelsk? – ___, litt.", "Ты не говоришь по-английски? — Говорю, немного.", "Jo", [["Ja", "На вопрос с ikke утвердительно отвечают jo."], ["Nei", "nei значило бы «нет, не говорю» — не сочетается с litt."]]],
+        ["___ språk snakker du?", "Какие языки ты знаешь?", "Hvilke", [["Hvem", "hvem — кто"], ["Hvordan", "hvordan — как"]]]
+      ],
+      "order": [
+        ["hvor|bor|du", "Hvor bor du?", "Где ты живёшь?"],
+        ["hva|betyr|det", "Hva betyr det?", "Что это значит?"],
+        ["snakker|du|engelsk", "Snakker du engelsk?", "Ты говоришь по-английски?"],
+        ["hvordan|staver|du|det", "Hvordan staver du det?", "Как это пишется?"],
+        ["forstår|du|norsk", "Forstår du norsk?", "Ты понимаешь по-норвежски?"]
+      ],
+      "testChoice": [
+        ["___ kommer fra Spania?", "Кто из Испании?", "Hvem", [["Hva", "hva — что; о человеке — hvem"], ["Hvor", "hvor — где"]]],
+        ["___ du i Oslo? – Nei, i Bergen.", "Ты живёшь в Осло? — Нет, в Бергене.", "Bor", [["Du bor", "Вопрос начинается с глагола: Bor du …?"], ["Bo", "Нужен presens: Bor."]]],
+        ["Hva ___ du?", "Как тебя зовут?", "heter", [["du heter", "После hva — глагол, потом подлежащее."], ["hete", "Нужен presens."]]],
+        ["Forstår du ikke? – ___, jeg forstår.", "Ты не понимаешь? — Понимаю.", "Jo", [["Ja", "После вопроса с ikke — jo."], ["Nei", "nei значило бы «не понимаю»."]]]
+      ],
+      "testOrder": [
+        ["hvor|kommer|dere|fra", "Hvor kommer dere fra?", "Откуда вы?"],
+        ["bor|du|i Norge", "Bor du i Norge?", "Ты живёшь в Норвегии?"]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "a-lyd",
+      "explanationRu": "Норвежское a бывает долгим и кратким. Долгое — перед одной согласной (tak, mat), краткое — перед двумя (takk, matt).\nДолгое a глубже и длиннее русского «а».\nДлина гласной меняет смысл: tak — крыша, takk — спасибо.",
+      "examples": ["tak", "takk", "mat", "matt", "dag", "land", "glass"],
+      "pairs": [{ "a": "tak", "b": "takk", "ttsOk": true }, { "a": "mat", "b": "matt", "ttsOk": true }, { "a": "hat", "b": "hatt", "ttsOk": true }]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "Трудные слова главы: в hyggelig конечное g не произносится; в forstår ударение на второй слог; å в språk звучит близко к русскому «о».",
+      "examples": ["hyggelig", "forstår", "språk", "verdensdel", "offisiell", "stave"]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "ready": true,
+  "auto": true,
+  "themesRu": ["Опыт работы", "Работа раньше и сейчас", "Разговоры на работе", "Разные жизненные ситуации", "Волонтёрская работа", "Au pair", "Воссоединение семьи", "Библиотека", "Рабочее время"],
+  "summary": {
+    "aboutRu": "Глава о работе и жизни раньше и сейчас: опыт работы, разговоры на перерыве, разные жизненные ситуации, волонтёрство, библиотека и рабочее время.",
+    "canDoRu": ["рассказать о своём опыте работы", "рассказать, что ты делал раньше и что делаешь сейчас", "объяснить причину и цель (fordi, for å)", "поддержать разговор на перерыве"],
+    "phrases": [
+      { "no": "Hvor jobbet du før?", "ru": "Где ты работал раньше?" },
+      { "no": "Jeg jobbet som kokk i fem år.", "ru": "Я пять лет работал поваром." },
+      { "no": "Jeg flyttet hit for tre år siden.", "ru": "Я переехал сюда три года назад." },
+      { "no": "Hva gjorde du i helga?", "ru": "Что ты делал на выходных?" },
+      { "no": "Stakkars deg!", "ru": "Бедняжка!" },
+      { "no": "Nå jobber jeg deltid.", "ru": "Сейчас я работаю на неполную ставку." }
+    ]
+  },
+  "grammar": [
+    {
+      "id": "preteritum", "titleRu": "Прошедшее время (preteritum)",
+      "explanationRu": "Preteritum — прошедшее время для законченного действия, часто со словами i går, i fjor, for to år siden.\nСлабые глаголы: -et/-a (snakket/snakka), -te (spiste), -de (prøvde), -dde (bodde).\nСильные и неправильные меняют гласный, их учат: gå – gikk, komme – kom, se – så, ta – tok, være – var, ha – hadde, få – fikk.\nФорма одна для всех лиц: jeg gikk, de gikk.\nТипичная ошибка: presens вместо прошедшего — «I går jeg går» вместо I går gikk jeg (и не забыть V2).",
+      "examples": [
+        { "no": "I går spiste vi pizza.", "ru": "Вчера мы ели пиццу." },
+        { "no": "I fjor flyttet hun til Norge.", "ru": "В прошлом году она переехала в Норвегию." },
+        { "no": "Vi bodde i Bergen før.", "ru": "Раньше мы жили в Бергене." },
+        { "no": "For to år siden begynte jeg på kurs.", "ru": "Два года назад я начал ходить на курсы." }
+      ],
+      "choice": [
+        ["I går ___ jeg på kino.", "Вчера я ходил в кино.", "gikk", [["går", "i går — прошедшее: gikk"], ["gått", "без har — gikk"]]],
+        ["I fjor ___ vi til Norge.", "В прошлом году мы переехали в Норвегию.", "flyttet", [["flytter", "i fjor — прошедшее"], ["flyttede", "форма — flyttet/flytta"]]],
+        ["Hun ___ i Oslo før.", "Раньше она жила в Осло.", "bodde", [["bor", "før — прошедшее: bodde"], ["boet", "bo → bodde"]]],
+        ["I går ___ vi pizza.", "Вчера мы ели пиццу.", "spiste", [["spiser", "прошедшее: spiste"], ["spisde", "spise → spiste"]]],
+        ["Han ___ syk i går.", "Вчера он болел.", "var", [["er", "i går — var"], ["vært", "без har — var"]]],
+        ["For to år siden ___ jeg jobb her.", "Два года назад я получил работу здесь.", "fikk", [["får", "прошедшее: fikk"], ["fått", "без har — fikk"]]]
+      ],
+      "order": [
+        ["i går|spiste|vi|fisk", "I går spiste vi fisk. / Vi spiste fisk i går.", "Вчера мы ели рыбу."],
+        ["hun|flyttet|til Norge|i fjor", "Hun flyttet til Norge i fjor. / I fjor flyttet hun til Norge.", "Она переехала в Норвегию в прошлом году."],
+        ["vi|bodde|i Bergen|før", "Vi bodde i Bergen før. / Før bodde vi i Bergen.", "Раньше мы жили в Бергене."],
+        ["han|kom|hjem|sent", "Han kom hjem sent.", "Он пришёл домой поздно."],
+        ["for to år siden|begynte|jeg|på kurs", "For to år siden begynte jeg på kurs. / Jeg begynte på kurs for to år siden.", "Два года назад я начал ходить на курсы."]
+      ],
+      "testChoice": [
+        ["I går ___ hun på jobb.", "Вчера она была на работе.", "var", [["er", "прошедшее — var"], ["vært", "без har — var"]]],
+        ["Vi ___ en tur i helga.", "На выходных мы ходили гулять.", "gikk", [["går", "прошедшее — gikk"], ["gådde", "gå → gikk"]]],
+        ["Han ___ meg i går.", "Он позвонил мне вчера.", "ringte", [["ringer", "прошедшее — ringte"], ["ringde", "ringe → ringte"]]],
+        ["Jeg ___ ikke spørsmålet.", "Я не понял вопрос.", "forsto", [["forstår", "прошедшее — forsto"], ["forstådde", "forstå → forsto"]]]
+      ],
+      "testOrder": [
+        ["i fjor|kjøpte|vi|bil", "I fjor kjøpte vi bil. / Vi kjøpte bil i fjor.", "В прошлом году мы купили машину."],
+        ["hun|skrev|en lang e-post", "Hun skrev en lang e-post.", "Она написала длинное письмо."]
+      ]
+    },
+    {
+      "id": "for-aa-fordi", "titleRu": "For å и fordi",
+      "explanationRu": "For å + инфинитив — цель («чтобы»): Jeg lærer norsk for å få jobb.\nFordi + целое предложение — причина («потому что»): Jeg lærer norsk fordi jeg bor i Norge.\nПосле fordi порядок как в придаточном: подлежащее — (ikke) — глагол: fordi jeg ikke har tid.\nТипичная ошибка: «for å jeg får jobb» — после for å только инфинитив; «fordi å få» — после fordi нужно целое предложение.",
+      "examples": [
+        { "no": "Jeg lærer norsk for å få jobb.", "ru": "Я учу норвежский, чтобы получить работу." },
+        { "no": "Jeg lærer norsk fordi jeg bor i Norge.", "ru": "Я учу норвежский, потому что живу в Норвегии." },
+        { "no": "Hun trener for å holde seg i form.", "ru": "Она тренируется, чтобы быть в форме." },
+        { "no": "Vi ble hjemme fordi det regnet.", "ru": "Мы остались дома, потому что шёл дождь." }
+      ],
+      "choice": [
+        ["Jeg lærer norsk ___ få jobb.", "Я учу норвежский, чтобы получить работу.", "for å", [["fordi", "цель + инфинитив — for å"], ["for", "нужно for å"]]],
+        ["Vi ble hjemme ___ det regnet.", "Мы остались дома, потому что шёл дождь.", "fordi", [["for å", "причина с предложением — fordi"], ["å", "нужно fordi"]]],
+        ["Hun trener ___ bli sterk.", "Она тренируется, чтобы стать сильной.", "for å", [["fordi", "дальше инфинитив — for å"], ["til å", "цель — for å"]]],
+        ["Han kom for sent fordi ___.", "Он опоздал, потому что автобус задержался.", "bussen var forsinket", [["var bussen forsinket", "после fordi — прямой порядок"], ["å bussen var forsinket", "после fordi — предложение без å"]]],
+        ["Jeg sparer penger ___ kjøpe bil.", "Я коплю деньги, чтобы купить машину.", "for å", [["fordi", "+ инфинитив — for å"], ["for", "нужно for å"]]],
+        ["Hun er sliten fordi ___ i natt.", "Она устала, потому что не спала ночью.", "hun ikke sov", [["hun sov ikke", "в придаточном ikke перед глаголом"], ["ikke hun sov", "подлежащее сразу после fordi"]]]
+      ],
+      "order": [
+        ["jeg|lærer|norsk|for å|få jobb", "Jeg lærer norsk for å få jobb.", "Я учу норвежский, чтобы получить работу."],
+        ["vi|ble|hjemme|fordi|det|regnet", "Vi ble hjemme fordi det regnet. / Fordi det regnet, ble vi hjemme.", "Мы остались дома, потому что шёл дождь."],
+        ["hun|trener|for å|holde seg|i form", "Hun trener for å holde seg i form.", "Она тренируется, чтобы быть в форме."],
+        ["han|kom|for sent|fordi|bussen|var|forsinket", "Han kom for sent fordi bussen var forsinket. / Fordi bussen var forsinket, kom han for sent.", "Он опоздал, потому что автобус задержался."],
+        ["jeg|sparer|for å|reise", "Jeg sparer for å reise.", "Я коплю, чтобы путешествовать."]
+      ],
+      "testChoice": [
+        ["Hun søker jobb ___ tjene penger.", "Она ищет работу, чтобы зарабатывать.", "for å", [["fordi", "+ инфинитив — for å"], ["for", "нужно for å"]]],
+        ["Jeg er sulten ___ jeg ikke spiste frokost.", "Я голоден, потому что не завтракал.", "fordi", [["for å", "причина с предложением — fordi"], ["så", "så — поэтому; здесь причина"]]],
+        ["Vi flyttet ___ bo nær jobben.", "Мы переехали, чтобы жить рядом с работой.", "for å", [["fordi", "+ инфинитив — for å"], ["til", "нужно for å"]]],
+        ["Han var hjemme fordi ___.", "Он был дома, потому что болел.", "han var syk", [["var han syk", "после fordi — прямой порядок"], ["å være syk", "после fordi — предложение"]]]
+      ],
+      "testOrder": [
+        ["vi|tar|bussen|for å|spare|penger", "Vi tar bussen for å spare penger.", "Мы ездим на автобусе, чтобы экономить."],
+        ["hun|gråt|fordi|hun|var|lei seg", "Hun gråt fordi hun var lei seg. / Fordi hun var lei seg, gråt hun.", "Она плакала, потому что ей было грустно."]
+      ]
+    }
+  ],
+  "pronunciation": [
+    {
+      "id": "diftonger",
+      "explanationRu": "Дифтонги — два гласных в одном слоге: ei (как «эй»): hei, nei; øy (как «ёй»): høy, øy; au (как «эу»): sau.\nПроизноси их слитно, не разбивая на два слога.",
+      "examples": ["hei", "nei", "stein", "øy", "høy", "sau"],
+      "pairs": [{ "a": "hei", "b": "høy", "ttsOk": true }, { "a": "lei", "b": "løy", "ttsOk": true }]
+    },
+    {
+      "id": "uttale-av-enkeltord",
+      "explanationRu": "В skje и skjønne skj — «ш»; в jordmor ударение на jord; в familiegjenforening gj — «й».",
+      "examples": ["skje", "skjønne", "jordmor", "familiegjenforening", "heldigvis", "erfaring"]
+    }
+  ]
+}
